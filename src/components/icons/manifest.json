@@ -1,0 +1,337 @@
+{
+  "name": "@vydo/icons",
+  "style": "vydo-duotone-filled",
+  "framework": "react",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "sun",
+      "label": "Tema claro",
+      "group": "theme",
+      "tags": [
+        "sun",
+        "light",
+        "theme",
+        "day"
+      ],
+      "component": "SunIcon"
+    },
+    {
+      "name": "moon",
+      "label": "Tema escuro",
+      "group": "theme",
+      "tags": [
+        "moon",
+        "dark",
+        "theme",
+        "night"
+      ],
+      "component": "MoonIcon"
+    },
+    {
+      "name": "code-brackets",
+      "label": "Código & Lab",
+      "group": "navigation",
+      "tags": [
+        "code",
+        "lab",
+        "dev",
+        "brackets"
+      ],
+      "component": "CodeBracketsIcon"
+    },
+    {
+      "name": "star-pro",
+      "label": "Trilhas Pro",
+      "group": "navigation",
+      "tags": [
+        "star",
+        "pro",
+        "featured",
+        "premium"
+      ],
+      "component": "StarProIcon"
+    },
+    {
+      "name": "monitor-lab",
+      "label": "Metodologia",
+      "group": "navigation",
+      "tags": [
+        "monitor",
+        "screen",
+        "desktop",
+        "methodology"
+      ],
+      "component": "MonitorLabIcon"
+    },
+    {
+      "name": "arrow-right",
+      "label": "Avançar",
+      "group": "navigation",
+      "tags": [
+        "arrow",
+        "next",
+        "forward"
+      ],
+      "component": "ArrowRightIcon"
+    },
+    {
+      "name": "arrow-left",
+      "label": "Voltar",
+      "group": "navigation",
+      "tags": [
+        "arrow",
+        "back",
+        "return"
+      ],
+      "component": "ArrowLeftIcon"
+    },
+    {
+      "name": "external-link",
+      "label": "Abrir link externo",
+      "group": "navigation",
+      "tags": [
+        "external",
+        "open",
+        "new-tab"
+      ],
+      "component": "ExternalLinkIcon"
+    },
+    {
+      "name": "check-circle",
+      "label": "Concluído",
+      "group": "status",
+      "tags": [
+        "success",
+        "complete",
+        "ok",
+        "check"
+      ],
+      "component": "CheckCircleIcon"
+    },
+    {
+      "name": "close",
+      "label": "Fechar",
+      "group": "actions",
+      "tags": [
+        "close",
+        "dismiss",
+        "cancel"
+      ],
+      "component": "CloseIcon"
+    },
+    {
+      "name": "lock",
+      "label": "Bloqueado",
+      "group": "status",
+      "tags": [
+        "secure",
+        "private",
+        "locked"
+      ],
+      "component": "LockIcon"
+    },
+    {
+      "name": "layers-system",
+      "label": "Sistemas",
+      "group": "catalog",
+      "tags": [
+        "system",
+        "architecture",
+        "layers"
+      ],
+      "component": "LayersSystemIcon"
+    },
+    {
+      "name": "spark-skill",
+      "label": "Skills",
+      "group": "catalog",
+      "tags": [
+        "skill",
+        "ai",
+        "spark"
+      ],
+      "component": "SparkSkillIcon"
+    },
+    {
+      "name": "terminal-prompt",
+      "label": "Prompt & Terminal",
+      "group": "catalog",
+      "tags": [
+        "prompt",
+        "terminal",
+        "cli",
+        "skill"
+      ],
+      "component": "TerminalPromptIcon"
+    },
+    {
+      "name": "message-bubble",
+      "label": "Atendimento WhatsApp",
+      "group": "vydoflow",
+      "tags": [
+        "chat",
+        "whatsapp",
+        "message",
+        "support"
+      ],
+      "component": "MessageBubbleIcon"
+    },
+    {
+      "name": "bot-ai",
+      "label": "Automação & IA",
+      "group": "vydoflow",
+      "tags": [
+        "ai",
+        "bot",
+        "assistant",
+        "automation"
+      ],
+      "component": "BotAiIcon"
+    },
+    {
+      "name": "kanban-funnel",
+      "label": "Funil Kanban",
+      "group": "vydoflow",
+      "tags": [
+        "kanban",
+        "pipeline",
+        "crm",
+        "funnel"
+      ],
+      "component": "KanbanFunnelIcon"
+    },
+    {
+      "name": "package-stock",
+      "label": "Catálogo + Estoque",
+      "group": "vydoflow",
+      "tags": [
+        "catalog",
+        "stock",
+        "inventory",
+        "box"
+      ],
+      "component": "PackageStockIcon"
+    },
+    {
+      "name": "pix-bolt",
+      "label": "Cobrança instantânea",
+      "group": "vydoflow",
+      "tags": [
+        "payment",
+        "pix",
+        "instant",
+        "billing"
+      ],
+      "component": "PixBoltIcon"
+    },
+    {
+      "name": "calendar",
+      "label": "Google Agenda",
+      "group": "vydoflow",
+      "tags": [
+        "date",
+        "schedule",
+        "agenda",
+        "calendar"
+      ],
+      "component": "CalendarIcon"
+    },
+    {
+      "name": "radar-utm",
+      "label": "Rastreamento",
+      "group": "vydoflow",
+      "tags": [
+        "tracking",
+        "utm",
+        "radar",
+        "leads"
+      ],
+      "component": "RadarUtmIcon"
+    },
+    {
+      "name": "users-team",
+      "label": "Equipe & Rede",
+      "group": "vydoflow",
+      "tags": [
+        "team",
+        "users",
+        "permissions",
+        "multi"
+      ],
+      "component": "UsersTeamIcon"
+    },
+    {
+      "name": "cloud-server",
+      "label": "Instância & Servidor",
+      "group": "vydoflow",
+      "tags": [
+        "server",
+        "docker",
+        "saas",
+        "instance"
+      ],
+      "component": "CloudServerIcon"
+    },
+    {
+      "name": "chart-metrics",
+      "label": "Métricas",
+      "group": "admin",
+      "tags": [
+        "metrics",
+        "analytics",
+        "chart",
+        "stats"
+      ],
+      "component": "ChartMetricsIcon"
+    },
+    {
+      "name": "folder-content",
+      "label": "Conteúdos",
+      "group": "admin",
+      "tags": [
+        "folder",
+        "content",
+        "catalog",
+        "files"
+      ],
+      "component": "FolderContentIcon"
+    },
+    {
+      "name": "wrench-maintenance",
+      "label": "Manutenção",
+      "group": "admin",
+      "tags": [
+        "wrench",
+        "maintenance",
+        "tools",
+        "settings"
+      ],
+      "component": "WrenchMaintenanceIcon"
+    },
+    {
+      "name": "shield-totp",
+      "label": "Segurança 2FA",
+      "group": "admin",
+      "tags": [
+        "security",
+        "2fa",
+        "shield",
+        "totp"
+      ],
+      "component": "ShieldTotpIcon"
+    },
+    {
+      "name": "plus-circle",
+      "label": "Novo Conteúdo",
+      "group": "actions",
+      "tags": [
+        "add",
+        "new",
+        "create",
+        "plus"
+      ],
+      "component": "PlusCircleIcon"
+    }
+  ]
+}

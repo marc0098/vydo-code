@@ -1,0 +1,70 @@
+# Vydo Code Lab 2.0
+
+Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore original já tinha arquivos alterados, removidos e fora do Git. Commit local preparado. Envio e publicação ficam a cargo do Marcelo.
+
+## Implementação
+
+- [x] 1. Conferir o projeto original, instruções, estado do Git, primeira dobra e integrações.
+- [x] 2. Manter as fontes do site em arquivos locais. Ajustar cores, tipografia, foco e movimento reduzido.
+- [x] 3. Renovar início, menu, robô interativo, modo claro e escuro, rodapé e Área Pro.
+- [x] 4. Adicionar busca sem acentos, categorias do catálogo, ordenação, favoritos, links, compartilhamento e lançamentos. Separar construção da manutenção geral.
+- [x] 5. Apresentar Marcelo com um mascote, direcionar ao Instagram e preparar sugestões por WhatsApp. Nenhuma mensagem é enviada automaticamente.
+- [x] 6. Preservar os 100 prompts e incluir histórico, favoritos, edição do mestre, link individual, acesso aleatório e paginação. Os campos opcionais imagem e video aceitam referências locais.
+- [x] 7. Criar bio, ganchos, calendário de 30 dias, prompts de retratos e carrosséis com modelos locais. PNG por slide em 1080 × 1350 ou 1080 × 1920.
+- [x] 8. SEO, sitemap, robots, JSON-LD, imagem social, otimização AVIF/WebP e eventos.
+- [x] 9. Testes locais e documentação. Pendências de homologação abaixo.
+
+## Como retomar
+
+No PowerShell, entre em vydo-code. Para uma sessão isolada com o catálogo de desenvolvimento, use um novo terminal e execute
+
+```powershell
+$env:DATABASE_URL=' '
+$env:DATABASE_ADMIN_URL=' '
+npm.cmd run dev -- --hostname 127.0.0.1
+```
+
+Essas variáveis valem apenas para o processo e seus filhos. A prévia usa a alternativa de desenvolvimento já existente no projeto. A versão compilada requer PostgreSQL configurado. Não rode comandos de migração sobre a base do site para testar a interface.
+
+- src/data/catalog.ts concentra marca, URLs e dados das ferramentas. ALL_ITEMS continua reservado aos itens originais de inicialização do banco. A home combina itens publicados do banco e ferramentas locais sem duplicar IDs.
+- src/lib/catalog-queries.ts fornece a data de criação dos registros. As cinco ferramentas usam 13/12/2026 como data de inclusão na versão local. Confirmar as datas antes da publicação.
+- src/app/page.tsx, globals.css, layout.tsx e src/components/{HeroSection,CatalogSection,AboutSection,Footer,ThemeToggle,CoffeeSupportSection,VydoFlowSpotlight}.tsx compõem a interface. O modo construção mostra o robô e oculta o apoio. Manutenção continua substituindo páginas públicas.
+- src/app/ferramentas/[slug]/page.tsx, src/components/ToolStudio.tsx e src/lib/generators.ts reúnem a rota, a interface e os modelos. Para ampliar, incluir o mesmo identificador no catálogo, exemplos, campos e gerador.
+- public/produtos/100-prompts-ugc-muse.html continua servido pela rota original. O link #ugc-1 abre o primeiro fluxo. Edições vivem na aba. Apenas IDs de favoritos e cópias ficam no armazenamento local.
+- src/app/{sitemap,robots}.ts, next.config.ts, public/fonts e public/lab-social.png tratam de descoberta e ativos. Também foram revistos os metadados de lab/[id], planilhas, criador-de-sites e vydoflow e as chamadas em PlanilhasClient e no criador.
+- src/app/admin/(protected)/manutencao/page.tsx explica o novo comportamento de construção.
+
+## Métricas e privacidade
+
+MetricsTracker usa a API interna /api/metrics e seu token. As visualizações usam page_view e item_view. As ações usam cta_click com caminhos /eventos/instagram, /eventos/comunidade, /eventos/area-pro, /eventos/uso/..., /eventos/resultado/..., /eventos/compartilhar e /eventos/prompt-copiado. Aberturas e downloads usam também o caminho da ferramenta. Para analisar, agrupe por tipo e caminho. A API deduplica em janelas de 30 minutos e limita frequência. São interações deduplicadas, não totais brutos.
+
+Os novos eventos não incluem textos de formulário, prompts personalizados ou resultados. A camada React não envia métricas em desenvolvimento, a biblioteca ignora localhost e ambas respeitam Do Not Track. A API existente processa dados técnicos do visitante. Conferir políticas, transparência, retenção e base legal antes da ativação pública. Compartilhamento nativo e WhatsApp transferem o conteúdo escolhido pelo visitante ao destino solicitado. Os links compartilháveis apontam para o domínio oficial e as novas URLs só estarão públicas após deploy autorizado.
+
+## Verificações locais de 13/12/2026
+
+- A home foi inspecionada em 360, 390, 430, 768, 1024, 1440 e 1920 px. A largura do documento ficou dentro da viewport nos sete testes. A segunda captura em 1920 confirmou o alinhamento da ilustração e do cabeçalho. Temas e menu foram testados em larguras selecionadas.
+- Busca sem resultados e sem acentos, favoritos, cópia de link, prompt aleatório, personalização, restauração, histórico, link individual, geração dos cinco exemplos, limpeza e download de PNG foram exercitados no navegador. Nenhum compartilhamento externo enviado.
+- Os 100 registros incorporados foram comparados diretamente antes e após a edição. Os exemplos produziram 3 bios, 5 ganchos, 30 dias, 2 prompts de retrato e 5 slides.
+- As 10 URLs do sitemap responderam 200 com canônica e og:image, assim como robots.txt e imagem social com 200. Slug de teste inexistente retornou 404. Segunda leitura HTTP da home em desenvolvimento levou 908 ms. Não é medição de Core Web Vitals.
+- npm.cmd run typecheck e npm.cmd run build passaram na implementação. O sandbox do Windows impede o vínculo do pacote pg no build. O projeto não possui script de lint. Foi usado Biome temporário sem adicionar dependências.
+
+## Próximas validações
+
+- [ ] Homologar com PostgreSQL isolado, dados do painel, métricas e fluxos comerciais reais. Não houve teste de pagamento, envio de WhatsApp ou publicação.
+- [ ] Substituir a chave e o desenho de Pix de teste por dados validados antes de aceitar apoio. A foto pode substituir o mascote na seção pessoal.
+- [ ] Revisar datas, destino dos links compartilhados, avisos de privacidade, licenças das fontes e prévias sociais. Não foi encontrado texto legal próprio para o Lab. O modelo do criador de sites tem política de exemplo.
+- [ ] Medir LCP, INP e CLS em homologação e conferir compartilhamento nativo em iOS e Android. Testar em aparelhos reais.
+- [ ] Adicionar tutoriais quando publicados. Para votar em ideias no futuro, definir moderação, persistência e limites por visitante. Hoje o canal de sugestões é o WhatsApp.
+
+## Refinamento da primeira tela
+
+- [x] Restaurar public/hero-bg.jpg na hero, com transição de opacidade e contraste por tema, mascote interativo na tela do monitor, CTA verde no escuro, recorte mobile e busca com ícone. Revisão em HeroSection.tsx, CatalogSection.tsx e globals.css.
+
+## Página inicial e projetos
+
+- [x] Manter as três imagens originais e criar prévias ilustrativas em CSS/SVG para as cinco ferramentas. As capas e títulos abrem os projetos. O ícone de compartilhar abre uma janela com compartilhamento nativo, cópia e WhatsApp.
+- [x] Atualizar a lista de lançamentos, a apresentação, a sugestão de projeto, a prévia do VydoFlow e a comunidade. A demonstração Pix permanece recolhida e identificada como teste.
+- [x] Conferir temas claro e escuro, larguras de 360 a 1920 px, favoritos, filtros, detalhes e cópia do link. Nenhuma mensagem enviada.
+- Arquivos desta rodada em src/components (CatalogSection, AboutSection, VydoFlowSpotlight, CoffeeSupportSection), src/app/globals.css e src/data/catalog.ts.
+
+Configure AUTH_SECRET e ADMIN_PASSWORD no ambiente local e use valores fortes e exclusivos no servidor. O primeiro administrador precisa de ADMIN_PASSWORD para ser criado.

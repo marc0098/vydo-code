@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1016"/>
+      <stop offset="0.55" stop-color="#111720"/>
+      <stop offset="1" stop-color="#0b0f14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6a2b"/>
+      <stop offset="1" stop-color="#ff3d00"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.16" r="0.6">
+      <stop offset="0" stop-color="#ff4800" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff4800" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <rect width="1600" height="1200" fill="url(#glow)"/>
+
+  <!-- app frame -->
+  <rect x="70" y="70" width="1460" height="1060" rx="30" fill="#121821" stroke="#27303d" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- top bar -->
+  <rect x="70" y="70" width="1460" height="92" rx="30" fill="#151c26"/>
+  <rect x="70" y="140" width="1460" height="22" fill="#151c26"/>
+  <line x1="70" y1="162" x2="1530" y2="162" stroke="#27303d" stroke-width="2"/>
+
+  <rect x="108" y="96" width="44" height="44" rx="12" fill="url(#accent)"/>
+  <path d="M120 118 L130 108 L140 118 M120 126 L130 136 L140 126" stroke="#160a05" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="168" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#f4f5f7">VydoFlow</text>
+  <rect x="306" y="103" width="62" height="30" rx="15" fill="#2a170f" stroke="#6b341d"/>
+  <text x="322" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ff8a5c">PRO</text>
+
+  <rect x="1030" y="103" width="170" height="38" rx="19" fill="#1b232f" stroke="#2b3543"/>
+  <circle cx="1055" cy="122" r="6" fill="#67df9a"/>
+  <text x="1072" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#9aa4b2">WhatsApp online</text>
+
+  <rect x="1222" y="103" width="132" height="38" rx="19" fill="#1b232f" stroke="#2b3543"/>
+  <text x="1240" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c7ced8">Agenda</text>
+  <rect x="1370" y="103" width="120" height="38" rx="19" fill="url(#accent)"/>
+  <text x="1392" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#180b05">+ Lead</text>
+
+  <!-- sidebar -->
+  <rect x="70" y="162" width="238" height="968" fill="#0f141c"/>
+  <line x1="308" y1="162" x2="308" y2="1130" stroke="#232b36" stroke-width="2"/>
+  <rect x="94" y="202" width="190" height="46" rx="12" fill="#1c242f" stroke="#2c3745"/>
+  <rect x="104" y="214" width="22" height="22" rx="6" fill="#ff4800" opacity="0.85"/>
+  <text x="138" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ffe0d2">Conversas</text>
+
+  <text x="102" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#68717f">MEU TRABALHO</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#9aa4b2">
+    <circle cx="112" cy="336" r="5" fill="#68717f"/><text x="130" y="342">Minha mesa</text>
+    <circle cx="112" cy="382" r="5" fill="#68717f"/><text x="130" y="388">Funil de vendas</text>
+    <circle cx="112" cy="428" r="5" fill="#68717f"/><text x="130" y="434">Pedidos</text>
+    <circle cx="112" cy="474" r="5" fill="#68717f"/><text x="130" y="480">Catálogo</text>
+    <circle cx="112" cy="520" r="5" fill="#68717f"/><text x="130" y="526">Financeiro</text>
+    <circle cx="112" cy="566" r="5" fill="#68717f"/><text x="130" y="572">Agenda</text>
+  </g>
+
+  <text x="102" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#68717f">OPERAÇÃO</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#9aa4b2">
+    <circle cx="112" cy="682" r="5" fill="#68717f"/><text x="130" y="688">Equipe</text>
+    <circle cx="112" cy="728" r="5" fill="#68717f"/><text x="130" y="734">Automações</text>
+    <circle cx="112" cy="774" r="5" fill="#68717f"/><text x="130" y="780">Relatórios</text>
+  </g>
+
+  <rect x="94" y="1012" width="190" height="82" rx="14" fill="#151d27" stroke="#2b3543"/>
+  <text x="110" y="1042" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#68717f">Plano atual</text>
+  <text x="110" y="1072" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffe0d2">SaaS Gerenciado</text>
+
+  <!-- main area -->
+  <text x="342" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#f4f5f7">Bom dia, Clínica Silva</text>
+  <text x="342" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#8d97a6">Aqui está o resumo da operação de hoje.</text>
+
+  <!-- KPI cards -->
+  <g filter="url(#shadow)">
+    <rect x="342" y="282" width="368" height="150" rx="18" fill="#161e28" stroke="#2a3442"/>
+    <rect x="728" y="282" width="368" height="150" rx="18" fill="#161e28" stroke="#2a3442"/>
+    <rect x="1114" y="282" width="382" height="150" rx="18" fill="#161e28" stroke="#2a3442"/>
+  </g>
+  <text x="370" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8d97a6">Conversas abertas</text>
+  <text x="370" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#f4f5f7">38</text>
+  <text x="470" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#67df9a">+12% hoje</text>
+
+  <text x="756" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8d97a6">Vendas no funil</text>
+  <text x="756" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#f4f5f7">R$ 12,4k</text>
+  <text x="950" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#67df9a">+8% semana</text>
+
+  <text x="1142" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8d97a6">Pix recebido</text>
+  <text x="1142" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#ffe0d2">R$ 4.890</text>
+  <text x="1338" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8d97a6">3 cobranças</text>
+
+  <!-- conversations panel -->
+  <rect x="342" y="466" width="532" height="634" rx="18" fill="#141b24" stroke="#2a3442"/>
+  <text x="370" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f5f7">WhatsApp</text>
+  <rect x="706" y="486" width="142" height="32" rx="16" fill="#1d2734" stroke="#303c4b"/>
+  <text x="724" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#9aa4b2">Todas as filas</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <!-- row 1 -->
+    <rect x="362" y="540" width="492" height="82" rx="14" fill="#1a2330" stroke="#2e3a49"/>
+    <circle cx="398" cy="581" r="21" fill="#2a3646"/>
+    <text x="390" y="588" font-size="16" font-weight="700" fill="#c7ced8">CS</text>
+    <text x="432" y="572" font-size="16" font-weight="700" fill="#f4f5f7">Camila Souza</text>
+    <text x="432" y="596" font-size="13" fill="#8d97a6">Quero agendar a avaliação...</text>
+    <rect x="762" y="556" width="74" height="24" rx="12" fill="#2b170f" stroke="#6b341d"/>
+    <text x="776" y="573" font-size="11" font-weight="700" fill="#ff8a5c">NOVO</text>
+
+    <!-- row 2 -->
+    <rect x="362" y="636" width="492" height="82" rx="14" fill="#151d27" stroke="#26313e"/>
+    <circle cx="398" cy="677" r="21" fill="#2a3646"/>
+    <text x="390" y="684" font-size="16" font-weight="700" fill="#c7ced8">JL</text>
+    <text x="432" y="668" font-size="16" font-weight="700" fill="#f4f5f7">João Lima</text>
+    <text x="432" y="692" font-size="13" fill="#8d97a6">Pix enviado, obrigado!</text>
+    <rect x="756" y="652" width="88" height="24" rx="12" fill="#12251b" stroke="#2b5c3e"/>
+    <text x="770" y="669" font-size="11" font-weight="700" fill="#67df9a">PAGO</text>
+
+    <!-- row 3 -->
+    <rect x="362" y="732" width="492" height="82" rx="14" fill="#151d27" stroke="#26313e"/>
+    <circle cx="398" cy="773" r="21" fill="#2a3646"/>
+    <text x="390" y="780" font-size="16" font-weight="700" fill="#c7ced8">MA</text>
+    <text x="432" y="764" font-size="16" font-weight="700" fill="#f4f5f7">Mariana Alves</text>
+    <text x="432" y="788" font-size="13" fill="#8d97a6">Vocês atendem no sábado?</text>
+    <rect x="762" y="748" width="74" height="24" rx="12" fill="#1c2532" stroke="#303c4b"/>
+    <text x="776" y="765" font-size="11" font-weight="700" fill="#9aa4b2">IA</text>
+
+    <!-- row 4 -->
+    <rect x="362" y="828" width="492" height="82" rx="14" fill="#151d27" stroke="#26313e"/>
+    <circle cx="398" cy="869" r="21" fill="#2a3646"/>
+    <text x="390" y="876" font-size="16" font-weight="700" fill="#c7ced8">RP</text>
+    <text x="432" y="860" font-size="16" font-weight="700" fill="#f4f5f7">Rafael Prado</text>
+    <text x="432" y="884" font-size="13" fill="#8d97a6">Manda o catálogo de novo?</text>
+    <rect x="750" y="844" width="94" height="24" rx="12" fill="#2b170f" stroke="#6b341d"/>
+    <text x="764" y="861" font-size="11" font-weight="700" fill="#ff8a5c">URGENTE</text>
+
+    <!-- typing -->
+    <rect x="362" y="930" width="492" height="52" rx="14" fill="#121923" stroke="#26313e"/>
+    <text x="384" y="962" font-size="13" fill="#68717f">Digite uma mensagem...</text>
+    <rect x="754" y="944" width="80" height="26" rx="13" fill="url(#accent)"/>
+    <text x="776" y="962" font-size="12" font-weight="700" fill="#180b05">Enviar</text>
+  </g>
+
+  <!-- kanban -->
+  <rect x="898" y="466" width="598" height="634" rx="18" fill="#141b24" stroke="#2a3442"/>
+  <text x="926" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f5f7">Funil de vendas</text>
+  <text x="1370" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8d97a6">Este mês</text>
+
+  <!-- column 1 -->
+  <rect x="920" y="534" width="172" height="520" rx="14" fill="#111821"/>
+  <text x="936" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa4b2">NOVOS</text>
+  <text x="1058" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#68717f">8</text>
+  <g>
+    <rect x="936" y="580" width="140" height="86" rx="10" fill="#1a2330" stroke="#2e3a49"/>
+    <text x="950" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f5f7">Clínica Bem Viver</text>
+    <text x="950" y="629" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8d97a6">WhatsApp · IA</text>
+    <text x="950" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ffe0d2">R$ 1.200</text>
+
+    <rect x="936" y="678" width="140" height="86" rx="10" fill="#1a2330" stroke="#2e3a49"/>
+    <text x="950" y="705" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f5f7">Studio Aurora</text>
+    <text x="950" y="727" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8d97a6">Catálogo</text>
+    <text x="950" y="748" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ffe0d2">R$ 890</text>
+
+    <rect x="936" y="776" width="140" height="86" rx="10" fill="#1a2330" stroke="#2e3a49"/>
+    <text x="950" y="803" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f5f7">Oficina Norte</text>
+    <text x="950" y="825" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8d97a6">Agenda</text>
+    <text x="950" y="846" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ffe0d2">R$ 2.400</text>
+  </g>
+
+  <!-- column 2 -->
+  <rect x="1108" y="534" width="172" height="520" rx="14" fill="#111821"/>
+  <text x="1124" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa4b2">NEGOCIAÇÃO</text>
+  <text x="1246" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#68717f">5</text>
+  <g>
+    <rect x="1124" y="580" width="140" height="86" rx="10" fill="#211913" stroke="#5b3a24"/>
+    <text x="1138" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f5f7">Clínica Silva</text>
+    <text x="1138" y="629" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#c99a7c">Proposta enviada</text>
+    <text x="1138" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ff8a5c">R$ 3.800</text>
+
+    <rect x="1124" y="678" width="140" height="86" rx="10" fill="#1a2330" stroke="#2e3a49"/>
+    <text x="1138" y="705" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f5f7">Pet Feliz</text>
+    <text x="1138" y="727" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8d97a6">Follow-up hoje</text>
+    <text x="1138" y="748" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ffe0d2">R$ 1.450</text>
+  </g>
+
+  <!-- column 3 -->
+  <rect x="1296" y="534" width="172" height="520" rx="14" fill="#111821"/>
+  <text x="1312" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa4b2">FECHADO</text>
+  <text x="1430" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#68717f">3</text>
+  <g>
+    <rect x="1312" y="580" width="140" height="86" rx="10" fill="#13231a" stroke="#2b5c3e"/>
+    <text x="1326" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f5f7">Escola Horizonte</text>
+    <text x="1326" y="629" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#9cf0bd">Pix confirmado</text>
+    <text x="1326" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#67df9a">R$ 4.890</text>
+
+    <rect x="1312" y="678" width="140" height="86" rx="10" fill="#13231a" stroke="#2b5c3e"/>
+    <text x="1326" y="705" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f5f7">Studio Lima</text>
+    <text x="1326" y="727" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#9cf0bd">Contrato assinado</text>
+    <text x="1326" y="748" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#67df9a">R$ 2.100</text>
+  </g>
+
+  <!-- bottom hint -->
+  <text x="342" y="1152" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#68717f">WhatsApp · IA · Funil Kanban · Catálogo · Pix · Agenda · Rastreamento · Equipe</text>
+</svg>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua marca · uma página para apresentar seu trabalho</title>
+<meta name="description" content="Conheça os produtos, serviços e informações desta marca.">
+<meta name="theme-color" content="#f2f1e9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fotos/capa.svg" as="image">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-modelo="institucional">
+
+<!-- ═══════════════ NAVEGAÇÃO ═══════════════ -->
+<nav class="nav" aria-label="Seções">
+  <a class="nav-marca" href="#topo" data-cfg="escritorio">Sua marca</a>
+  <div class="nav-links">
+    <a href="#destaques">Destaques</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#etapas">Etapas</a>
+    <a href="#perguntas">Perguntas</a>
+  </div>
+  <a class="botao" href="#contato">Contato</a>
+</nav>
+
+<!-- ═══════════════ 1. APRESENTAÇÃO ═══════════════ -->
+<header class="topo" id="topo">
+  <picture class="topo-foto">
+    <source media="(max-width: 760px)" srcset="fotos/capa.svg" data-foto="foto-1-celular">
+    <img data-foto="foto-1" src="fotos/capa.svg" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="topo-conteudo">
+    <img class="topo-retrato-bio" data-foto="foto-5" src="fotos/sobre.svg" alt="" width="144" height="144" loading="eager" decoding="async">
+    <p class="olho"><span data-cfg="categoria">Seu negócio</span><span class="topo-cidade" data-cfg="cidade"></span></p>
+    <h1 class="topo-titulo" data-cfg-titulo="topoTitulo">Sua próxima<br>boa escolha<br><em>começa aqui</em></h1>
+    <p class="topo-frase" data-cfg="topoFrase">Conheça uma proposta feita para o que você procura. Conteúdo claro, atenção aos detalhes e um próximo passo simples.</p>
+    <div class="topo-botoes">
+      <a class="botao botao-grande" data-cfg-cta-url data-cfg-opcional="ctaTexto" href="#contato"><span data-cfg="ctaTexto">Fale com a gente</span></a>
+      <a class="link-seta" href="#destaques"><span data-cfg="ctaSecundarioTexto">Conheça a proposta</span><span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="topo-links-bio" data-cfg-bio-links aria-label="Links principais"></div>
+  </div>
+  <ul class="topo-fatos" aria-label="Informações da marca">
+    <li><b data-cfg="fato1Rotulo"></b><span data-cfg="fato1Valor"></span></li>
+    <li><b data-cfg="fato2Rotulo"></b><span data-cfg="fato2Valor"></span></li>
+    <li><b data-cfg="fato3Rotulo"></b><span data-cfg="fato3Valor"></span></li>
+  </ul>
+</header>
+
+<main class="folha">
+
+<!-- ═══════════════ 2. DESTAQUES ═══════════════ -->
+<section class="areas" id="destaques" aria-labelledby="areas-titulo">
+  <div class="dentro">
+    <div class="cabeca">
+      <div>
+        <p class="olho revela">(01) Conheça a proposta</p>
+        <h2 id="areas-titulo" class="titulo revela" data-cfg="destaquesTitulo">O que você encontra por aqui</h2>
+      </div>
+      <p class="cabeca-texto revela" data-cfg="destaquesFrase">Produtos, serviços e detalhes para ajudar você a encontrar a opção certa.</p>
+    </div>
+
+    <div class="bento">
+      <article class="cartao-area cartao-escuro grande revela" data-cfg-destaque="0">
+        <img class="cartao-foto" data-foto="foto-2" src="fotos/forma-a.svg" alt="" width="900" height="900" loading="lazy" decoding="async">
+        <div class="cartao-corpo">
+          <span class="cartao-num">01</span>
+          <h3 data-cfg-destaque-titulo="0">Seu principal produto ou serviço</h3>
+          <p data-cfg-destaque-descricao="0">Explique de forma simples o que você oferece e para quem.</p>
+          <ul class="etiquetas" data-cfg-destaque-itens="0"></ul>
+          <p class="preco-produto" data-cfg-preco="0" hidden></p>
+          <button class="botao botao-cobre adicionar-carrinho" type="button" data-adicionar="0" hidden>Adicionar ao pedido</button>
+        </div>
+      </article>
+      <article class="cartao-area cartao-foto-fundo revela" data-cfg-destaque="1">
+        <img class="cartao-foto" data-foto="foto-8" src="fotos/forma-c.svg" alt="" width="900" height="1100" loading="lazy" decoding="async">
+        <div class="cartao-corpo">
+          <span class="cartao-num">02</span>
+          <h3 data-cfg-destaque-titulo="1">Uma solução que faz diferença</h3>
+          <p data-cfg-destaque-descricao="1">Mostre como seu trabalho ou produto ajuda o público.</p>
+          <ul class="etiquetas" data-cfg-destaque-itens="1"></ul>
+          <p class="preco-produto" data-cfg-preco="1" hidden></p>
+          <button class="botao botao-cobre adicionar-carrinho" type="button" data-adicionar="1" hidden>Adicionar ao pedido</button>
+        </div>
+      </article>
+      <article class="cartao-area cartao-foto-fundo revela" data-cfg-destaque="2">
+        <img class="cartao-foto" data-foto="foto-3" src="fotos/forma-b.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="cartao-corpo">
+          <span class="cartao-num">03</span>
+          <h3 data-cfg-destaque-titulo="2">Feito para as suas necessidades</h3>
+          <p data-cfg-destaque-descricao="2">Conte o que torna sua proposta especial.</p>
+          <ul class="etiquetas" data-cfg-destaque-itens="2"></ul>
+          <p class="preco-produto" data-cfg-preco="2" hidden></p>
+          <button class="botao botao-cobre adicionar-carrinho" type="button" data-adicionar="2" hidden>Adicionar ao pedido</button>
+        </div>
+      </article>
+      <article class="cartao-area largo revela" data-cfg-destaque="3">
+        <div class="cartao-corpo">
+          <span class="cartao-num">04</span>
+          <h3 data-cfg-destaque-titulo="3">Uma experiência completa</h3>
+          <p data-cfg-destaque-descricao="3">Inclua outras informações importantes para quem está conhecendo sua marca.</p>
+          <ul class="etiquetas" data-cfg-destaque-itens="3"></ul>
+          <p class="preco-produto" data-cfg-preco="3" hidden></p>
+          <button class="botao botao-cobre adicionar-carrinho" type="button" data-adicionar="3" hidden>Adicionar ao pedido</button>
+        </div>
+        <img class="cartao-foto" data-foto="foto-4" src="fotos/forma-c.svg" alt="" width="900" height="1100" loading="lazy" decoding="async">
+      </article>
+    </div>
+    <section class="pedido-carrinho" data-carrinho hidden aria-labelledby="pedido-titulo">
+      <div class="pedido-cabecalho">
+        <div>
+          <h3 id="pedido-titulo">Seu pedido</h3>
+          <p>Confira os itens. O pedido será enviado pelo WhatsApp para combinar pagamento e entrega.</p>
+        </div>
+        <p class="pedido-total">Total estimado <strong data-carrinho-total>R$ 0,00</strong></p>
+      </div>
+      <p class="pedido-vazio" data-carrinho-vazio>Adicione um produto para começar.</p>
+      <ul class="pedido-itens" data-carrinho-itens aria-label="Itens do pedido"></ul>
+      <div class="pedido-campos">
+        <label class="campo-pedido">Seu nome (opcional)<input type="text" data-pedido-nome maxlength="100" autocomplete="name"></label>
+        <label class="campo-pedido">Observação ou endereço (opcional)<textarea data-pedido-nota rows="2" maxlength="500"></textarea></label>
+      </div>
+      <a class="botao botao-cobre pedido-enviar" data-enviar-pedido href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+      <p class="pedido-status" data-pedido-status role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</section>
+
+<!-- Faixa de palavras que corre com o scroll. ✏️ ADAPTE: as palavras -->
+<div class="faixa" aria-hidden="true">
+  <p data-cfg-faixa>Destaque <i>✦</i> cuidado <i>✦</i> qualidade <i>✦</i> simplicidade <i>✦</i> Destaque <i>✦</i> cuidado <i>✦</i> qualidade <i>✦</i> simplicidade</p>
+</div>
+
+<!-- ═══════════════ 3. SOBRE A MARCA ═══════════════ -->
+<section class="quem" id="sobre" aria-labelledby="quem-titulo">
+  <div class="dentro quem-dentro">
+    <div class="quem-fotos revela">
+      <img class="quem-retrato" data-foto="foto-5" data-cfg-alt="sobreImagemAlt" src="fotos/sobre.svg" alt="" width="900" height="1125" loading="lazy" decoding="async">
+      <img class="quem-detalhe" data-foto="foto-4" src="fotos/forma-c.svg" alt="" width="900" height="1100" loading="lazy" decoding="async" data-mover data-y="-70">
+      <span class="quem-selo" data-mover data-y="40" data-giro="30" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="circulo2" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#circulo2">feito com intenção · feito com intenção ·</textPath></text></svg>
+        <b>✳</b>
+      </span>
+    </div>
+    <div class="quem-texto">
+      <p class="olho revela">(02) Conheça a marca</p>
+      <h2 id="quem-titulo" class="titulo revela" data-cfg="sobreTitulo">Uma ideia que ganha forma</h2>
+      <p class="revela" data-cfg="apresentacao">Conte a história da sua marca, o que acredita e o cuidado que coloca no que oferece.</p>
+      <blockquote class="citacao revela" data-cfg-opcional="destaqueSobre">
+        <p data-cfg-citacao="destaqueSobre"></p>
+        <footer data-cfg="responsavel"></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 4. ETAPAS ═══════════════ -->
+<section class="palco" id="etapas" aria-labelledby="como-titulo">
+  <div class="palco-fixo">
+    <div class="palco-trilho">
+      <div class="palco-intro">
+        <p class="olho">(03) Próximos passos</p>
+        <h2 id="como-titulo" class="titulo" data-cfg="etapasTitulo">Um caminho<br>simples para<br><em>começar</em></h2>
+        <p data-cfg="etapasFrase">Veja como conhecer a proposta e seguir adiante.</p>
+        <span class="palco-dica" aria-hidden="true">Role para ver <i>→</i></span>
+      </div>
+      <article class="passo revela" data-cfg-etapa="0">
+        <div class="passo-foto"><img data-foto="foto-6" src="fotos/etapa.svg" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <div class="passo-texto">
+          <span class="passo-num">01</span>
+          <h3 data-cfg-etapa-titulo="0">Conte o que procura</h3>
+          <p data-cfg-etapa-descricao="0">Fale um pouco sobre o que precisa ou o que chamou sua atenção.</p>
+          <ul data-cfg-etapa-itens="0"></ul>
+        </div>
+      </article>
+      <article class="passo revela" data-cfg-etapa="1">
+        <div class="passo-foto"><img data-foto="foto-2" src="fotos/forma-a.svg" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+        <div class="passo-texto">
+          <span class="passo-num">02</span>
+          <h3 data-cfg-etapa-titulo="1">Escolha o melhor caminho</h3>
+          <p data-cfg-etapa-descricao="1">Conheça as opções e tire suas dúvidas antes de decidir.</p>
+          <ul data-cfg-etapa-itens="1"></ul>
+        </div>
+      </article>
+      <article class="passo revela" data-cfg-etapa="2">
+        <div class="passo-foto"><img data-foto="foto-3" src="fotos/forma-b.svg" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <div class="passo-texto">
+          <span class="passo-num">03</span>
+          <h3 data-cfg-etapa-titulo="2">Vamos colocar em prática</h3>
+          <p data-cfg-etapa-descricao="2">Combine os próximos passos e saiba como seguir.</p>
+          <ul data-cfg-etapa-itens="2"></ul>
+        </div>
+      </article>
+    </div>
+    <div class="palco-progresso" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 5. PERGUNTAS ═══════════════ -->
+<section class="duvidas" id="perguntas" aria-labelledby="duvidas-titulo">
+  <div class="dentro duvidas-dentro">
+    <aside class="duvidas-lado">
+      <p class="olho revela">(04) Perguntas</p>
+      <h2 id="duvidas-titulo" class="titulo revela">Antes de<br>começar</h2>
+      <div class="ajuda revela">
+        <img data-foto="foto-7" src="fotos/detalhe.svg" alt="" width="1100" height="1210" loading="lazy" decoding="async">
+        <p><b>Ficou com uma dúvida?</b>Fale com a marca pelo canal que preferir.</p>
+        <a class="botao botao-claro" data-cfg-wa="Olá! Tenho uma dúvida sobre sua página." href="#contato" target="_blank" rel="noopener">Falar com a equipe</a>
+      </div>
+    </aside>
+    <div class="duvidas-lista" data-cfg-duvidas>
+      <details class="revela" open><summary><span>01</span>Como faço para começar?</summary><p>Entre em contato pelo canal que preferir. Vamos explicar os próximos passos.</p></details>
+      <details class="revela"><summary><span>02</span>Onde posso tirar minhas dúvidas?</summary><p>Use o WhatsApp ou o e-mail desta página para falar com a marca.</p></details>
+      <details class="revela"><summary><span>03</span>Como funciona a entrega ou o atendimento?</summary><p>Os detalhes dependem do produto ou serviço. Fale com a equipe para combinar o que funciona para você.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 6. CONTATO ═══════════════ -->
+<section class="contato" id="contato" aria-labelledby="contato-titulo">
+  <div class="dentro">
+    <div class="contato-painel">
+      <img class="contato-estatua" data-foto="foto-7" src="fotos/detalhe.svg" alt="" width="1100" height="1210" loading="lazy" decoding="async" data-mover data-y="-80">
+      <div class="contato-grade">
+        <div class="contato-texto">
+          <p class="olho">(05) Próximo passo</p>
+          <h2 id="contato-titulo" class="contato-titulo" data-cfg="contatoTitulo">Vamos conversar<br>sobre o que você procura</h2>
+          <p class="contato-frase" data-cfg="contatoFrase">Escolha um canal para falar com a marca ou conhecer a proposta.</p>
+          <div class="contato-botoes">
+            <a class="botao botao-cobre botao-grande" data-cfg-cta-url data-cfg-opcional="ctaTexto" href="#contato"><span data-cfg="ctaTexto">Fale com a gente</span></a>
+            <a class="botao botao-contorno-claro botao-grande" data-cfg-wa="Olá! Vi sua página e gostaria de saber mais." href="#contato" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="botao botao-contorno-claro botao-grande" data-cfg-mailto="email" href="#contato">E-mail</a>
+          </div>
+          <dl class="contato-dados">
+            <div><dt>Onde encontrar</dt><dd><span data-cfg="enderecoLinha1"></span><br><span data-cfg="enderecoLinha2"></span></dd></div>
+            <div><dt>Horário ou disponibilidade</dt><dd><span data-cfg="horarioLinha1"></span><br><span data-cfg="horarioLinha2"></span></dd></div>
+            <div><dt>Fale diretamente</dt><dd><a data-cfg-tel="telefoneLink" href="#"><span data-cfg="telefoneExibicao"></span></a><br><a data-cfg-mailto="email" href="#"><span data-cfg="email"></span></a></dd></div>
+          </dl>
+        </div>
+
+        <form class="contato-form" id="form-contato" method="post" novalidate hidden>
+          <h3>Envie uma mensagem</h3>
+          <p class="contato-form-nota">Preencha o formulário para a equipe entrar em contato.</p>
+
+          <!-- Campo-armadilha anti-robô (a API descarta silenciosamente se preenchido) -->
+          <div class="campo-armadilha" aria-hidden="true">
+            <label for="contato-site">Site</label>
+            <input id="contato-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="campo">
+            <label for="contato-nome">Nome *</label>
+            <input id="contato-nome" name="nome" type="text" required maxlength="120" autocomplete="name" placeholder="Seu nome">
+          </div>
+
+          <div class="campo-duplo">
+            <div class="campo">
+              <label for="contato-telefone">Telefone / WhatsApp</label>
+              <input id="contato-telefone" name="telefone" type="tel" maxlength="30" autocomplete="tel" placeholder="(00) 00000-0000">
+            </div>
+            <div class="campo">
+              <label for="contato-email">E-mail</label>
+              <input id="contato-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="voce@exemplo.com">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="contato-area">O que você procura?</label>
+            <select id="contato-area" name="area">
+              <option value="">Selecione (opcional)</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="contato-mensagem">Mensagem *</label>
+            <textarea id="contato-mensagem" name="mensagem" rows="3" required maxlength="1800" placeholder="Escreva sua mensagem."></textarea>
+          </div>
+
+          <label class="campo-check">
+            <input id="contato-lgpd" name="lgpd" type="checkbox" required>
+            <span>Autorizo o uso destes dados para responder minha mensagem, conforme a <a href="privacidade.html">Política de Privacidade</a>.</span>
+          </label>
+
+          <p class="contato-status" id="contato-status" role="status" aria-live="polite"></p>
+
+          <button class="botao botao-cobre botao-grande" type="submit" id="contato-enviar">Enviar mensagem</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="dentro">
+    <p class="rodape-nome" data-cfg="escritorio">Sua marca</p>
+    <div class="rodape-linha">
+      <p class="rodape-nota">Confira os créditos e licenças em CREDITOS.md.<br>Modelo da <a href="https://github.com/matheusmongarde/rito" target="_blank" rel="noopener">Oficina Rito</a></p>
+      <nav class="rodape-links" aria-label="Rodapé"><a href="#destaques">Destaques</a><a href="#sobre">Sobre</a><a href="#etapas">Etapas</a><a href="#perguntas">Perguntas</a><a href="privacidade.html">Privacidade</a><a href="#topo">Topo ↑</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

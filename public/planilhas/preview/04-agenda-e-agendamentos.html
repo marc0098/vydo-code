@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda & Agendamentos — VydoCode</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f2f8fc;--card:#ffffff;--elev:#e6f2fa;--ink:#0c1c28;--muted:#51687a;--line:#d5e6f2;--accent:#0284c7}
+  [data-theme="dark"]{--bg:#0a131a;--card:#12202b;--elev:#192c3b;--ink:#ecf6fc;--muted:#8aa6ba;--line:#22384a}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:18px 16px 56px}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  .top h1{margin:0;font-size:21px;font-weight:800}.top small{color:var(--muted);font-size:12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px}.kpi span{font-size:11.5px;color:var(--muted);font-weight:700}.kpi strong{display:block;font-size:23px;margin-top:4px}
+  .btn{border:0;border-radius:999px;min-height:38px;padding:0 16px;font-weight:800;font-size:13px;cursor:pointer}
+  .btn-p{background:#0284c7;color:#fff}.btn-g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .chip.active{background:#0284c7;color:#fff;border-color:#0284c7}
+  .search{margin-left:auto;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:210px}
+  .day-group{margin-bottom:22px}
+  .day-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#0284c7;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .day-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .slot{display:grid;grid-template-columns:82px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .time-box{text-align:center;padding:8px;border-radius:12px;background:var(--elev);font-family:"JetBrains Mono",monospace;font-weight:800;font-size:15px;color:#0284c7}
+  .slot-info strong{display:block;font-size:15px}.slot-info span{font-size:12.5px;color:var(--muted)}
+  .st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;margin-left:8px}
+  .st.Confirmado{background:rgba(2,132,199,.14);color:#0284c7}.st.Concluído{background:rgba(22,163,74,.14);color:#16a34a}.st.Faltou{background:rgba(220,38,38,.14);color:#dc2626}.st.Cancelado{background:var(--elev);color:var(--muted)}
+  .slot-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .mini{border:1px solid var(--line);background:var(--elev);color:var(--ink);border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:none}
+  .mini.ok{background:#16a34a;color:#fff;border-color:#16a34a}.mini.wa{color:#16a34a;border-color:rgba(22,163,74,.35)}
+  @media(max-width:680px){.slot{grid-template-columns:68px 1fr}.slot-act{grid-column:1/-1;justify-content:flex-start}.search{margin-left:0;width:100%}}
+  
+  .gmodal-bg{position:fixed;inset:0;background:rgba(10,12,18,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
+  .gmodal-bg.open{display:flex}
+  .gmodal{width:100%;max-width:520px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .gmodal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.gmodal-head h3{margin:0;font-size:18px;font-weight:800}
+  .gclose{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--elev);color:var(--ink);cursor:pointer}
+  .ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gf label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .gf input,.gf select{width:100%;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+  .gfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .gbtn-sec{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--elev);color:var(--ink);font-weight:700;cursor:pointer}
+  .gbtn-pri{min-height:40px;padding:0 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:800;cursor:pointer}
+  .toast{position:fixed;right:18px;bottom:18px;background:#111318;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:99}
+  .toast.show{opacity:1;transform:none}
+  @media(max-width:560px){.ggrid{grid-template-columns:1fr}}
+
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Agenda do Dia & Timeline</h1><small>Confirmações via WhatsApp e controle de comparecimento</small></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="openGenericModal('',{status:'Confirmado',hora:'09:00'})">+ Agendar Horário</button>
+      <button class="btn btn-g" onclick="exportCsv('agenda')">CSV</button>
+      <button class="btn btn-g" onclick="toggleDark()">◐</button>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="filters">
+    <button class="chip active" data-f="all" onclick="setF('all')">Todos os dias</button>
+    <button class="chip" data-f="Confirmado" onclick="setF('Confirmado')">Confirmados</button>
+    <button class="chip" data-f="Concluído" onclick="setF('Concluído')">Concluídos</button>
+    <button class="chip" data-f="Faltou" onclick="setF('Faltou')">Faltas</button>
+    <input class="search" id="q" placeholder="Buscar cliente ou serviço..." oninput="render()">
+  </div>
+  <div id="timeline"></div>
+</div>
+
+<div class="gmodal-bg" id="gModal" onclick="if(event.target===this)closeGenericModal()">
+  <div class="gmodal">
+    <div class="gmodal-head"><h3 id="gModalTitle">Novo registro</h3><button type="button" class="gclose" onclick="closeGenericModal()">✕</button></div>
+    <form id="gForm" onsubmit="submitGenericModal(event)">
+      <input type="hidden" id="gEditId">
+      <div class="ggrid" id="gFields"></div>
+      <div class="gfoot"><button type="button" class="gbtn-sec" onclick="closeGenericModal()">Cancelar</button><button type="submit" class="gbtn-pri">Salvar na planilha</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+
+  var IS_GS = typeof google !== 'undefined' && google.script && google.script.run;
+  var RECORDS = [{"id":"REG-001","data":"2026-12-13","hora":"09:00","cliente":"Juliana Alves","whatsapp":"5538999611122","servico":"Limpeza de Pele","profissional":"Dra. Camila","valor":160,"status":"Concluído"},{"id":"REG-002","data":"2026-12-13","hora":"10:30","cliente":"Rafael Lima","whatsapp":"5538999622233","servico":"Corte + Barba","profissional":"Lucas","valor":75,"status":"Confirmado"},{"id":"REG-003","data":"2026-12-13","hora":"14:00","cliente":"Patrícia Gomes","whatsapp":"5538999633344","servico":"Design de Sobrancelhas","profissional":"Ana","valor":65,"status":"Confirmado"},{"id":"REG-004","data":"2026-12-13","hora":"16:00","cliente":"Thiago Souza","whatsapp":"5538999666677","servico":"Massagem Relaxante","profissional":"Lucas","valor":140,"status":"Confirmado"},{"id":"REG-005","data":"2026-12-12","hora":"15:00","cliente":"Lucas Martins","whatsapp":"5538999644455","servico":"Consulta Avaliação","profissional":"Dra. Camila","valor":120,"status":"Concluído"},{"id":"REG-006","data":"2026-12-12","hora":"17:30","cliente":"Beatriz Rocha","whatsapp":"5538999655566","servico":"Hidratação Capilar","profissional":"Ana","valor":110,"status":"Faltou"}];
+  var FIELDS = [{"key":"data","label":"Data","type":"date","required":true},{"key":"hora","label":"Horário","type":"text","required":true},{"key":"cliente","label":"Cliente","type":"text","required":true},{"key":"whatsapp","label":"WhatsApp","type":"text","required":false},{"key":"servico","label":"Serviço","type":"text","required":true},{"key":"profissional","label":"Profissional","type":"text","required":false},{"key":"valor","label":"Valor (R$)","type":"number","required":true},{"key":"status","label":"Status","type":"select","options":["Confirmado","Concluído","Faltou","Cancelado"],"required":true}];
+  function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function toast(m){ var t=document.getElementById('toast'); if(!t)return; t.textContent=m; t.classList.add('show'); clearTimeout(window.__tt); window.__tt=setTimeout(function(){t.classList.remove('show');},2200); }
+  function toggleDark(){ var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',d); try{localStorage.setItem('vydo_p_theme',d);}catch(e){} }
+  (function(){ try{ var s=localStorage.getItem('vydo_p_theme')||localStorage.getItem('vydo-theme'); if(s==='dark')document.documentElement.setAttribute('data-theme','dark'); }catch(e){} })();
+  function gsLoad(cb){ if(!IS_GS){ cb(); return; } google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).getDashboardData(); }
+  function gsSave(payload, cb){
+    if(!IS_GS){
+      if(payload.id){ RECORDS=RECORDS.map(function(r){ return String(r.id)===String(payload.id)?payload:r; }); }
+      else { payload.id='REG-'+String(Date.now()).slice(-6); RECORDS.unshift(payload); }
+      cb(); return;
+    }
+    google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).saveRecord(payload);
+  }
+  function gsPatch(id, patch, cb){
+    if(!IS_GS){
+      RECORDS=RECORDS.map(function(r){ return String(r.id)===String(id)?Object.assign({},r,patch):r; });
+      cb(); return;
+    }
+    google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).patchFields(id, patch);
+  }
+  function gsDelete(id, cb){
+    if(!confirm('Excluir este registro?')) return;
+    if(!IS_GS){ RECORDS=RECORDS.filter(function(r){ return String(r.id)!==String(id); }); cb(); return; }
+    google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).deleteRecord(id);
+  }
+  function exportCsv(name){
+    var h=['ID'].concat(FIELDS.map(function(f){return f.label;}));
+    var rows=RECORDS.map(function(r){return [r.id].concat(FIELDS.map(function(f){return r[f.key]==null?'':r[f.key];}));});
+    var csv='\uFEFF'+[h].concat(rows).map(function(r){return r.map(function(v){var s=String(v);return s.indexOf(';')>-1?'"'+s.replace(/"/g,'""')+'"':s;}).join(';');}).join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})); a.download=name+'.csv'; a.click(); toast('CSV exportado!');
+  }
+  function openGenericModal(id, defaults){
+    var form=document.getElementById('gForm');
+    document.getElementById('gEditId').value=id||'';
+    document.getElementById('gModalTitle').textContent=id?'Editar registro':'Novo registro';
+    var rec=id?RECORDS.find(function(r){return String(r.id)===String(id);}):(defaults||{});
+    document.getElementById('gFields').innerHTML=FIELDS.map(function(f){
+      var val=rec&&rec[f.key]!=null?rec[f.key]:(f.type==='date'?new Date().toISOString().slice(0,10):'');
+      if(f.type==='select'){
+        return '<div class="gf"><label>'+esc(f.label)+'</label><select name="'+f.key+'"'+(f.required?' required':'')+'>'+
+          f.options.map(function(o){return '<option value="'+esc(o)+'"'+(String(val)===String(o)?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div>';
+      }
+      return '<div class="gf"><label>'+esc(f.label)+'</label><input type="'+f.type+'" name="'+f.key+'" value="'+esc(val)+'"'+(f.type==='number'?' step="0.01"':'')+(f.required?' required':'')+'></div>';
+    }).join('');
+    document.getElementById('gModal').classList.add('open');
+  }
+  function closeGenericModal(){ document.getElementById('gModal').classList.remove('open'); }
+  function submitGenericModal(e){
+    e.preventDefault();
+    var form=document.getElementById('gForm');
+    var p={id:document.getElementById('gEditId').value||''};
+    FIELDS.forEach(function(f){ p[f.key]=form.elements[f.key]?form.elements[f.key].value:''; });
+    gsSave(p, function(){ closeGenericModal(); render(); toast('Salvo com sucesso!'); });
+  }
+  
+var F='all';
+function setF(v){ F=v; document.querySelectorAll('.chip').forEach(function(b){b.classList.toggle('active',b.dataset.f===v);}); render(); }
+function render(){
+  var concl=RECORDS.filter(function(r){return r.status==='Concluído';});
+  var faltas=RECORDS.filter(function(r){return r.status==='Faltou';}).length;
+  var taxa=(concl.length+faltas)>0?Math.round((concl.length/(concl.length+faltas))*100):100;
+  var fat=concl.reduce(function(a,r){return a+Number(r.valor||0);},0);
+  document.getElementById('kpis').innerHTML=
+    '<div class="kpi"><span>Agendamentos</span><strong>'+RECORDS.length+'</strong></div>'+
+    '<div class="kpi"><span>Confirmados</span><strong style="color:#0284c7">'+RECORDS.filter(function(r){return r.status==='Confirmado';}).length+'</strong></div>'+
+    '<div class="kpi"><span>Receita Concluída</span><strong style="color:#16a34a">'+brl(fat)+'</strong></div>'+
+    '<div class="kpi"><span>Taxa de Comparecimento</span><strong>'+taxa+'%</strong></div>';
+
+  var q=(document.getElementById('q').value||'').toLowerCase();
+  var list=RECORDS.filter(function(r){
+    if(F!=='all'&&r.status!==F)return false;
+    return !q||JSON.stringify(r).toLowerCase().indexOf(q)>-1;
+  }).sort(function(a,b){ return (b.data+' '+a.hora).localeCompare(a.data+' '+b.hora); });
+
+  var groups={};
+  list.forEach(function(r){ var d=r.data||'Sem data'; (groups[d]=groups[d]||[]).push(r); });
+  document.getElementById('timeline').innerHTML=Object.keys(groups).map(function(day){
+    var items=groups[day].sort(function(a,b){return String(a.hora).localeCompare(String(b.hora));});
+    return '<div class="day-group"><h2 class="day-label">📅 '+esc(day.split('-').reverse().join('/'))+' ('+items.length+')</h2>'+
+      items.map(function(r){
+        var dig=String(r.whatsapp||'').replace(/\D/g,'');
+        var msg='Olá '+r.cliente+'! Confirmando seu horário de '+r.servico+' no dia '+day.split('-').reverse().join('/')+' às '+r.hora+'.';
+        return '<div class="slot"><div class="time-box">'+esc(r.hora||'--:--')+'</div>'+
+          '<div class="slot-info"><strong>'+esc(r.cliente)+'<span class="st '+esc(r.status)+'">'+esc(r.status)+'</span></strong>'+
+          '<span>'+esc(r.servico)+(r.profissional?' · '+esc(r.profissional):'')+' · <b>'+brl(r.valor)+'</b></span></div>'+
+          '<div class="slot-act">'+
+            (r.status==='Confirmado'?'<button class="mini ok" onclick="setSt(\''+esc(r.id)+'\',\'Concluído\')">✓ Concluir</button><button class="mini" onclick="setSt(\''+esc(r.id)+'\',\'Faltou\')">Faltou</button>':'')+
+            (dig?'<a class="mini wa" target="_blank" href="https://wa.me/'+dig+'?text='+encodeURIComponent(msg)+'">Confirmar WA</a>':'')+
+            '<button class="mini" onclick="openGenericModal(\''+esc(r.id)+'\')">Editar</button>'+
+            '<button class="mini" onclick="gsDelete(\''+esc(r.id)+'\',render)">✕</button>'+
+          '</div></div>';
+      }).join('')+'</div>';
+  }).join('')||'<div style="padding:36px;text-align:center;color:var(--muted)">Nenhum horário encontrado.</div>';
+}
+function setSt(id,st){ gsPatch(id,{status:st},function(){render();toast('Atendimento marcado como '+st);}); }
+gsLoad(render);
+</script></body></html>

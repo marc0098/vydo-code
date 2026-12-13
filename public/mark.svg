@@ -1,6 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="64" fill="#0b1020"/>
-  <circle cx="128" cy="128" r="68" fill="none" stroke="#f4f2ff" stroke-width="8" opacity=".9"/>
-  <path d="M99 167V88h23l35 48V88h22v79h-22l-36-49v49H99Z" fill="#f4f2ff"/>
-  <circle cx="194" cy="61" r="10" fill="#8b5cf6"/>
+  <defs>
+    <linearGradient id="vydo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181B24"/>
+      <stop offset="100%" stop-color="#111215"/>
+    </linearGradient>
+    <linearGradient id="vydo-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6F86FF"/>
+      <stop offset="100%" stop-color="#4F6BFF"/>
+    </linearGradient>
+    <linearGradient id="vydo-lime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6FC84"/>
+      <stop offset="100%" stop-color="#D8F852"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="64" fill="url(#vydo-bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="none" stroke="#4F6BFF" stroke-opacity="0.32" stroke-width="4"/>
+  <rect x="28" y="48" width="200" height="160" rx="34" fill="#4F6BFF" fill-opacity="0.14"/>
+  <path d="M90 94L52 128L90 162" fill="none" stroke="url(#vydo-blue)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166 94L204 128L166 162" fill="none" stroke="url(#vydo-blue)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 82L114 174" fill="none" stroke="url(#vydo-lime)" stroke-width="22" stroke-linecap="round"/>
 </svg>

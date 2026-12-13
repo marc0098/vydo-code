@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+  <defs>
+    <linearGradient id="fundo" x2="0" y2="1">
+      <stop stop-color="#e9e9dc"/>
+      <stop offset="1" stop-color="#c1d0c4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fundo)" d="M0 0h1200v800H0z"/>
+  <path fill="#1b3d3a" d="M0 610c156-115 323-133 502-56 188 81 354 65 498-49 74-59 141-84 200-77v372H0z"/>
+  <circle cx="790" cy="284" r="203" fill="#d4df76"/>
+  <path fill="#f7f4e7" d="M740 507c57-133 147-205 270-218 66-7 130 10 190 52v280H740z" opacity=".86"/>
+  <path d="M117 0v800M161 0v800M205 0v800M249 0v800" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="290" cy="264" r="98" fill="#739883" opacity=".62"/>
+</svg>

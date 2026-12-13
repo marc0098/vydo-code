@@ -1,0 +1,120 @@
+{
+  "name": "vydo-duotone-filled",
+  "grid": 24,
+  "live": 20,
+  "paint": "fill",
+  "minBar": 1.8,
+  "stroke": {
+    "width": 2.2,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "radius": {
+    "outer": 2.5,
+    "inner": 1.2
+  },
+  "prefix": "vydo-ic",
+  "tones": {
+    "detail": {
+      "fallbackOpacity": 1,
+      "role": "primary tone; identifies the icon alone at 16 px"
+    },
+    "body": {
+      "fallbackOpacity": 0.4,
+      "role": "secondary mass of the shape"
+    }
+  },
+  "palette": {
+    "light": {
+      "default": {
+        "detail": { "hex": "#525866", "token": "--muted" },
+        "body": "#CFD5E2"
+      },
+      "hover": {
+        "detail": { "hex": "#111318", "token": "--ink" },
+        "body": "#B8C0D2"
+      },
+      "active": {
+        "detail": { "hex": "#4F6BFF", "token": "--accent" },
+        "body": "#C6D1FF"
+      },
+      "disabled": {
+        "detail": "#A9B0BE",
+        "body": "#E6E8EE"
+      }
+    },
+    "dark": {
+      "default": {
+        "detail": { "hex": "#A1A7B3", "token": "--muted" },
+        "body": "#343946"
+      },
+      "hover": {
+        "detail": { "hex": "#F5F6F8", "token": "--ink" },
+        "body": "#464C5E"
+      },
+      "active": {
+        "detail": "#8DA0FF",
+        "body": "#2D3975"
+      },
+      "disabled": {
+        "detail": "#5A6070",
+        "body": "#262A34"
+      }
+    }
+  },
+  "illustration": {
+    "sizes": [48, 96],
+    "tones": {
+      "body": ["#EDF1FF", "#C6D1FF"],
+      "detail": ["#6F86FF", "#4F6BFF"],
+      "accent": ["#E6FC84", "#C7E834"],
+      "accent2": ["#D9C8FF", "#9A7BFF"]
+    }
+  },
+  "sizes": [16, 20, 24],
+  "darkMode": "class",
+  "darkSelector": ["[data-theme=\"dark\"]"],
+  "rendering": "geometricPrecision",
+  "primaryCheck": true,
+  "context": {
+    "font": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    "radius": 12,
+    "brand": "#4F6BFF",
+    "onBrand": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "sidebar": "#F6F7F9",
+    "text": "#111318",
+    "border": "#E6E8EE",
+    "surfaceDark": "#1C1E24",
+    "sidebarDark": "#111215",
+    "textDark": "#F5F6F8",
+    "borderDark": "#2A2D37"
+  },
+  "rationale": [
+    {
+      "decision": "duotone-filled, grid 24, live 20",
+      "because": "Editorial SaaS design system with clean cards and muted controls; filled two-tone sits cohesively alongside geometric Plus Jakarta Sans and existing 24-grid icons",
+      "source": "src/app/globals.css:1-40; user selection"
+    },
+    {
+      "decision": "radius 2.5 outer / 1.2 inner",
+      "because": "--radius-control is 12 px; 12 * 0.2 = 2.4 -> 2.5 on a 24 grid",
+      "source": "src/app/globals.css:38"
+    },
+    {
+      "decision": "default detail --muted (#525866 / #A1A7B3), active --accent (#4F6BFF)",
+      "because": "Matches light/dark tokens and gives >= 4.5:1 non-text contrast in both modes",
+      "source": "src/app/globals.css:8,17,49-64"
+    },
+    {
+      "decision": "accent illustration highlight #E6FC84 -> #C7E834 (from --lime)",
+      "because": "Incorporates VydoFlow's signature lime accent on large 48/96px showcase variants while keeping 16-24px strictly duotone",
+      "source": "src/app/globals.css:15,55"
+    },
+    {
+      "decision": "darkSelector [data-theme=\"dark\"]",
+      "because": "ThemeToggle sets data-theme='dark' on document.documentElement",
+      "source": "src/components/ThemeToggle.tsx:15; src/app/globals.css:49"
+    }
+  ]
+}

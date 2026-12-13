@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vydo_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vydo_code}
+      POSTGRES_USER: ${POSTGRES_USER:-vydo_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    command:
+      - postgres
+      - -c
+      - max_connections=40
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - effective_cache_size=128MB
+      - -c
+      - work_mem=2MB
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vydo_owner} -d ${POSTGRES_DB:-vydo_code}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - vydo_net
+
+  vydo-code:
+    build: .
+    container_name: vydo_code
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 512m
+    networks:
+      - vydo_net
+      # Rede compartilhada com as instâncias VydoFlow (uma por cliente).
+      # É por aqui que cada instância consulta a licença em http://vydo-code:3000.
+      - vydoflow_net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: vydo_cloudflared
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      vydo-code:
+        condition: service_healthy
+    networks:
+      - vydo_net
+
+networks:
+  vydo_net:
+    driver: bridge
+  # Nome fixo: as instâncias entram com `external: true` e enxergam o site
+  # pelo DNS interno "vydo-code". O socket do Docker não é exposto.
+  vydoflow_net:
+    name: vydoflow
+    driver: bridge

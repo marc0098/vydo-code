@@ -1,0 +1,460 @@
+  <header class="barra">
+    <div class="barra-info">
+      <span class="ponto-ao-vivo" aria-hidden="true"></span>
+      <span class="barra-titulo">Editor visual</span>
+      <span class="barra-contexto">pronto para celular e computador</span>
+    </div>
+    <div class="barra-acoes">
+      <button class="botao botao-publicar" id="abrir-publicar" type="button">Publicar — R$ 30 <span aria-hidden="true">↗</span></button>
+      <button class="botao botao-baixar" id="baixar" type="button">Baixar (.zip) <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+
+  <nav class="mobile-view-switch" id="mobile-switch" role="tablist" aria-label="Alternar entre edição e prévia">
+    <button type="button" role="tab" aria-selected="true" class="mview-btn ativa" data-mview="editor">
+      ✏️ Editar site
+    </button>
+    <button type="button" role="tab" aria-selected="false" class="mview-btn" data-mview="previa">
+      <span class="ponto-ao-vivo" aria-hidden="true"></span> Ver prévia ao vivo
+    </button>
+  </nav>
+
+  <main class="estudio" data-mobile-view="editor">
+    <section class="editor" aria-label="Personalize seu site">
+      <div class="editor-intro">
+        <p class="chapeu"><span class="ponto-ao-vivo"></span> SEM PRECISAR SABER PROGRAMAR</p>
+        <h1>Monte seu site grátis<br>em 3 passos simples.</h1>
+        <p class="intro-texto">Escolha um visual pronto abaixo, troque os textos e fotos pelo seu negócio e baixe tudo pronto para colocar no ar.</p>
+      </div>
+
+      <section class="escolha-modelo" aria-labelledby="modelos-titulo">
+        <div class="escolha-modelo-cabecalho">
+          <div>
+            <h2 id="modelos-titulo">1. Escolha o estilo do seu site</h2>
+            <p>Cada opção tem visual e animações próprias. Você pode trocar quando quiser.</p>
+          </div>
+        </div>
+        <div class="modelos-grade" role="radiogroup" aria-labelledby="modelos-titulo">
+          <label class="modelo-cartao">
+            <input type="radio" name="modelo" value="loja" checked>
+            <img data-modelo-preview="loja" alt="">
+            <span class="modelo-cartao-texto"><b>Loja com pedidos</b><small>Mostre produtos com preço e receba pedidos no WhatsApp.</small></span>
+          </label>
+          <label class="modelo-cartao">
+            <input type="radio" name="modelo" value="catalogo">
+            <img data-modelo-preview="catalogo" alt="">
+            <span class="modelo-cartao-texto"><b>Cardápio / Catálogo</b><small>Vitrine organizada para o cliente escolher e pedir.</small></span>
+          </label>
+          <label class="modelo-cartao">
+            <input type="radio" name="modelo" value="portfolio">
+            <img data-modelo-preview="portfolio" alt="">
+            <span class="modelo-cartao-texto"><b>Portfólio</b><small>Destaque seus melhores trabalhos e fotos.</small></span>
+          </label>
+          <label class="modelo-cartao">
+            <input type="radio" name="modelo" value="bio">
+            <img data-modelo-preview="bio" alt="">
+            <span class="modelo-cartao-texto"><b>Links na bio</b><small>Página simples com seus links para o Instagram.</small></span>
+          </label>
+          <label class="modelo-cartao">
+            <input type="radio" name="modelo" value="institucional">
+            <img data-modelo-preview="institucional" alt="">
+            <span class="modelo-cartao-texto"><b>Site da empresa</b><small>Apresente o que você faz e como falar com você.</small></span>
+          </label>
+        </div>
+      </section>
+
+      <form id="form-editor" autocomplete="on">
+      <section class="guia-inicial" aria-labelledby="guia-titulo">
+        <div class="guia-cabecalho">
+          <span class="guia-simbolo" aria-hidden="true">?</span>
+          <div>
+            <h2 id="guia-titulo">Vamos começar pelo seu negócio</h2>
+            <p>As respostas ajudam a montar uma página mais útil para você.</p>
+          </div>
+        </div>
+        <label class="campo guia-pergunta">
+          <span>O que você oferece?</span>
+          <select data-cerebro="tipo">
+            <option value="produto">Produtos para vender</option>
+            <option value="servico">Serviços ou atendimentos</option>
+            <option value="portfolio">Meus trabalhos</option>
+            <option value="local">Um negócio que as pessoas podem visitar</option>
+            <option value="outro">Outra coisa</option>
+          </select>
+        </label>
+        <label class="campo guia-pergunta">
+          <span>O que você gostaria que a pessoa fizesse?</span>
+          <select data-cerebro="objetivo">
+            <option value="contato">Entre em contato comigo</option>
+            <option value="compra" selected>Escolha produtos e faça um pedido</option>
+            <option value="conhecer">Veja meus trabalhos</option>
+            <option value="visita">Encontre meu negócio</option>
+          </select>
+        </label>
+        <label class="campo guia-pergunta">
+          <span>Que fotos você já tem?</span>
+          <select data-cerebro="fotos">
+            <option value="produtos">Fotos dos produtos ou trabalhos</option>
+            <option value="equipe">Fotos minhas, da equipe ou do lugar</option>
+            <option value="ambas">Tenho os dois tipos</option>
+            <option value="nenhuma">Ainda não tenho fotos</option>
+          </select>
+        </label>
+        <label class="campo guia-pergunta">
+          <span>Seu WhatsApp</span>
+          <input name="whatsapp" inputmode="tel" placeholder="5511999999999" maxlength="20" autocomplete="tel">
+          <small id="whatsapp-ajuda">Inclua 55, o DDD e o número. Ex.: 5511999999999.</small>
+        </label>
+        <p class="guia-resposta" id="guia-resposta" role="status" aria-live="polite"></p>
+      </section>
+
+      <nav class="abas" aria-label="Etapas para criar seu site">
+        <button class="aba ativa" type="button" data-aba="conteudo" aria-current="step"><span>1</span> Seu negócio</button>
+        <button class="aba" type="button" data-aba="aparencia"><span>2</span> Cores</button>
+        <button class="aba" type="button" data-aba="fotos"><span>3</span> Fotos</button>
+      </nav>
+
+        <section class="painel-aba ativa" data-painel="conteudo">
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>1</span><h2>Conte o básico</h2></div>
+            <label class="campo"><span>Nome do negócio *</span><input name="escritorio" maxlength="120" required><small>Esse nome vai aparecer no seu site.</small></label>
+            <div class="duas-colunas">
+              <label class="campo"><span>O que você vende ou faz?</span><input name="categoria" maxlength="80" placeholder="Ex.: bolos, aulas de música"></label>
+              <label class="campo"><span>Em que cidade ou região?</span><input name="cidade" maxlength="80" placeholder="Ex.: Recife ou atendimento online"></label>
+            </div>
+            <label class="campo"><span>Uma frase para apresentar seu negócio</span><textarea name="topoTitulo" rows="2" maxlength="120" placeholder="Ex.: Bolos feitos para deixar sua comemoração especial"></textarea><small>Escreva como você explicaria para alguém que acabou de conhecer seu negócio.</small></label>
+            <label class="campo"><span>Mais alguma coisa importante?</span><textarea name="topoFrase" rows="3" maxlength="300" placeholder="Conte para quem é seu produto ou serviço, ou como funciona."></textarea></label>
+            <div class="duas-colunas">
+              <label class="campo"><span>Texto do botão principal (opcional)</span><input name="ctaTexto" maxlength="50" placeholder="Ex.: Fale comigo"></label>
+              <label class="campo"><span>Link do botão (opcional)</span><input name="ctaUrl" maxlength="2048" placeholder="Cole um endereço de site, se tiver"></label>
+            </div>
+            <small class="ajuda">Você pode deixar esses campos em branco. O botão de pedido usa o WhatsApp informado acima.</small>
+          </div>
+
+          <details class="grupo-extra">
+            <summary>Adicionar detalhes que ajudam as pessoas a escolher (opcional)</summary>
+            <div class="grupo-campos">
+            <p class="ajuda">Por exemplo: prazo, entrega, formas de atendimento ou experiência.</p>
+            <div class="duas-colunas">
+              <label class="campo"><span>Detalhe</span><input name="fato1Rotulo" maxlength="30" placeholder="Ex.: Entrega"></label>
+              <label class="campo"><span>O que escrever sobre isso?</span><input name="fato1Valor" maxlength="55" placeholder="Ex.: Em toda a cidade"></label>
+            </div>
+            <div class="duas-colunas">
+              <label class="campo"><span>Outro detalhe</span><input name="fato2Rotulo" maxlength="30"></label>
+              <label class="campo"><span>O que escrever sobre isso?</span><input name="fato2Valor" maxlength="55"></label>
+            </div>
+            <div class="duas-colunas">
+              <label class="campo"><span>Mais um detalhe</span><input name="fato3Rotulo" maxlength="30"></label>
+              <label class="campo"><span>O que escrever sobre isso?</span><input name="fato3Valor" maxlength="55"></label>
+            </div>
+            </div>
+          </details>
+
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>2</span><h2>O que você quer mostrar?</h2></div>
+            <p class="ajuda" id="ajuda-catalogo">Comece com um produto, serviço ou trabalho. Você pode adicionar mais depois.</p>
+            <label class="campo"><span>Título desta parte do site (opcional)</span><input name="destaquesTitulo" maxlength="100" placeholder="Ex.: Nossos produtos"></label>
+            <label class="campo"><span>Uma frase para apresentar (opcional)</span><textarea name="destaquesFrase" rows="2" maxlength="240" placeholder="O que as pessoas vão encontrar aqui?"></textarea></label>
+            <div id="campos-destaques"></div>
+          </div>
+
+          <details class="grupo-extra" data-links-bio hidden>
+            <summary>Editar os links da sua página</summary>
+            <div class="grupo-campos">
+              <p class="ajuda">Troque os nomes e endereços de exemplo pelos seus links. Endereços começam com https://.</p>
+              <div id="campos-links-bio"></div>
+            </div>
+          </details>
+
+          <details class="grupo-extra">
+            <summary>Contar a história do negócio (opcional)</summary>
+            <div class="grupo-campos">
+              <label class="campo"><span>Título</span><input name="sobreTitulo" maxlength="100" placeholder="Ex.: Feito com cuidado, desde o começo"></label>
+              <label class="campo"><span>Como começou e o que é importante no seu trabalho?</span><textarea name="apresentacao" rows="4" maxlength="1200" placeholder="Conte do seu jeito. Você pode falar sobre sua experiência, seus valores ou como trabalha."></textarea></label>
+              <div class="duas-colunas">
+                <label class="campo"><span>Seu nome ou da pessoa responsável</span><input name="responsavel" maxlength="100"></label>
+                <label class="campo"><span>O que aparece na foto?</span><input name="sobreImagemAlt" maxlength="160" placeholder="Ex.: A equipe na oficina"></label>
+              </div>
+              <label class="campo"><span>Uma frase sua para destacar (opcional)</span><textarea name="destaqueSobre" rows="2" maxlength="240"></textarea></label>
+            </div>
+          </details>
+
+          <details class="grupo-extra">
+            <summary>Explicar como funciona (opcional)</summary>
+            <div class="grupo-campos">
+              <p class="ajuda">Conte os passos desde o primeiro contato até a entrega ou conclusão do serviço.</p>
+              <label class="campo"><span>Título</span><input name="etapasTitulo" maxlength="100"></label>
+              <label class="campo"><span>O que a pessoa pode esperar?</span><textarea name="etapasFrase" rows="2" maxlength="240"></textarea></label>
+              <div id="campos-etapas"></div>
+            </div>
+          </details>
+
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>3</span><h2>Outras formas de contato (opcional)</h2></div>
+            <p class="ajuda">O WhatsApp já está no começo. Você também pode informar outros contatos ou endereço.</p>
+            <details class="grupo-extra">
+              <summary>Adicionar telefone, e-mail, endereço ou horário</summary>
+              <div class="grupo-extra-conteudo">
+            <label class="campo"><span>Telefone</span><input name="telefoneExibicao" inputmode="tel" maxlength="30"></label>
+            <label class="campo"><span>E-mail</span><input name="email" type="email" maxlength="120"></label>
+            <label class="campo"><span>Endereço</span><input name="enderecoLinha1" maxlength="140"></label>
+            <div class="duas-colunas">
+              <label class="campo"><span>Cidade, região ou complemento</span><input name="enderecoLinha2" maxlength="140"></label>
+              <label class="campo"><span>Horário ou disponibilidade</span><input name="horarioLinha1" maxlength="80"></label>
+            </div>
+            <label class="campo"><span>Informação adicional de horário</span><input name="horarioLinha2" maxlength="80"></label>
+              </div>
+            </details>
+          </div>
+
+          <details class="grupo-extra">
+            <summary>Responder perguntas comuns (opcional)</summary>
+            <div class="grupo-campos">
+              <div id="campos-duvidas"></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="painel-aba" data-painel="aparencia" hidden>
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>1</span><h2>Escolha o visual do site</h2></div>
+            <label class="campo"><span>Na abertura, você prefere uma foto ou uma cor?</span>
+              <select name="visual-hero">
+                <option value="foto">Usar uma foto</option>
+                <option value="cor">Usar uma cor</option>
+              </select>
+            </label>
+            <label class="campo"><span>Nos produtos ou trabalhos, você prefere foto ou cor?</span>
+              <select name="visual-destaques">
+                <option value="foto">Usar fotos</option>
+                <option value="cor">Usar blocos de cor</option>
+              </select>
+            </label>
+            <p class="ajuda">Você pode trocar essas opções depois e ver o resultado ao lado.</p>
+          </div>
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>2</span><h2>Cores</h2></div>
+            <p class="ajuda">Escolha uma cor para ver como fica. Você pode mudar depois.</p>
+            <label class="cor-campo"><span><b>Fundo claro</b><small>Fundo da página</small></span><input name="cor-papel" type="color" value="#f2f1e9"></label>
+            <label class="cor-campo"><span><b>Texto</b><small>Títulos e botões</small></span><input name="cor-tinta" type="color" value="#172f30"></label>
+            <label class="cor-campo"><span><b>Detalhes</b><small>Links e destaques</small></span><input name="cor-cobre" type="color" value="#356b5b"></label>
+          </div>
+          <div class="nota-editorial">
+            <span class="nota-simbolo">i</span>
+            <p>Suas respostas ficam neste navegador e entram no arquivo do site quando você baixar. Nada é enviado para um servidor.</p>
+          </div>
+        </section>
+
+        <section class="painel-aba" data-painel="fotos" hidden>
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>1</span><h2>Escolha uma foto principal</h2></div>
+            <p class="ajuda">Use uma imagem do seu aparelho ou cole um link público. Não tem foto agora? Sem problema: o site pode começar com a imagem original ou com uma cor.</p>
+            <div id="campos-fotos"></div>
+          </div>
+        </section>
+      </form>
+
+      <div class="navegacao-etapas">
+        <button class="acao-etapa acao-voltar" type="button" data-etapa-voltar hidden>Voltar</button>
+        <p id="etapa-status" role="status" aria-live="polite">Etapa 1 de 3: Seu negócio</p>
+        <button class="acao-etapa acao-continuar" type="button" data-etapa-continuar>Continuar para o visual</button>
+      </div>
+
+      <div class="editor-rodape">
+        <span><i></i> Só fica salvo neste navegador</span>
+        <span id="estado" role="status" aria-live="polite">Prévia pronta</span>
+      </div>
+    </section>
+
+    <section class="previa" aria-label="Prévia do site">
+      <div class="previa-topo">
+        <div>
+          <p class="chapeu">PRÉVIA AO VIVO</p>
+          <h2>Seu site, em tempo real.</h2>
+        </div>
+        <div class="tamanhos" role="group" aria-label="Tamanho da prévia">
+          <button type="button" class="tamanho ativa" data-largura="100%" aria-pressed="true">Computador</button>
+          <button type="button" class="tamanho" data-largura="390px" aria-pressed="false">Celular</button>
+        </div>
+      </div>
+      <div class="janela">
+        <iframe id="site-preview" title="Prévia ao vivo do seu site" loading="eager"></iframe>
+      </div>
+      <p class="dica-preview"><span>↳</span> A prévia é interativa. Role a página para conferir todas as seções.</p>
+    </section>
+  </main>
+
+  <div class="pub-modal-bg" id="modal-publicar" role="dialog" aria-modal="true" aria-labelledby="pub-titulo" hidden>
+    <div class="pub-modal">
+      <div class="pub-head">
+        <div>
+          <span class="pub-tag">NUVEM CLOUDFLARE · R$ 30</span>
+          <h2 id="pub-titulo">Publique seu site na nuvem agora</h2>
+        </div>
+        <button type="button" class="pub-close" id="fechar-publicar" aria-label="Fechar">✕</button>
+      </div>
+      <p class="pub-desc">
+        Enviamos seu site automaticamente para a nuvem da Cloudflare (99,99% online, HTTPS seguro). Assim que o Pix de R$ 30 for confirmado, seu endereço entra no ar imediatamente!
+      </p>
+      <label class="pub-field">
+        <span>Escolha o endereço do seu site</span>
+        <div class="pub-slug-row">
+          <span class="pub-domain">sites.vydocode.com.br/</span>
+          <input type="text" id="pub-slug" placeholder="meu-negocio" maxlength="40" autocomplete="off">
+        </div>
+        <small id="pub-preview-url">Seu link ficará: https://sites.vydocode.com.br/meu-negocio</small>
+      </label>
+      <p id="pub-status" class="pub-desc" style="font-weight:700;display:none"></p>
+      <ul class="pub-list">
+        <li>✓ Publicação automática na nuvem Cloudflare (não depende de servidor caseiro)</li>
+        <li>✓ Link pronto com cadeado HTTPS para Instagram, Google e WhatsApp</li>
+        <li>✓ Ativação imediata após Pix de R$ 30</li>
+      </ul>
+      <div class="pub-actions">
+        <button type="button" class="botao botao-publicar pub-go" id="confirmar-publicar">
+          Publicar na nuvem agora (R$ 30) ↗
+        </button>
+        <button type="button" class="pub-sec" id="cancelar-publicar">
+          Voltar para o editor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var btnAbrir = document.getElementById('abrir-publicar');
+    var modal = document.getElementById('modal-publicar');
+    var btnFechar = document.getElementById('fechar-publicar');
+    var btnCancelar = document.getElementById('cancelar-publicar');
+    var btnConfirmar = document.getElementById('confirmar-publicar');
+    var slugInput = document.getElementById('pub-slug');
+    var previewUrl = document.getElementById('pub-preview-url');
+    var statusEl = document.getElementById('pub-status');
+
+    function slugify(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 36) || 'meu-negocio';
+    }
+
+    function atualizarPreview() {
+      var clean = slugify(slugInput.value);
+      previewUrl.textContent = 'Seu link ficará: https://sites.vydocode.com.br/' + clean;
+    }
+
+    if (btnAbrir && modal) {
+      btnAbrir.addEventListener('click', function () {
+        var nomeInput = document.querySelector('input[name="escritorio"]');
+        slugInput.value = slugify(nomeInput ? nomeInput.value : '');
+        if (statusEl) { statusEl.style.display = 'none'; statusEl.textContent = ''; }
+        atualizarPreview();
+        modal.hidden = false;
+      });
+    }
+
+    function fechar() { if (modal) modal.hidden = true; }
+    if (btnFechar) btnFechar.addEventListener('click', fechar);
+    if (btnCancelar) btnCancelar.addEventListener('click', fechar);
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) fechar(); });
+    if (slugInput) slugInput.addEventListener('input', atualizarPreview);
+
+    // Alternador Mobile (Editar <-> Ver prévia ao vivo)
+    var estudioEl = document.querySelector('.estudio');
+    var switchBtns = document.querySelectorAll('[data-mview]');
+    if (estudioEl && switchBtns.length) {
+      switchBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var view = btn.getAttribute('data-mview') || 'editor';
+          estudioEl.setAttribute('data-mobile-view', view);
+          switchBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('ativa', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          // Atualiza altura do iframe pai imediatamente
+          setTimeout(function () {
+            try {
+              window.parent.postMessage(
+                { tipo: 'rito-gerador-altura', altura: Math.max(document.documentElement.scrollHeight, 680) },
+                '*'
+              );
+            } catch (e) {}
+          }, 40);
+        });
+      });
+    }
+
+    if (btnConfirmar) {
+      btnConfirmar.addEventListener('click', async function () {
+        var clean = slugify(slugInput.value);
+        var nomeInput = document.querySelector('input[name="escritorio"]');
+        var waInput = document.querySelector('input[name="whatsapp"]');
+        var modeloRadio = document.querySelector('input[name="modelo"]:checked');
+        var previewFrame = document.getElementById('site-preview');
+
+        var nome = (nomeInput && nomeInput.value.trim()) || 'Meu Negócio';
+        var whatsapp = (waInput && waInput.value.trim()) || '';
+        var modelo = modeloRadio ? modeloRadio.value : 'loja';
+        var html = previewFrame ? previewFrame.srcdoc : '';
+
+        if (!html || html.length < 100) {
+          if (statusEl) {
+            statusEl.style.display = 'block';
+            statusEl.style.color = '#dc2626';
+            statusEl.textContent = 'Aguarde a prévia carregar antes de publicar.';
+          }
+          return;
+        }
+
+        btnConfirmar.disabled = true;
+        btnConfirmar.textContent = 'Enviando para a nuvem Cloudflare...';
+        if (statusEl) { statusEl.style.display = 'none'; }
+
+        try {
+          var res = await fetch('/api/sites/publish', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              slug: clean,
+              html: html,
+              title: nome,
+              ownerName: nome,
+              whatsapp: whatsapp,
+              template: modelo
+            })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok) throw new Error(data.error || 'Falha ao publicar.');
+
+          var liveUrl = (data.site && data.site.url) || ('https://sites.vydocode.com.br/' + clean);
+          if (statusEl) {
+            statusEl.style.display = 'block';
+            statusEl.style.color = '#16a34a';
+            statusEl.textContent = '✓ Site salvo na nuvem! Link: ' + liveUrl + ' — Abrindo WhatsApp para confirmar o Pix de R$ 30...';
+          }
+
+          var msg = 'Olá! Acabei de publicar meu site na nuvem pela Vydo Code e quero ativar (Pix R$ 30):\n\n'
+            + '• Negócio: ' + nome + '\n'
+            + '• Link criado: ' + liveUrl + '\n'
+            + '• Modelo: ' + modelo;
+
+          window.open('https://wa.me/5538998274483?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        } catch (err) {
+          if (statusEl) {
+            statusEl.style.display = 'block';
+            statusEl.style.color = '#dc2626';
+            statusEl.textContent = 'Erro: ' + (err && err.message ? err.message : 'não foi possível publicar.');
+          }
+        } finally {
+          btnConfirmar.disabled = false;
+          btnConfirmar.textContent = 'Publicar na nuvem agora (R$ 30) ↗';
+        }
+      });
+    }
+  })();
+  </script>

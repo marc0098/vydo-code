@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controle de Estoque — VydoCode</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f8f6f3;--card:#ffffff;--elev:#f1ece6;--ink:#1c1917;--muted:#675f58;--line:#e5ddd4;--accent:#ea580c}
+  [data-theme="dark"]{--bg:#131110;--card:#1e1b18;--elev:#292520;--ink:#faf7f4;--muted:#a69c92;--line:#332d27}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 56px}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .top h1{margin:0;font-size:20px;font-weight:800}.top small{color:var(--muted);font-size:12px}
+  .alert-bar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:14px;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);color:#dc2626;font-weight:700;font-size:13px;margin-bottom:16px}
+  .alert-bar.show{display:flex}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.kpi span{font-size:11.5px;color:var(--muted);font-weight:700}.kpi strong{display:block;font-size:22px;margin-top:4px;font-family:"JetBrains Mono",monospace}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .bar input{flex:1;min-width:200px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;font-size:13px;cursor:pointer}
+  .btn-p{background:#ea580c;color:#fff}.btn-g{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn-g.active{background:#dc2626;color:#fff;border-color:#dc2626}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .item.crit{border-color:rgba(220,38,38,.45)}
+  .sku{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--muted);background:var(--elev);padding:3px 8px;border-radius:6px}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+  .badge.Normal{background:rgba(22,163,74,.14);color:#16a34a}.badge.Baixo{background:rgba(217,119,6,.16);color:#d97706}.badge.Zerado{background:rgba(220,38,38,.16);color:#dc2626}
+  .item h3{margin:0;font-size:15.5px;font-weight:800}
+  .meter{height:8px;border-radius:999px;background:var(--elev);overflow:hidden}.meter i{display:block;height:100%;border-radius:999px}
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--elev);padding:10px;border-radius:12px;font-size:11.5px}
+  .prices strong{display:block;font-size:13px;font-family:"JetBrains Mono",monospace;margin-top:2px}
+  .stepper{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+  .qty-ctrl{display:flex;align-items:center;gap:6px}
+  .qbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--elev);color:var(--ink);font-size:16px;font-weight:900;cursor:pointer}
+  .qbtn.plus{background:#ea580c;color:#fff;border-color:#ea580c}
+  .qval{min-width:36px;text-align:center;font-family:"JetBrains Mono",monospace;font-weight:800;font-size:15px}
+  
+  .gmodal-bg{position:fixed;inset:0;background:rgba(10,12,18,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
+  .gmodal-bg.open{display:flex}
+  .gmodal{width:100%;max-width:520px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .gmodal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.gmodal-head h3{margin:0;font-size:18px;font-weight:800}
+  .gclose{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--elev);color:var(--ink);cursor:pointer}
+  .ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gf label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .gf input,.gf select{width:100%;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+  .gfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .gbtn-sec{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--elev);color:var(--ink);font-weight:700;cursor:pointer}
+  .gbtn-pri{min-height:40px;padding:0 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:800;cursor:pointer}
+  .toast{position:fixed;right:18px;bottom:18px;background:#111318;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:99}
+  .toast.show{opacity:1;transform:none}
+  @media(max-width:560px){.ggrid{grid-template-columns:1fr}}
+
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Central de Estoque & Inventário</h1><small>Entrada/saída rápida em 1 clique com alerta automático</small></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="openGenericModal('',{status:'Normal',quantidade:10,minimo:5})">+ Novo Produto</button>
+      <button class="btn btn-g" onclick="exportCsv('estoque')">CSV</button>
+      <button class="btn btn-g" onclick="toggleDark()">◐</button>
+    </div>
+  </div>
+  <div class="alert-bar" id="alertBar"><span id="alertTxt"></span><button class="btn btn-g" style="min-height:32px;font-size:12px" onclick="toggleCrit()">Ver só críticos</button></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="bar">
+    <input id="q" placeholder="Buscar produto, SKU ou categoria..." oninput="render()">
+    <button class="btn btn-g" id="critBtn" onclick="toggleCrit()">⚠ Só Estoque Crítico</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="gmodal-bg" id="gModal" onclick="if(event.target===this)closeGenericModal()">
+  <div class="gmodal">
+    <div class="gmodal-head"><h3 id="gModalTitle">Novo registro</h3><button type="button" class="gclose" onclick="closeGenericModal()">✕</button></div>
+    <form id="gForm" onsubmit="submitGenericModal(event)">
+      <input type="hidden" id="gEditId">
+      <div class="ggrid" id="gFields"></div>
+      <div class="gfoot"><button type="button" class="gbtn-sec" onclick="closeGenericModal()">Cancelar</button><button type="submit" class="gbtn-pri">Salvar na planilha</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+
+  var IS_GS = typeof google !== 'undefined' && google.script && google.script.run;
+  var RECORDS = [{"id":"REG-001","codigo":"SKU-001","produto":"Camiseta Algodão Preta M","categoria":"Vestuário","quantidade":24,"minimo":10,"custo":28,"preco":69.9,"status":"Normal"},{"id":"REG-002","codigo":"SKU-002","produto":"Garrafa Térmica 500ml","categoria":"Acessórios","quantidade":4,"minimo":8,"custo":35,"preco":89.9,"status":"Baixo"},{"id":"REG-003","codigo":"SKU-003","produto":"Caderno Inteligente A5","categoria":"Papelaria","quantidade":15,"minimo":6,"custo":42,"preco":98,"status":"Normal"},{"id":"REG-004","codigo":"SKU-004","produto":"Fone Bluetooth Sport","categoria":"Eletrônicos","quantidade":0,"minimo":5,"custo":55,"preco":139.9,"status":"Zerado"},{"id":"REG-005","codigo":"SKU-005","produto":"Caneca Personalizada 325ml","categoria":"Brindes","quantidade":3,"minimo":10,"custo":14,"preco":39.9,"status":"Baixo"},{"id":"REG-006","codigo":"SKU-006","produto":"Mochila Executiva Impermeável","categoria":"Acessórios","quantidade":9,"minimo":4,"custo":78,"preco":189.9,"status":"Normal"}];
+  var FIELDS = [{"key":"codigo","label":"Código SKU","type":"text","required":true},{"key":"produto","label":"Produto","type":"text","required":true},{"key":"categoria","label":"Categoria","type":"select","options":["Vestuário","Acessórios","Papelaria","Eletrônicos","Brindes","Outros"],"required":true},{"key":"quantidade","label":"Qtd Atual","type":"number","required":true},{"key":"minimo","label":"Qtd Mínima","type":"number","required":true},{"key":"custo","label":"Custo (R$)","type":"number","required":true},{"key":"preco","label":"Preço Venda (R$)","type":"number","required":true},{"key":"status","label":"Status","type":"select","options":["Normal","Baixo","Zerado"],"required":true}];
+  function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function toast(m){ var t=document.getElementById('toast'); if(!t)return; t.textContent=m; t.classList.add('show'); clearTimeout(window.__tt); window.__tt=setTimeout(function(){t.classList.remove('show');},2200); }
+  function toggleDark(){ var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',d); try{localStorage.setItem('vydo_p_theme',d);}catch(e){} }
+  (function(){ try{ var s=localStorage.getItem('vydo_p_theme')||localStorage.getItem('vydo-theme'); if(s==='dark')document.documentElement.setAttribute('data-theme','dark'); }catch(e){} })();
+  function gsLoad(cb){ if(!IS_GS){ cb(); return; } google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).getDashboardData(); }
+  function gsSave(payload, cb){
+    if(!IS_GS){
+      if(payload.id){ RECORDS=RECORDS.map(function(r){ return String(r.id)===String(payload.id)?payload:r; }); }
+      else { payload.id='REG-'+String(Date.now()).slice(-6); RECORDS.unshift(payload); }
+      cb(); return;
+    }
+    google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).saveRecord(payload);
+  }
+  function gsPatch(id, patch, cb){
+    if(!IS_GS){
+      RECORDS=RECORDS.map(function(r){ return String(r.id)===String(id)?Object.assign({},r,patch):r; });
+      cb(); return;
+    }
+    google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).patchFields(id, patch);
+  }
+  function gsDelete(id, cb){
+    if(!confirm('Excluir este registro?')) return;
+    if(!IS_GS){ RECORDS=RECORDS.filter(function(r){ return String(r.id)!==String(id); }); cb(); return; }
+    google.script.run.withSuccessHandler(function(d){ RECORDS=d.records; cb(); }).deleteRecord(id);
+  }
+  function exportCsv(name){
+    var h=['ID'].concat(FIELDS.map(function(f){return f.label;}));
+    var rows=RECORDS.map(function(r){return [r.id].concat(FIELDS.map(function(f){return r[f.key]==null?'':r[f.key];}));});
+    var csv='\uFEFF'+[h].concat(rows).map(function(r){return r.map(function(v){var s=String(v);return s.indexOf(';')>-1?'"'+s.replace(/"/g,'""')+'"':s;}).join(';');}).join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})); a.download=name+'.csv'; a.click(); toast('CSV exportado!');
+  }
+  function openGenericModal(id, defaults){
+    var form=document.getElementById('gForm');
+    document.getElementById('gEditId').value=id||'';
+    document.getElementById('gModalTitle').textContent=id?'Editar registro':'Novo registro';
+    var rec=id?RECORDS.find(function(r){return String(r.id)===String(id);}):(defaults||{});
+    document.getElementById('gFields').innerHTML=FIELDS.map(function(f){
+      var val=rec&&rec[f.key]!=null?rec[f.key]:(f.type==='date'?new Date().toISOString().slice(0,10):'');
+      if(f.type==='select'){
+        return '<div class="gf"><label>'+esc(f.label)+'</label><select name="'+f.key+'"'+(f.required?' required':'')+'>'+
+          f.options.map(function(o){return '<option value="'+esc(o)+'"'+(String(val)===String(o)?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div>';
+      }
+      return '<div class="gf"><label>'+esc(f.label)+'</label><input type="'+f.type+'" name="'+f.key+'" value="'+esc(val)+'"'+(f.type==='number'?' step="0.01"':'')+(f.required?' required':'')+'></div>';
+    }).join('');
+    document.getElementById('gModal').classList.add('open');
+  }
+  function closeGenericModal(){ document.getElementById('gModal').classList.remove('open'); }
+  function submitGenericModal(e){
+    e.preventDefault();
+    var form=document.getElementById('gForm');
+    var p={id:document.getElementById('gEditId').value||''};
+    FIELDS.forEach(function(f){ p[f.key]=form.elements[f.key]?form.elements[f.key].value:''; });
+    gsSave(p, function(){ closeGenericModal(); render(); toast('Salvo com sucesso!'); });
+  }
+  
+var ONLY_CRIT=false;
+function toggleCrit(){ ONLY_CRIT=!ONLY_CRIT; document.getElementById('critBtn').classList.toggle('active',ONLY_CRIT); render(); }
+function render(){
+  var custoT=RECORDS.reduce(function(a,r){return a+Number(r.quantidade||0)*Number(r.custo||0);},0);
+  var vendaT=RECORDS.reduce(function(a,r){return a+Number(r.quantidade||0)*Number(r.preco||0);},0);
+  var crits=RECORDS.filter(function(r){return Number(r.quantidade||0)<=Number(r.minimo||0);});
+  var ab=document.getElementById('alertBar');
+  ab.classList.toggle('show',crits.length>0);
+  document.getElementById('alertTxt').textContent='⚠ Atenção: '+crits.length+' produto(s) estão com estoque baixo ou zerado.';
+  document.getElementById('kpis').innerHTML=
+    '<div class="kpi"><span>Capital Parado (Custo)</span><strong>'+brl(custoT)+'</strong></div>'+
+    '<div class="kpi"><span>Valor de Venda Total</span><strong style="color:#16a34a">'+brl(vendaT)+'</strong></div>'+
+    '<div class="kpi"><span>Lucro Potencial</span><strong style="color:#ea580c">'+brl(vendaT-custoT)+'</strong></div>'+
+    '<div class="kpi"><span>Itens para Repor</span><strong style="color:#dc2626">'+crits.length+'</strong></div>';
+
+  var q=(document.getElementById('q').value||'').toLowerCase();
+  var list=RECORDS.filter(function(r){
+    if(ONLY_CRIT&&Number(r.quantidade||0)>Number(r.minimo||0))return false;
+    return !q||JSON.stringify(r).toLowerCase().indexOf(q)>-1;
+  });
+  document.getElementById('grid').innerHTML=list.map(function(r){
+    var qtd=Number(r.quantidade||0), min=Math.max(1,Number(r.minimo||1));
+    var st=qtd<=0?'Zerado':(qtd<=min?'Baixo':'Normal');
+    var pct=Math.min(100,Math.round((qtd/(min*2))*100));
+    var col=st==='Zerado'?'#dc2626':(st==='Baixo'?'#d97706':'#16a34a');
+    var margem=Number(r.preco||0)>0?Math.round(((Number(r.preco)-Number(r.custo||0))/Number(r.preco))*100):0;
+    return '<article class="item '+(st!=='Normal'?'crit':'')+'">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span class="sku">'+esc(r.codigo)+' · '+esc(r.categoria)+'</span><span class="badge '+st+'">'+st+'</span></div>'+
+      '<h3>'+esc(r.produto)+'</h3>'+
+      '<div><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:4px"><span>Nível atual: <b>'+qtd+' un</b></span><span>Mínimo: '+min+'</span></div><div class="meter"><i style="width:'+pct+'%;background:'+col+'"></i></div></div>'+
+      '<div class="prices"><div>Custo<strong>'+brl(r.custo)+'</strong></div><div>Venda<strong>'+brl(r.preco)+'</strong></div><div>Margem<strong style="color:#16a34a">'+margem+'%</strong></div></div>'+
+      '<div class="stepper"><div class="qty-ctrl"><button class="qbtn" onclick="stepQty(\''+esc(r.id)+'\',-1)">−</button><span class="qval">'+qtd+'</span><button class="qbtn plus" onclick="stepQty(\''+esc(r.id)+'\',1)">+</button></div>'+
+      '<div style="display:flex;gap:6px"><button class="qbtn" style="width:auto;padding:0 10px;font-size:12px" onclick="openGenericModal(\''+esc(r.id)+'\')">Editar</button><button class="qbtn" style="font-size:12px" onclick="gsDelete(\''+esc(r.id)+'\',render)">✕</button></div></div></article>';
+  }).join('');
+}
+function stepQty(id,delta){
+  var r=RECORDS.find(function(x){return String(x.id)===String(id);});
+  if(!r)return;
+  var nq=Math.max(0,Number(r.quantidade||0)+delta);
+  var nst=nq===0?'Zerado':(nq<=Number(r.minimo||0)?'Baixo':'Normal');
+  gsPatch(id,{quantidade:nq,status:nst},function(){render();toast('Estoque atualizado: '+nq+' un');});
+}
+gsLoad(render);
+</script></body></html>
