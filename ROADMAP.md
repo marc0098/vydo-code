@@ -18,7 +18,7 @@ Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore 
 
 ### Testes do navegador interno
 
-O tema e a animação começam no HTML e CSS. O editor recebe o formulário no iframe renderizado pelo servidor. As cinco ferramentas usam as mesmas regras de `public/lab-generate.js` durante o carregamento e depois que o React inicia. A geração básica funciona sem os pacotes do Next.js. A exportação em PNG, a busca e os favoritos ainda precisam deles.
+O tema e a animação começam no HTML e CSS. O editor recebe o formulário no iframe renderizado pelo servidor. As cinco ferramentas usam as mesmas regras de `public/lab-generate.js` durante o carregamento e depois que o React inicia. Em caso de falha dos scripts do Next.js, os controles em src/app/mobile-controls.ts atendem o menu, o mascote, a busca, filtros, favoritos, compartilhamento, prévias e exportação PNG. Os dados dos favoritos duram apenas durante a navegação na página quando o armazenamento está indisponível. O Instagram no Android também recebe um link para /criador-de-sites/editor em tela cheia.
 
 Com Node 22+, Chrome e playwright-core disponível, execute no diretório do projeto
 
@@ -28,7 +28,7 @@ node scripts/check-public-flows.cjs https://vydocode.com.br/ all
 node scripts/check-public-flows.cjs https://vydocode.com.br/ restricted
 ```
 
-Para manter a instalação de testes fora do projeto, use `npm.cmd install --prefix "$env:TEMP\vydo-e2e" playwright-core --ignore-scripts` e defina `$env:NODE_PATH="$env:TEMP\vydo-e2e\node_modules"`. Também é possível testar grupos separados com `home`, `tools`, `sites`, `extras` e `network`. A simulação usa o Chrome com viewport móvel e identificação de navegador interno. O perfil restricted bloqueia armazenamento, clipboard e os scripts do Next.js. Os testes não publicam sites de terceiros nem iniciam pagamentos.
+Para manter a instalação de testes fora do projeto, use `npm.cmd install --prefix "$env:TEMP\vydo-e2e" playwright-core --ignore-scripts` e defina `$env:NODE_PATH="$env:TEMP\vydo-e2e\node_modules"`. Também é possível testar grupos separados com `home`, `tools`, `sites`, `extras` e `network`. A simulação usa o Chrome com viewport móvel e identificação de navegador interno. O perfil restricted bloqueia armazenamento, clipboard e os scripts do Next.js, inclusive o carregamento externo do gerador. Testa toques, edição e download do ZIP e PNG. Os testes não publicam sites de terceiros nem iniciam pagamentos.
 
 - [ ] Validar em aparelhos físicos no Instagram para Android e iOS, inclusive salvamento e compartilhamento de arquivos pelo sistema.
 - [ ] Validar a contratação de hospedagem em ambiente de teste de pagamentos. O Pix de apoio continua identificado como teste.

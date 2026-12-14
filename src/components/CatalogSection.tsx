@@ -339,6 +339,21 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
   const [filter, select] = useState('Todos')
   const [sort, order] = useState('featured')
   const { favorites, toggle, temporary } = useFavorites()
+  useEffect(() => {
+    const section = document.getElementById(brand.anchors.projects)
+    if (!section) return
+    section.dataset.active = 'true'
+    const input = section.querySelector('input')
+    const sort = section.querySelector('select')
+    if (input) search(input.value)
+    if (sort) order(sort.value)
+    if (section.dataset.filter) select(section.dataset.filter)
+    section.querySelectorAll<HTMLElement>('[data-lite-hidden]').forEach(el => delete el.dataset.liteHidden)
+    section.querySelectorAll<HTMLElement>('[data-project]').forEach(el => el.style.removeProperty('order'))
+    section.querySelector('[data-empty]')?.remove()
+    section.querySelectorAll('[data-lite-share]').forEach(el => el.remove())
+    section.classList.remove('lite-list')
+  }, [])
   const byDate = (a: LabItem, b: LabItem) => (b.launched || '').localeCompare(a.launched || '')
   const latest = items.filter((item) => item.launched).sort(byDate)
   const candidates = filter === 'Favoritos' ? [...items, pro] : items
@@ -363,7 +378,7 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
     const track = () =>
       void sendMetricEvent({ eventType: 'cta_click', path, ...(!item.icon && { itemId: item.id }) })
     return (
-      <article key={item.id} className="lab-project" data-project={item.id}>
+      <article key={item.id} className="lab-project" data-project={item.id} data-category={category(item)} data-date={item.launched}>
         <div className="lab-art">
           <a href={path} onClick={track} tabIndex={-1}>
             <span className="cover-label">Abrir {item.title}</span>

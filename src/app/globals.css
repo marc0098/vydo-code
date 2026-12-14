@@ -5988,3 +5988,20 @@ html.zf-crm-rage body {
 @keyframes vydo-result { from { opacity: .4; transform: translateY(6px); } }
 .lab-tool form output:not(:empty) { display:block; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; line-height:1.55; }
 .lab-tool form output:empty { display:none; }
+.ig-browser-help { display:none; }
+.direct-editor { display:none }
+html[data-instagram] .direct-editor { display:inline-flex; margin-bottom:14px }
+html[data-instagram] .ig-browser-help {
+  display:block; margin:0 auto; padding:9px 16px; max-width:720px;
+  font-size:13px; line-height:1.5; background:rgba(112,105,242,.1);
+}
+.ig-browser-help summary { cursor:pointer; font-weight:600 }
+.ig-browser-help input { width:100%; padding:9px; color:inherit; background:transparent; border:1px solid currentColor; border-radius:8px }
+.lab-project[data-lite-hidden], .lite-list .collection-heading { display:none!important }
+.lite-list .lab-grid { display:contents }
+.lite-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:16px }
+.lite-list > :not(.lab-grid) { grid-column:1/-1 }
+.lab-art button[aria-pressed=true] svg { fill:currentColor }
+.lab-tool form:has([data-lite-actions]) + .lab-result { display:none }
+[data-lite-actions] { min-width:0; width:100%; flex-wrap:wrap }
+[data-lite-actions] textarea { width:100% }

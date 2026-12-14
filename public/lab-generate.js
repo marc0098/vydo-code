@@ -82,3 +82,46 @@ export function generate(kind, values) {
   }
   throw new Error('Ferramenta desconhecida')
 }
+
+export function drawPoster(ctx, slides, slide, story, style) {
+  const height = story ? 1920 : 1350
+  const light = style === 'Limão'
+  ctx.fillStyle = light ? '#d4fc45' : style === 'Grafite' ? '#111318' : '#5343db'
+  ctx.fillRect(0, 0, 1080, height)
+  ctx.fillStyle = light ? '#111318' : '#d4fc45'
+  const top = story ? 280 : 95
+  ctx.font = 'bold 44px monospace'
+  ctx.fillText('</>  ' + (slide + 1) + ' / ' + slides.length, 80, top + 50)
+  ctx.fillRect(80, top + 95, 920, 5)
+  ctx.fillRect(80, height - top - 100, 920, 5)
+  ctx.font = 'bold 36px Arial'
+  ctx.fillText('Vydo Code Lab   ·   @marcelo.vydo', 80, height - top - 20)
+  ctx.fillStyle = light ? '#111318' : 'white'
+  let lines = [],
+    size = 108
+  for (; size >= 20; size -= 2) {
+    ctx.font = 'bold ' + size + 'px Arial'
+    lines = []
+    for (const para of slides[slide].split('\n')) {
+      let current = ''
+      for (const word of para.split(/\s+/)) {
+        if (ctx.measureText(current + ' ' + word).width > 910 && current) {
+          lines.push(current)
+          current = ''
+        }
+        current += (current ? ' ' : '') + word
+      }
+      lines.push(current)
+    }
+    if (
+      lines.length * size * 1.18 < height - 2 * top - 290 &&
+      lines.every((x) => ctx.measureText(x).width <= 910)
+    )
+      break
+  }
+  ctx.textBaseline = 'middle'
+  lines.forEach((line, i) => {
+    ctx.fillText(line, 80, height / 2 + (i - (lines.length - 1) / 2) * size * 1.18, 920)
+  })
+  ctx.textBaseline = 'alphabetic'
+}

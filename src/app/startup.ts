@@ -1,8 +1,21 @@
+import { mobileControls } from './mobile-controls'
+
 // Runs before hydration. Only the tool whose React controls are not ready
 // uses the browser module. Never send form contents over the network.
 export const startup = String.raw`
 (() => {
   const root = document.documentElement
+  ${mobileControls}
+  if (/Instagram/i.test(navigator.userAgent) && /Android/i.test(navigator.userAgent)) {
+    root.dataset.instagram = 'true'
+    document.addEventListener('DOMContentLoaded', () => {
+      const address = document.querySelector('[data-browser-address]')
+      if (address) {
+        address.value = location.origin + location.pathname + location.hash
+        address.addEventListener('click', () => address.select())
+      }
+    })
+  }
   try {
     if (localStorage.getItem('vydo-theme') === 'dark') root.dataset.theme = 'dark'
   } catch {}
@@ -33,6 +46,7 @@ export const startup = String.raw`
     out.textContent = ''
     delete out.dataset.pending
     delete out.dataset.generated
+    form.querySelector('[data-lite-actions]')?.remove()
   })
   document.addEventListener('submit', async event => {
     const form = event.target
@@ -42,7 +56,7 @@ export const startup = String.raw`
     out.dataset.pending = 'true'
     out.textContent = 'Gerando…'
     try {
-      const {generate} = await import('/lab-generate.js')
+      const {generate, drawPoster} = window.vydoTools || await import('/lab-generate.js?v=2')
       if (form.dataset.ready || !out.textContent) return
       delete out.dataset.pending
       const values = Array.from(form.querySelectorAll('input,textarea'), x => x.value.trim())
@@ -59,6 +73,8 @@ export const startup = String.raw`
       }
       out.dataset.generated = 'true'
       out.textContent = result.join('\n\n')
+      form.querySelector('[data-lite-actions]')?.remove()
+      addActions(form, result, drawPoster)
     } catch {
       delete out.dataset.pending
       if (!form.dataset.ready) out.textContent = 'Sem conexão com a ferramenta. Verifique a rede e tente de novo.'

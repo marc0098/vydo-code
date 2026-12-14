@@ -65,6 +65,7 @@ export default async function CriadorDeSitesPage() {
           </p>
         </div>
 
+        <a href="/criador-de-sites/editor" className="lab-btn direct-editor">Abrir editor em tela cheia</a>
         <SiteBuilderEmbed />
       </section>
 

@@ -29,6 +29,11 @@ export default function RootLayout({
     <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: startup }} />
+        <details className="ig-browser-help">
+          <summary>Precisa abrir no navegador?</summary>
+          <p>No menu ⋮ do Instagram, escolha “Abrir no navegador”. Se preferir, copie este endereço para o Chrome.</p>
+          <input readOnly data-browser-address="" aria-label="Endereço da página" />
+        </details>
         {children}
       </body>
     </html>

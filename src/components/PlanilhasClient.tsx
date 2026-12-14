@@ -319,6 +319,8 @@ export function PlanilhasClient() {
                     <button
                       type="button"
                       onClick={() => setPreviewSys(sys)}
+                      data-preview={`/planilhas/preview/${sys.slug}.html`}
+                      ref={button => { if (button) button.dataset.active = "true" }}
                       className="vydo-sheets-preview-btn"
                     >
                       Testar painel

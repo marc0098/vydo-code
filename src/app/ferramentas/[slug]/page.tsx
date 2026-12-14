@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { notFound } from 'next/navigation'
 import { browserTools, projectPath, brand } from '@/data/catalog'
 import { LabHeader } from '@/components/HeroSection'
@@ -50,6 +52,10 @@ export default async function Page({ params }: Props) {
       <main>
         <h1 className="lab-tool-title">{item.title}</h1>
         <p>{item.description} Usa modelos locais, sem enviar seus textos para uma IA.</p>
+        <script type="module" dangerouslySetInnerHTML={{
+          __html: (await readFile(join(process.cwd(), 'public/lab-generate.js'), 'utf8')) +
+            '\nwindow.vydoTools = { generate, drawPoster }'
+        }} />
         <ToolStudio key={slug} kind={slug as Kind} path={path} title={item.title} />
         <section className="lab-news">
           <h2>Experimente também</h2>

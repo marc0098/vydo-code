@@ -37,6 +37,12 @@ export function Instagram({ children = 'Instagram' }: { children?: React.ReactNo
 export function LabHeader() {
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  useEffect(() => {
+    const button = document.querySelector<HTMLElement>('.lab-menu')
+    if (!button) return
+    button.dataset.active = 'true'
+    setOpen(button.getAttribute('aria-expanded') === 'true')
+  }, [])
   const menu = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!open) return
@@ -88,6 +94,12 @@ export function LabHeader() {
 export function HeroSection() {
   const gradient = useId()
   const [joke, setJoke] = useState(false)
+  useEffect(() => {
+    const orbit = document.querySelector<HTMLElement>('.lab-orbit')
+    if (!orbit) return
+    orbit.dataset.active = 'true'
+    setJoke(orbit.getAttribute('aria-pressed') === 'true')
+  }, [])
   return (
     <section className="lab-intro" id={brand.anchors.start}>
       <div className="lab-copy">

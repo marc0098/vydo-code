@@ -25,6 +25,8 @@ export function AboutSection() {
       </div>
       <form
         id={brand.anchors.ideas}
+        data-idea={brand.whatsapp}
+        ref={form => { if (form) form.dataset.active = 'true' }}
         onSubmit={(e) => {
           e.preventDefault()
           if (idea.trim())
