@@ -1,6 +1,6 @@
 # Vydo Code Lab 2.0
 
-Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore original já tinha arquivos alterados, removidos e fora do Git. Commit local preparado. Envio e publicação ficam a cargo do Marcelo.
+Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore original já tinha arquivos alterados, removidos e fora do Git. Deploy via Docker Compose no servidor doméstico.
 
 ## Implementação
 
@@ -11,7 +11,7 @@ Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore 
 - [x] 5. Apresentar Marcelo com um mascote, direcionar ao Instagram e preparar sugestões por WhatsApp. Nenhuma mensagem é enviada automaticamente.
 - [x] 6. Preservar os 100 prompts e incluir histórico, favoritos, edição do mestre, link individual, acesso aleatório e paginação. Os campos opcionais imagem e video aceitam referências locais.
 - [x] 7. Criar bio, ganchos, calendário de 30 dias, prompts de retratos e carrosséis com modelos locais. PNG por slide em 1080 × 1350 ou 1080 × 1920.
-- [x] 8. SEO, sitemap, robots, JSON-LD, imagem social, otimização AVIF/WebP e eventos.
+- [x] 8. SEO, sitemap, robots, JSON-LD, imagem social, entrega direta das imagens e eventos.
 - [x] 9. Testes locais e documentação. Pendências de homologação abaixo.
 
 ## Como retomar
@@ -68,3 +68,9 @@ Os novos eventos não incluem textos de formulário, prompts personalizados ou r
 - Arquivos desta rodada em src/components (CatalogSection, AboutSection, VydoFlowSpotlight, CoffeeSupportSection), src/app/globals.css e src/data/catalog.ts.
 
 Configure AUTH_SECRET e ADMIN_PASSWORD no ambiente local e use valores fortes e exclusivos no servidor. O primeiro administrador precisa de ADMIN_PASSWORD para ser criado.
+
+## Imagens no servidor doméstico
+
+- [x] Desativar o otimizador nativo do Next.js. O carregamento de sharp termina com SIGILL (132) no AMD C-60. Manter images.unoptimized habilitado neste servidor.
+- Teste após cada deploy com `node scripts/check-home-images.mjs https://vydocode.com.br/`.
+- [ ] Gerar variantes WebP ou AVIF antes do deploy para reduzir o tráfego sem processamento no servidor.

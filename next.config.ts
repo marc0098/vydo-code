@@ -44,7 +44,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   serverExternalPackages: ['pg'],
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // The production AMD C-60 exits with SIGILL when loading native sharp.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
