@@ -142,3 +142,11 @@ export function projectPath(item: LabItem) {
     ? item.deliveryUrl
     : '/lab/' + encodeURIComponent(item.id)
 }
+export const storyLab: LabItem = {
+  id:'story-lab', title:'Vydo Story Lab', category:'sistema', categoryLabel:'Design',
+  image:'/criador-de-sites/fotos/modelos/photo-1495474472287-4d71bcdd2085.webp',
+  description:'Personalize figurinhas e monte Stories com suas fotos. Baixe a arte pronta ou o PNG transparente.',
+  tier:'free', priceLabel:'Grátis', deliveryUrl:'/story-lab', ctaLabel:'Criar meu Story',
+  tags:['Instagram','Figurinhas'], highlights:['Figurinhas editáveis','Fotos no dispositivo','PNG transparente'],
+  meta:'240 figurinhas • 30 coleções', featured:true, icon:'skill',
+}

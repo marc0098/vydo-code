@@ -3,6 +3,12 @@ import { redirect } from 'next/navigation'
 import { LoginForm } from '@/components/admin/LoginForm'
 import { VydoLogo } from '@/components/VydoLogo'
 import { getAdminSession } from '@/lib/auth'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Acesso administrativo | Vydo Code Lab',
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+}
 
 export default async function AdminLoginPage() {
   const session = await getAdminSession()

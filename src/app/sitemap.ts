@@ -1,10 +1,13 @@
 import type { MetadataRoute } from 'next'
-import { brand, projectPath } from '@/data/catalog'
+import { brand, storyLab, projectPath } from '@/data/catalog'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '/',
     brand.prompts,
+    projectPath(storyLab),
+    '/devs',
+    '/ugc-studio',
     '/vydoflow',
     '/planilhas',
     '/criador-de-sites',

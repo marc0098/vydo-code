@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         disallow: ['/admin', '/api/', '/manutencao', '/produtos/'],
+        crawlDelay: 2,
       },
     ],
     sitemap: 'https://vydocode.com.br/sitemap.xml',

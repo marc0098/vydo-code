@@ -1,0 +1,240 @@
+# Story Lab · cenas individuais
+
+O gerador de imagens integrado do Codex produziu as cenas em chamadas individuais. As imagens são sintéticas. A galeria usa miniaturas e o editor carrega a versão de 945 × 1680 px em WebP. A exportação compõe o lettering em 1080 × 1920 px.
+
+Os arquivos ficam em `public/story-lab/{n}.webp` e `public/story-lab/{n}-sm.webp`. As doze primeiras cenas estão em [CREDITOS.md](CREDITOS.md).
+
+## Instrução comum
+
+Single full bleed vertical 9:16 smartphone photograph in Brazil for personal Stories. Casual authentic lived-in snapshot by a regular person, slightly skewed framing, natural texture, ordinary surroundings, candid imperfect available light. Important subject low in frame, at 65% height. Keep top 40% quiet darker negative space for later lettering. No text, typography, graphics, watermark, collage, studio staging or commercial stock look.
+
+## Complemento por arquivo
+
+- 30 — Black coffee in a small pressed glass cup beside a half eaten piece of buttered pão francês on a red floral plate by a laptop near a side window in early golden sunlight.
+- 31 — blue french manicure tiny white daisies curled fingers on black jeans
+- 32 — amber pump and lotion beside bathroom mirror
+- 33 — white headphones on bench at gym
+- 34 — cut coconut on beach towel in sand
+- 35 — fresh strawberry layer cake slice with filling
+- 36 — chestnut curls catching sun in salon from behind
+- 37 — pink notebook and pencil by computer
+- 38 — christmas lights reflecting in window
+- 39 — grilled corn on plate by junina flags
+- 40 — cake candle glowing at family party
+- 41 — pink roses in old jar on mother's table
+- 42 — iced latte condensation balcony
+- 43 — manicurist fan of nail color swatches
+- 44 — woman applying moisturizer in mirror
+- 45 — worn running shoes by apartment stairs
+- 46 — tan straw hat by sea
+- 47 — boxed brigadeiros with ribbon
+- 48 — long beach waves brunette hair rear view
+- 49 — sticky notes and laptop kitchen desk
+- 50 — lit nativity by christmas tree
+- 51 — junina lanterns courtyard dusk
+- 52 — friends clinking glasses birthday
+- 53 — adult daughter and mother sunday porch
+- 54 — blue enamel mug by rumpled bed
+- 55 — hot pink almond nail art closeup
+- 56 — open gel pot with spatula
+- 57 — woman leaving gym smiling candid
+- 58 — metal water flask on park bench
+- 59 — flour and rolling pin in kitchen
+- 60 — salon cape and freshly cut bob
+- 61 — phone tripod filming desk
+- 62 — grandpa receiving christmas gift
+- 63 — cornmeal cake on checkered cloth
+- 64 — wishing on birthday cupcake
+- 65 — older mother hugging daughter in kitchen
+- 66 — filter coffee steam in morning sun
+- 67 — nail salon desk lavender polish
+- 68 — brown dropper and tube on peach towel
+- 69 — leg press machine gym
+- 70 — striped beach chair under tree
+- 71 — cut chocolate cake thick cream filling
+- 72 — hand holding fresh hair tips salon
+- 73 — hands sketching design in cafe
+- 74 — family hug by Christmas tree
+- 75 — bunting tied to tree in backyard
+- 76 — birthday balloons confetti on sofa
+- 77 — two generations holding hands
+- 78 — small porcelain coffee over garden view
+- 79 — short glossy red nails holding keys
+- 80 — woman face mask curled on sofa
+- 81 — pair of gym dumbbells
+- 82 — watermelon slice at pool
+- 83 — home baked cookies on tray
+- 84 — hairbrush and blow dryer by mirror
+- 85 — small ring light and phone
+- 86 — Christmas supper table
+- 87 — bonfire rural festa junina
+- 88 — birthday picnic in park
+- 89 — mom and daughter baking together
+- 90 — coffee with milk and tapioca
+- 91 — emerald chrome nails over cream knit
+- 92 — serum by candle on bath shelf
+- 93 — bike by river on cycling path
+- 94 — hand holding yellow popsicle street
+- 95 — mini lemon tart with meringue
+- 96 — braided hairstyle back view
+- 97 — drawing tablet open next to pen
+- 98 — hand adding gold bauble to christmas tree
+- 99 — accordion at June festival
+- 100 — birthday breakfast pancakes
+- 101 — gift tied with pink ribbon mother's day
+- 102 — half empty espresso and crumbs
+- 103 — salon nail lamp and appointment book
+- 104 — wet sink cleanser night
+- 105 — morning gym bag open shoes
+- 106 — sunny sea from bus
+- 107 — last slice orange cake
+- 108 — hair salon chair open by window
+- 109 — creative desk with color swatches
+- 110 — wrapped gifts below tree
+- 111 — peanuts and paçoca at festa junina
+- 112 — small layered cake with sparklers
+- 113 — mother with bouquet smiling by door
+- 114 — alarm clock on bedside sunrise
+- 115 — small black coffee in white cup with newspaper
+- 116 — morning sun through apartment blinds
+- 117 — wildflowers in glass
+- 118 — open paperback on duvet
+- 119 — mist over backyard trees
+- 120 — coffee filter close up
+- 121 — sleepy cat in bed
+- 122 — street fashion denim mirror selfie
+- 123 — thrift store leather purse
+- 124 — hand packing silk scarf
+- 125 — gold earrings closeup
+- 126 — shopping bags at mall
+- 127 — opened parcel with sneakers
+- 128 — red dress mirror selfie
+- 129 — pink heels by wardrobe
+- 130 — workshop ceramics class
+- 131 — head down studying library
+- 132 — highlighted notebook
+- 133 — postcards stack
+- 134 — stack of textbooks
+- 135 — student lab coat at desk
+- 136 — checked planner
+- 137 — headphones on library books
+- 138 — sunday table set
+- 139 — bread steaming cut
+- 140 — orange juice toast two glasses
+- 141 — rice beans steak farofa
+- 142 — market basket veggies
+- 143 — grandma recipe book
+- 144 — pudding caramel slice
+- 145 — pizza box on couch
+- 146 — monday planner on bed
+- 147 — workplace laptop and fruit
+- 148 — hammock patio
+- 149 — couple holding hands sidewalk
+- 150 — friends drinks at bar
+- 151 — skateboard park afternoon
+- 152 — guitar by open window
+- 153 — weekly notes scattered
+- 154 — forest trail waterfall
+- 155 — beach umbrella turquoise
+- 156 — quiet rocky bay
+- 157 — rio sugarloaf view
+- 158 — seawater on legs
+- 159 — surfboard van
+- 160 — waves sunset
+- 161 — sandy dunes
+- 162 — gym towel on machine
+- 163 — woman smartwatch park run
+- 164 — barbell and plates
+- 165 — two friends running beach
+- 166 — finish medal in hand
+- 167 — boxing gloves gym bag
+- 168 — earbuds by neon sneakers
+- 169 — empty outdoor sports court
+- 170 — morning light in living room
+- 171 — coffee on couch
+- 172 — cat on sunny armchair
+- 173 — backyard flowering tree
+- 174 — cushions sofa quilt
+- 175 — succulent pots shelf
+- 176 — tea and biscuits crochet
+- 177 — nightstand lamp
+- 178 — holding hands dinner
+- 179 — two shadows beach
+- 180 — two wine glasses on balcony
+- 181 — engagement ring hand
+- 182 — birthday gift bag
+- 183 — envelope with wax seal
+- 184 — record player
+- 185 — old print photos on bed
+- 186 — artist studio easel
+- 187 — vlog camera on stand
+- 188 — architect drawing ruler
+- 189 — work laptop mouse
+- 190 — home desk by plant
+- 191 — sewing machine fabric
+- 192 — designer closing computer
+- 193 — black headset desk
+- 194 — cafe eggs and croissant
+- 195 — carrot cake chocolate
+- 196 — pink lemonade cafe
+- 197 — barista pouring espresso
+- 198 — two place settings bistro
+- 199 — iced chocolate whipped cream
+- 200 — pastry case
+- 201 — paper takeaway cup walking
+- 202 — mountain lookout
+- 203 — airplane wing clouds
+- 204 — hotel room suitcase
+- 205 — travel instant prints
+- 206 — orange sun river
+- 207 — car passenger road
+- 208 — beach sandals
+- 209 — train platform
+- 210 — blue morning skyline
+- 211 — coffee break office
+- 212 — slippers by bed
+- 213 — window shadow fern
+- 214 — keys purse doorway
+- 215 — calendar and pen
+- 216 — steel thermos coffee
+- 217 — moon night balcony
+- 218 — new handmade bags
+- 219 — last soaps on shelf
+- 220 — phone next to parcel
+- 221 — beaded bracelets
+- 222 — open boutique door
+- 223 — shipping boxes
+- 224 — flower stall
+- 225 — shopping basket
+- 226 — film camera tripod
+- 227 — pottery wheel
+- 228 — macro paintbrush
+- 229 — wrapped prototype
+- 230 — studio desk tools
+- 231 — two wood restoration samples
+- 232 — selfie curly hair sunlight
+- 233 — podcast microphone
+- 234 — brunch waffles
+- 235 — baking tray cheese buns
+- 236 — hand holding taco
+- 237 — stew pot
+- 238 — spaghetti bowl
+- 239 — restaurant lunch plate
+- 240 — chocolate brownie
+- 241 — burger and fries
+- 242 — wedding stationery
+- 243 — hair stylist planner
+- 244 — reserved cafe table
+- 245 — two empty chairs garden
+- 246 — concert stage lights
+- 247 — craft class setup
+- 248 — livestream microphone
+- 249 — phone on yellow desk
+- 250 — road in mountains
+- 251 — airport boarding
+- 252 — quiet lakeside pier
+- 253 — city cobbled street
+- 254 — sunset boat
+- 255 — bus station suitcase
+- 256 — pool blue water
+- 257 — colorful historic houses

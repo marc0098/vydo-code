@@ -99,3 +99,15 @@ Configure AUTH_SECRET e ADMIN_PASSWORD no ambiente local e use valores fortes e 
 - [x] Remover os cinco geradores genéricos adicionados na versão 2.0 (bio, ganchos, planejador, prompts de fotos e carrosséis).
 - [x] Preservar somente os projetos originais: Criador de Sites, 100 Prompts UGC, Mini Sistemas no Google Sheets e VydoFlow.
 - [ ] Aprovar uma nova ferramenta de alto valor antes de qualquer implementação.
+
+## Story Lab — 14/12/2026
+
+- [x] Acrescentar 96 peças em 12 coleções de profissões, nichos e datas, com 12 cenas geradas e prompts de edição copiáveis para as 240 peças.
+
+- [x] Integrar /story-lab ao catálogo, ao UGC Studio e ao sitemap.
+- [x] Expandir para 144 peças em 18 coleções com 48 motivos ilustrados, oito estilos clássicos, fotos reais e favoritos locais.
+- [x] Separar a exportação da figurinha transparente e do Story com foto.
+- [x] Ampliar o Story Lab para 240 peças em 30 coleções, com uma foto gerada por peça, tipografia editável, ilustrações e prompts personalizados.
+- [x] Separar miniaturas e imagens do editor e testar duplicatas por conteúdo no script de navegador.
+- [ ] Validar a cópia e o compartilhamento dentro do Instagram em Android e iOS.
+- [ ] Avaliar com Marcelo o kit de divulgação com várias peças por produto.

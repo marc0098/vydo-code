@@ -1,5 +1,8 @@
 import { LabHeader } from '@/components/HeroSection'
 import { Footer } from '@/components/Footer'
+import { MaintenancePage } from '@/components/MaintenancePage'
+import { MetricsTracker } from '@/components/MetricsTracker'
+import { isMaintenanceModeEnabled } from '@/lib/settings-queries'
 import { brand } from '@/data/catalog'
 
 const skills = [
@@ -14,15 +17,23 @@ const repos = [
   ['Drizzle ORM', 'Tipagem e controle para aplicações TypeScript com banco de dados.', 'https://github.com/drizzle-team/drizzle-orm'],
 ]
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = {
   title: 'Área Devs | Vydo Code Lab',
   description: 'Skills, referências e repositórios escolhidos por Marcelo para construir produtos melhores.',
+  alternates: { canonical: '/devs' },
 }
 
-export default function DevsPage() {
+export default async function DevsPage() {
+  if (await isMaintenanceModeEnabled()) {
+    return <MaintenancePage />
+  }
+
   return (
     <div className="lab devs-page">
       <LabHeader />
+      <MetricsTracker eventType="page_view" path="/devs" />
       <main className="devs-main">
         <section className="devs-hero">
           <p className="devs-kicker">Área Devs · Vydo Code Lab</p>

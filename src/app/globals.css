@@ -1525,6 +1525,9 @@ a {
 .admin-main {
   flex: 1;
   min-width: 0;
+  background:
+    radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 34rem),
+    var(--bg);
 }
 
 .admin-container {
@@ -2530,7 +2533,6 @@ a {
   overflow: hidden;
   border: 1px solid var(--accent-border);
   border-radius: 22px;
-  background:
   background: var(--bg-card);
   box-shadow: var(--shadow-elevated);
 }

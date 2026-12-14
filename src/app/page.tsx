@@ -9,7 +9,7 @@ import { VydoBotLock } from '@/components/VydoBotLock'
 import { VydoFlowSpotlight } from '@/components/VydoFlowSpotlight'
 import { getPublishedCatalog } from '@/lib/catalog-queries'
 import { isConstructionModeEnabled, isMaintenanceModeEnabled } from '@/lib/settings-queries'
-import { brand, VYDOFLOW_ITEM, projectPath } from '@/data/catalog'
+import { brand, VYDOFLOW_ITEM, storyLab, projectPath } from '@/data/catalog'
 
 export const dynamic = 'force-dynamic'
 const title = 'Vydo Code Lab | Ferramentas gratuitas e prompts de IA'
@@ -28,8 +28,7 @@ export default async function HomePage() {
     isConstructionModeEnabled(),
     getPublishedCatalog(),
   ])
-  const available = [...freeItems]
-  const items = available
+  const items = freeItems.some(item=>item.id===storyLab.id) ? freeItems : [storyLab, ...freeItems]
   const flow = proItems.find((x) => x.id === 'vydoflow') ?? VYDOFLOW_ITEM
   return (
     <div className="lab">

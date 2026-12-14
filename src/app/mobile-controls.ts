@@ -107,7 +107,18 @@ export const mobileControls = String.raw`
       const dlg = card.querySelector('dialog')
       const url = card.querySelector('h3 a').href
       if (!dlg.querySelector('[data-lite-share]')) {
-        const copy = copyButton('Copiar link',url)
+        const copy = action('Copiar link',async ()=>{
+          try {
+            await navigator.clipboard.writeText(url)
+            copy.textContent='Copiado!'
+          } catch {
+            const field=document.createElement('input')
+            field.readOnly=true
+            field.value=url
+            copy.replaceWith(field)
+            field.select()
+          }
+        })
         copy.dataset.liteShare = ''
         dlg.querySelector('[data-early-share]').append(copy)
       }
