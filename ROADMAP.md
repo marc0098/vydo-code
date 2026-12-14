@@ -94,3 +94,8 @@ Configure AUTH_SECRET e ADMIN_PASSWORD no ambiente local e use valores fortes e 
 - [x] Desativar o otimizador nativo do Next.js. O carregamento de sharp termina com SIGILL (132) no AMD C-60. Manter images.unoptimized habilitado neste servidor.
 - Teste após cada deploy com `node scripts/check-home-images.mjs https://vydocode.com.br/`.
 - [ ] Gerar variantes WebP ou AVIF antes do deploy para reduzir o tráfego sem processamento no servidor.
+# Revisão de catálogo — dezembro de 2026
+
+- [x] Remover os cinco geradores genéricos adicionados na versão 2.0 (bio, ganchos, planejador, prompts de fotos e carrosséis).
+- [x] Preservar somente os projetos originais: Criador de Sites, 100 Prompts UGC, Mini Sistemas no Google Sheets e VydoFlow.
+- [ ] Aprovar uma nova ferramenta de alto valor antes de qualquer implementação.

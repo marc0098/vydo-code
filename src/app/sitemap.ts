@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { brand, browserTools, projectPath } from '@/data/catalog'
+import { brand, projectPath } from '@/data/catalog'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/vydoflow',
     '/planilhas',
     '/criador-de-sites',
-    ...browserTools.map(projectPath),
   ].map((path) => ({
     url: brand.site + path,
     changeFrequency: 'weekly',

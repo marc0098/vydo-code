@@ -42,38 +42,6 @@ export const startup = String.raw`
     delete out.dataset.generated
     form.querySelector('[data-lite-actions]')?.remove()
   })
-  document.addEventListener('submit', async event => {
-    const form = event.target
-    if (!form.matches('form[data-tool]:not([data-ready])')) return
-    event.preventDefault()
-    const out = form.querySelector('output')
-    out.dataset.pending = 'true'
-    out.textContent = 'Gerando…'
-    try {
-      const {generate, drawPoster} = window.vydoTools || await import('/lab-generate.js?v=2')
-      if (form.dataset.ready || !out.textContent) return
-      delete out.dataset.pending
-      const values = Array.from(form.querySelectorAll('input,textarea'), x => x.value.trim())
-      if (!values.every(Boolean)) { out.textContent = 'Preencha os três campos.'; return }
-      const kind = form.dataset.tool
-      const result = generate(kind,values)
-      if (kind === 'bio-para-instagram' && result.some(x => [...x].length > 150)) {
-        out.textContent = 'Encurte os campos para a bio ficar em até 150 caracteres.'
-        return
-      }
-      if (kind === 'criador-de-carrosseis' && (result.length > 10 || result.some(x => x.length > 180))) {
-        out.textContent = 'Use até 8 ideias de no máximo 180 caracteres cada.'
-        return
-      }
-      out.dataset.generated = 'true'
-      out.textContent = result.join('\n\n')
-      form.querySelector('[data-lite-actions]')?.remove()
-      addActions(form, result, drawPoster)
-    } catch {
-      delete out.dataset.pending
-      if (!form.dataset.ready) out.textContent = 'Sem conexão com a ferramenta. Verifique a rede e tente de novo.'
-    }
-  })
   // Give an interrupted deployment one fresh request, never a reload loop.
   let edited = false
   const keepPage = () => { edited = true }

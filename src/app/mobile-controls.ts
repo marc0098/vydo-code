@@ -9,64 +9,6 @@ export const mobileControls = String.raw`
     b.onclick = callback
     return b
   }
-  function copyButton(label, text) {
-    const button = action(label, async () => {
-      try {
-        await navigator.clipboard.writeText(text)
-        button.textContent = 'Copiado!'
-      } catch {
-        const field = document.createElement('textarea')
-        field.readOnly = true
-        field.value = text
-        button.after(field)
-        field.focus()
-        field.select()
-        let copied = false
-        try { copied = document.execCommand('copy') } catch {}
-        if (copied) field.remove()
-        button.textContent = copied ? 'Copiado!' : 'Selecione o texto abaixo'
-      }
-    })
-    return button
-  }
-  function addActions(form, results, draw) {
-    const row = document.createElement('div')
-    row.dataset.liteActions = ''
-    row.className = 'lab-row'
-    form.querySelector('[data-early-output]').append(row)
-    row.append(copyButton('Copiar resultado', results.join('\n\n')), copyButton('Copiar link', location.origin+location.pathname))
-    if (!/^(criador-de-carrosseis|bio-para-instagram|ganchos-para-reels)$/.test(form.dataset.tool)) return
-    const image = document.createElement('img')
-    image.style.cssText = 'width:100%;height:auto;border-radius:12px'
-    const canvas = document.createElement('canvas')
-    const link = document.createElement('a')
-    link.className = 'lab-btn primary'
-    let slide = 0, story = false
-    const prev = action('Anterior', () => { slide--; render() })
-    const next = action('Próxima', () => { slide++; render() })
-    const toggle = action('', () => { story = !story; render() })
-    const color = document.createElement('select')
-    color.setAttribute('aria-label','Cor da imagem')
-    for (const name of ['Violeta','Limão','Grafite']) color.add(new Option(name,name))
-    color.onchange = render
-    function render() {
-      row.dataset.slide = String(slide)
-      row.dataset.story = String(story)
-      row.dataset.color = color.value
-      canvas.width = 1080
-      canvas.height = story ? 1920 : 1350
-      draw(canvas.getContext('2d'),results,slide,story,color.value)
-      image.src = link.href = canvas.toDataURL('image/png')
-      image.alt = results[slide]
-      link.download = 'vydo-' + (story ? 'story' : 'slide') + '-' + (slide+1) + '.png'
-      link.textContent = 'Baixar PNG ' + (slide+1)
-      toggle.textContent = story ? 'Usar formato de feed' : 'Usar formato de Stories'
-      prev.disabled = !slide
-      next.disabled = slide === results.length-1
-    }
-    row.append(color,toggle,image,prev,next,link)
-    render()
-  }
   const clean = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()
   let stars = []
   try {
