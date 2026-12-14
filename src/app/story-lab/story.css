@@ -77,3 +77,8 @@
 .sl select[aria-label="Coleção"]{margin-bottom:16px}
 .sl-pen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sl-piece:has(.sl-pen) button:last-child{top:auto;bottom:6px;background:#211a2080}
+.sl-tools{grid-column:1/-1;display:grid;gap:8px;padding:10px;background:var(--bg);border-radius:14px;margin-block:8px;min-width:0}
+.sl-tools button[aria-pressed=true]{background:#5445e4;color:white}
+.sl-tools input[type=color]{height:38px;width:100%}
+.sl-tools small:empty{display:none}
+.sl-work canvas{max-width:300px;margin:auto}

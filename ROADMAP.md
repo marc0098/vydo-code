@@ -109,5 +109,7 @@ Configure AUTH_SECRET e ADMIN_PASSWORD no ambiente local e use valores fortes e 
 - [x] Separar a exportação da figurinha transparente e do Story com foto.
 - [x] Ampliar o Story Lab para 240 peças em 30 coleções, com uma foto gerada por peça, tipografia editável, ilustrações e prompts personalizados.
 - [x] Separar miniaturas e imagens do editor e testar duplicatas por conteúdo no script de navegador.
+- [x] Integrar ao Story Lab o contorno estimado de uma mão com MediaPipe, traçado manual e edição dos detalhes de margem. O modelo local é o [Hand Landmarker float16 v1](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task). Ao atualizar o pacote, sincronizar os arquivos vision_wasm_internal em public.
+- [ ] Conferir o ajuste de mãos parcialmente ocultas em celulares reais e o consumo de memória no navegador do Instagram.
 - [ ] Validar a cópia e o compartilhamento dentro do Instagram em Android e iOS.
 - [ ] Avaliar com Marcelo o kit de divulgação com várias peças por produto.

@@ -1,0 +1,45 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+async function run(){
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+ const p=await browser.newPage({viewport:{width:390,height:850}})
+ p.setDefaultTimeout(120000)
+ p.on('pageerror',e=>console.log(e.message))
+ p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))})
+ p.on('response',r=>{if(/wasm|landmarker/.test(r.url()))console.log(r.url(),r.status())})
+ await p.goto('http://127.0.0.1:3000/story-lab',{timeout:120000})
+ await p.getByLabel('Editar Unhas do mês tô apaixonada!').click()
+ const input=p.locator('input[type=file]'),canvas=p.locator('.sl-work canvas')
+ const status=p.locator('.sl-tools small')
+ for(const file of ['public/story-lab/31.webp','public/diario-1.webp','public/story-lab/114.webp']){
+   await p.evaluate(()=>{const el=document.querySelector('.sl-tools small');window.changed=false;new MutationObserver(()=>{window.changed=true}).observe(el,{childList:true,subtree:true,characterData:true})})
+   await input.setInputFiles(file)
+   await p.waitForFunction(()=>window.changed&&/estimado|indisponível|Não encontrei/.test(document.querySelector('.sl-tools small').textContent))
+   const info=await status.innerText()
+   console.log(file,info)
+   assert.match(info,file.includes('114.webp')?/Não encontrei/:/Contorno estimado/)
+   await canvas.screenshot({path:'story-hand-'+file.split('/').pop()+'.png'})
+   if(file.includes('31.webp')){
+    await p.getByLabel('Rotação').fill('15')
+    await p.getByText('Espelhar',{exact:true}).click()
+   }
+ }
+ await p.getByText('Desenhar contorno',{exact:true}).click()
+ await canvas.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+ const box=await canvas.boundingBox()
+ await p.mouse.move(box.x+50,box.y+200)
+ await p.mouse.down()
+ await p.mouse.move(box.x+190,box.y+300,{steps:12})
+ await p.mouse.up()
+ assert.equal(await p.locator('.sl-tools select').inputValue(),'frame')
+ console.log('Desenho manual',await p.locator('.sl-tools button').allTextContents())
+ await p.getByLabel('Espessura').fill('17')
+ const png=await canvas.evaluate(c=>c.toDataURL().split(',')[1])
+ const download=p.waitForEvent('download')
+ await p.getByText('Baixar Story',{exact:true}).click()
+ assert.equal(require('fs').readFileSync(await (await download).path()).toString('base64'),png)
+ console.log('Exportação idêntica à prévia')
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

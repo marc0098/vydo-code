@@ -72,6 +72,12 @@ const nextConfig: NextConfig = {
         headers: SECURITY_HEADERS,
       },
       {
+        source: '/story-lab',
+        headers: SECURITY_HEADERS.map(header => header.key === 'Content-Security-Policy'
+          ? {...header, value: header.value.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")}
+          : header),
+      },
+      {
         source: '/planilhas/preview/:path*',
         headers: [
           {
