@@ -1,3 +1,4 @@
+import { startup } from './startup'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import '@/components/icons/icons.css'
@@ -27,11 +28,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <script>
-          {
-            "try{if(localStorage.getItem('vydo-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}"
-          }
-        </script>
+        <script dangerouslySetInnerHTML={{ __html: startup }} />
         {children}
       </body>
     </html>

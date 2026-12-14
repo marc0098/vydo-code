@@ -1,14 +1,21 @@
 (() => {
-  const raiz = new URL(document.currentScript?.dataset.raiz || '../', location.href);
+  const raiz = new URL(document.currentScript?.dataset.raiz || '../', document.currentScript.src);
   const form = document.getElementById('form-editor');
   const frame = document.getElementById('site-preview');
   const estado = document.getElementById('estado');
   if (window.parent !== window) {
-    const notificarAltura = () => window.parent.postMessage({
+    const interno = window.frameElement && location.href === 'about:srcdoc' && !document.currentScript.dataset.raiz;
+    const notificarAltura = () => {
+      if (interno) {
+        window.frameElement.style.height = Math.min(50000, Math.ceil(document.body.offsetHeight)) + 'px';
+        return;
+      }
+      window.parent.postMessage({
       tipo: 'rito-gerador-altura',
       altura: document.documentElement.scrollHeight,
     }, '*');
-    if ('ResizeObserver' in window) new ResizeObserver(notificarAltura).observe(document.documentElement);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(notificarAltura).observe(interno ? document.body : document.documentElement);
     addEventListener('load', notificarAltura, { once: true });
     document.addEventListener('input', notificarAltura);
     document.addEventListener('change', notificarAltura);
@@ -931,6 +938,11 @@
 
   async function baixarSite() {
     const botao = document.getElementById('baixar');
+    const anterior = document.getElementById('pacote-pronto');
+    if (anterior) {
+      URL.revokeObjectURL(anterior.querySelector('a').href);
+      anterior.remove();
+    }
     clearTimeout(timerPreview);
     botao.disabled = true;
     estado.textContent = 'Preparando seu site…';
@@ -1010,11 +1022,32 @@
       const slug = config.escritorio.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'meu-site';
       link.href = endereco;
       link.download = `${slug}-site.zip`;
+      const opcoes = document.createElement('div');
+      opcoes.id = 'pacote-pronto';
+      link.textContent = 'Salvar ZIP';
+      link.className = 'botao botao-baixar';
+      opcoes.append(link);
+      const arquivo = typeof File === 'function' ? new File([pacote], link.download, {type: pacote.type}) : null;
+      if (arquivo && navigator.canShare?.({files:[arquivo]})) {
+        const compartilhar = document.createElement('button');
+        compartilhar.type = 'button';
+        compartilhar.className = 'botao';
+        compartilhar.textContent = 'Compartilhar arquivo';
+        compartilhar.onclick = async () => {
+          try { await navigator.share({files:[arquivo]}); }
+          catch (error) {
+            if (error.name !== 'AbortError') estado.textContent = 'Use Salvar ZIP ou abra no navegador externo.';
+          }
+        };
+        opcoes.append(compartilhar);
+      }
+      estado.after(opcoes);
       link.click();
-      setTimeout(() => URL.revokeObjectURL(endereco), 1000);
-      estado.textContent = 'Seu site foi baixado. Procure o arquivo na pasta Downloads.';
+      estado.textContent = 'ZIP pronto. Se o download não iniciar, toque em Salvar ZIP ou abra no navegador externo.';
+      opcoes.scrollIntoView({block:'nearest'});
     } catch (erro) {
       estado.textContent = erro instanceof Error ? erro.message : 'Falha ao preparar o pacote.';
+      estado.scrollIntoView({block:'center'});
     } finally {
       botao.disabled = false;
     }

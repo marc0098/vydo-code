@@ -11,6 +11,8 @@ function Poster({ slides, path }: { slides: string[]; path: string }) {
   const [story, resize] = useState(false)
   const [style, theme] = useState('Violeta')
   const [png, setPng] = useState('')
+  const [file, setFile] = useState<File | null>(null)
+  const [shareError, setShareError] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d')
@@ -57,11 +59,17 @@ function Poster({ slides, path }: { slides: string[]; path: string }) {
     ctx.textBaseline = 'alphabetic'
     let active = true
     let url = ''
+    setFile(null)
+    setShareError(false)
     setPng('')
     ctx.canvas.toBlob((blob) => {
       if (!active || !blob) return
       url = URL.createObjectURL(blob)
       setPng(url)
+      if (typeof navigator.canShare === 'function' && typeof File !== 'undefined') {
+        const image = new File([blob], 'vydo-' + (slide + 1) + '.png', { type: 'image/png' })
+        if (navigator.canShare({ files: [image] })) setFile(image)
+      }
     }, 'image/png')
     return () => {
       active = false
@@ -109,6 +117,16 @@ function Poster({ slides, path }: { slides: string[]; path: string }) {
         >
           Próxima
         </button>
+        {file && (
+          <button type="button" className="lab-btn" onClick={async () => {
+            try {
+              await navigator.share({ files: [file] })
+            } catch (error) {
+              if ((error as Error).name !== 'AbortError') setShareError(true)
+            }
+          }}>Compartilhar imagem</button>
+        )}
+        {shareError && <span role="status">Use Baixar PNG ou abra no navegador externo.</span>}
         {png && (
           <a
             className="lab-btn primary"
@@ -137,6 +155,17 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
     show([])
     warn('')
   }
+  useEffect(() => {
+    const form = output.current?.previousElementSibling as HTMLFormElement | null
+    if (!form) return
+    form.dataset.ready = 'true'
+    const values = Array.from(form.querySelectorAll('input,textarea'), field => (field as HTMLInputElement).value)
+    if (values.some(Boolean)) set(values)
+    const fallback = form.querySelector('output')
+    if (fallback?.dataset.generated && values.every(x => x.trim())) show(generate(kind, values))
+    if (fallback?.dataset.pending) requestAnimationFrame(() => form.requestSubmit())
+    if (fallback) fallback.textContent = ''
+  }, [kind])
   function run() {
     if (values.some((x) => !x.trim())) return warn('Preencha os três campos.')
     const generated = generate(kind, values)
@@ -153,6 +182,9 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
   return (
     <div className="lab-tool">
       <form
+        data-tool={kind}
+        data-examples={JSON.stringify(examples[kind])}
+        id={'form-' + kind}
         onSubmit={(e) => {
           e.preventDefault()
           run()
@@ -184,13 +216,14 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
           <button type="submit" className="lab-btn primary">
             {carousel ? 'Montar carrossel' : 'Gerar resultado'}
           </button>
-          <button type="button" className="lab-btn" onClick={() => update([...examples[kind]])}>
+          <button data-example="" type="button" className="lab-btn" onClick={() => update([...examples[kind]])}>
             Usar exemplo
           </button>
-          <button type="button" className="lab-btn" onClick={() => update(['', '', ''])}>
+          <button data-clear="" type="button" className="lab-btn" onClick={() => update(['', '', ''])}>
             Limpar
           </button>
         </div>
+        <output aria-live="polite" />
         {error && <p role="alert">{error}</p>}
       </form>
       <section className="lab-result" ref={output} tabIndex={-1}>

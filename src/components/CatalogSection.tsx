@@ -28,12 +28,32 @@ export function Share({ path, title, result }: { path: string; title: string; re
     setNotice('')
     try {
       if (mode === 'share' && navigator.share) {
-        await navigator.share({ title, text: result || title, url })
+        try {
+          await navigator.share({ title, text: result || title, url })
+        } catch (error) {
+          if ((error as Error).name === 'AbortError') return
+          return act(result ? 'copy' : 'link')
+        }
         setNotice('Compartilhado')
       } else {
-        await navigator.clipboard.writeText(
-          mode === 'copy' ? (result ?? '') : mode === 'share' && result ? result + '\n' + url : url,
-        )
+        const text = mode === 'copy' ? (result ?? '') : mode === 'share' && result ? result + '\n' + url : url
+        try {
+          await navigator.clipboard.writeText(text)
+        } catch {
+          const field = document.createElement('textarea')
+          field.value = text
+          field.readOnly = true
+          field.style.cssText = 'position:fixed;left:0;top:0;opacity:0'
+          const host = document.querySelector('dialog[open]') || document.body
+          host.appendChild(field)
+          try {
+            field.select()
+            field.setSelectionRange(0, text.length)
+            if (!document.execCommand('copy')) throw new Error('Clipboard unavailable')
+          } finally {
+            field.remove()
+          }
+        }
         setNotice(
           mode === 'copy'
             ? 'Resultado copiado!'

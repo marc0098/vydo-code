@@ -1,52 +1,33 @@
-'use client'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
-import { useEffect, useRef } from 'react'
-
-export function SiteBuilderEmbed() {
-  const hostRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const host = hostRef.current
-    if (!host) return
-
-    host.innerHTML = ''
-    host.setAttribute('data-rito-gerador', '')
-    host.setAttribute(
-      'data-rito-gerador-titulo',
-      'Criador de Sites e Landing Pages — Vydo Code',
-    )
-
-    const script = document.createElement('script')
-    script.src = '/criador-de-sites/gerador/embutir.js'
-    script.dataset.base = '/criador-de-sites/'
-    script.async = false
-    host.parentElement?.appendChild(script)
-
-    const syncTheme = () => {
-      const tema =
-        document.documentElement.getAttribute('data-theme') === 'dark'
-          ? 'dark'
-          : 'light'
-      const iframe = host.querySelector('iframe')
-      iframe?.contentWindow?.postMessage({ tipo: 'vydo-tema', tema }, '*')
-    }
-
-    const observer = new MutationObserver(syncTheme)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    })
-
-    return () => {
-      observer.disconnect()
-      script.remove()
-      host.innerHTML = ''
-    }
-  }, [])
-
+// Keep the editor independent of React hydration and of the embedding script.
+export async function SiteBuilderEmbed() {
+  const editor = await readFile(join(process.cwd(), 'public/criador-de-sites/gerador/editor.html'), 'utf8')
+  const html = `<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/criador-de-sites/gerador/gerador.css">
+</head><body class="gerador-incorporado">
+<script>
+const root = parent.document.documentElement
+function syncTheme() { document.documentElement.dataset.theme = root.dataset.theme || 'light' }
+syncTheme()
+const observer = new MutationObserver(syncTheme)
+observer.observe(root, {attributes:true,attributeFilter:['data-theme']})
+addEventListener('pagehide', () => observer.disconnect(), {once:true})
+</script>
+${editor}
+<script src="/criador-de-sites/config.js"></script>
+<script src="/criador-de-sites/gerador/gerador.js?v=lab2" onerror="document.getElementById('estado').textContent='Falha ao carregar o editor. Reabra a página no navegador.'"></script>
+</body></html>`
   return (
     <div className="vydo-builder-wrap">
-      <div ref={hostRef} className="vydo-builder-host" />
+      <div className="vydo-builder-host">
+        <iframe title="Criador de Sites e Landing Pages — Vydo Code" srcDoc={html} suppressHydrationWarning
+          style={{ width: '100%', height: 720, border: 0 }} />
+      </div>
     </div>
   )
 }

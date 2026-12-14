@@ -5977,3 +5977,14 @@ html.zf-crm-rage body {
   .lab .lab-filters button:nth-of-type(-n+3){order:-2}
   .lab .lab-filters button{padding:0 8px}
 }
+
+/* Motion independent of JavaScript, including embedded browsers. */
+@media (prefers-reduced-motion: no-preference) {
+  .lab-orbit > svg { animation: vydo-float 4.2s ease-in-out infinite; }
+  .lab-orbit:active .lab-bot { transform: rotate(7deg) translateY(-7px); }
+  .lab-result pre { animation: vydo-result .24s ease-out; }
+}
+@keyframes vydo-float { 50% { translate: 0 -3%; } }
+@keyframes vydo-result { from { opacity: .4; transform: translateY(6px); } }
+.lab-tool form output:not(:empty) { display:block; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; line-height:1.55; }
+.lab-tool form output:empty { display:none; }

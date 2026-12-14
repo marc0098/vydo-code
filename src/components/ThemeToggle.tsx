@@ -10,7 +10,7 @@ export function ThemeToggle() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
+      const saved = document.documentElement.dataset.theme || localStorage.getItem(STORAGE_KEY)
       const isDark = saved === 'dark'
       setDark(isDark)
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
@@ -33,6 +33,7 @@ export function ThemeToggle() {
     <div className="vydo-theme-pill" role="group" aria-label="Alternar tema">
       <button
         type="button"
+        data-mode="light"
         className={`vydo-theme-btn ${!dark ? 'is-active' : ''}`}
         onClick={() => toggle(false)}
         aria-pressed={!dark} aria-label="Tema claro"
@@ -42,6 +43,7 @@ export function ThemeToggle() {
       </button>
       <button
         type="button"
+        data-mode="dark"
         className={`vydo-theme-btn ${dark ? 'is-active' : ''}`}
         onClick={() => toggle(true)}
         aria-pressed={dark} aria-label="Tema escuro"
