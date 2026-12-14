@@ -73,6 +73,12 @@ export function LabHeader() {
         <Link onNavigate={() => setOpen(false)} href="/#gratuitos">
           Projetos
         </Link>
+        <Link onNavigate={() => setOpen(false)} href="/ugc-studio">
+          UGC Studio
+        </Link>
+        <Link onNavigate={() => setOpen(false)} href="/devs">
+          Devs
+        </Link>
         <a onClick={() => setOpen(false)} href={brand.prompts}>
           Prompts
         </a>
