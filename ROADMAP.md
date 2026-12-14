@@ -18,6 +18,9 @@ Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore 
 
 ### Testes do navegador interno
 
+O grupo handoff simula a chegada tardia do JavaScript. Antes de liberar os scripts, o teste toca no mascote, abre o menu e altera tema, busca, formulário e resultados. A etapa final confere os valores, a imagem selecionada e a ausência do erro 418 do React. Os controles iniciais mantêm o resultado em uma área própria até o React adotar o estado. A página não deve ser recarregada após uma interação.
+
+
 O tema e a animação começam no HTML e CSS. O editor recebe o formulário no iframe renderizado pelo servidor. As cinco ferramentas usam as mesmas regras de `public/lab-generate.js` durante o carregamento e depois que o React inicia. Em caso de falha dos scripts do Next.js, os controles em src/app/mobile-controls.ts atendem o menu, o mascote, a busca, filtros, favoritos, compartilhamento, prévias e exportação PNG. Os dados dos favoritos duram apenas durante a navegação na página quando o armazenamento está indisponível. O Instagram no Android também recebe um link para /criador-de-sites/editor em tela cheia.
 
 Com Node 22+, Chrome e playwright-core disponível, execute no diretório do projeto

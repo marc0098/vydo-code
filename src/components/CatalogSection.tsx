@@ -106,6 +106,8 @@ export function useFavorites() {
         const stored = JSON.parse(localStorage.getItem('vydo-stars') || '[]')
         if (Array.isArray(stored)) save(stored.filter((id) => typeof id === 'string'))
       } catch {
+        const saved = document.getElementById(brand.anchors.projects)?.dataset.stars
+        if (saved) save(JSON.parse(saved))
         warn(true)
       }
     }
@@ -318,8 +320,12 @@ function ShareProject({ item }: { item: LabItem }) {
       <dialog
         className="share-sheet"
         aria-labelledby={title}
+        suppressHydrationWarning
         ref={dialog}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          dialog.current?.querySelector('[data-lite-share]')?.remove()
+          setOpen(false)
+        }}
       >
         <form method="dialog">
           <button type="submit" aria-label="Fechar compartilhamento">
@@ -328,6 +334,7 @@ function ShareProject({ item }: { item: LabItem }) {
         </form>
         <Image src={mascot(item)} width={54} height={54} alt="" />
         <h3 id={title}>{item.title}</h3>
+        <div data-early-share="" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />
         {open && <Share path={projectPath(item)} title={item.title} />}
       </dialog>
     </>
@@ -351,7 +358,9 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
     section.querySelectorAll<HTMLElement>('[data-lite-hidden]').forEach(el => delete el.dataset.liteHidden)
     section.querySelectorAll<HTMLElement>('[data-project]').forEach(el => el.style.removeProperty('order'))
     section.querySelector('[data-empty]')?.remove()
-    section.querySelectorAll('[data-lite-share]').forEach(el => el.remove())
+    section.querySelectorAll('[data-lite-share]').forEach(el => {
+      if (!el.closest('dialog[open]')) el.remove()
+    })
     section.classList.remove('lite-list')
   }, [])
   const byDate = (a: LabItem, b: LabItem) => (b.launched || '').localeCompare(a.launched || '')
@@ -378,7 +387,7 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
     const track = () =>
       void sendMetricEvent({ eventType: 'cta_click', path, ...(!item.icon && { itemId: item.id }) })
     return (
-      <article key={item.id} className="lab-project" data-project={item.id} data-category={category(item)} data-date={item.launched}>
+      <article suppressHydrationWarning key={item.id} className="lab-project" data-project={item.id} data-category={category(item)} data-date={item.launched}>
         <div className="lab-art">
           <a href={path} onClick={track} tabIndex={-1}>
             <span className="cover-label">Abrir {item.title}</span>
@@ -393,6 +402,7 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
           </span>
           <button
             type="button"
+            suppressHydrationWarning
             aria-pressed={starred}
             aria-label={'Favoritar ' + item.title}
             title={starred ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
@@ -441,7 +451,7 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
   }
   return (
     <>
-      <section id={brand.anchors.projects}>
+      <section id={brand.anchors.projects} suppressHydrationWarning>
         <div className="lab-row lab-controls">
           <h2>Biblioteca de projetos</h2>
           <div className="lab-search">
@@ -477,15 +487,14 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
         </div>
         <div className="lab-row lab-filters">
           {['Todos', ...new Set(items.map(category)), 'Favoritos'].map((f) => (
-            <button type="button" key={f} aria-pressed={filter === f} onClick={() => select(f)}>
+            <button suppressHydrationWarning type="button" key={f} aria-pressed={filter === f} onClick={() => select(f)}>
               {f === 'Favoritos' && <Bookmark />}
               {f}
             </button>
           ))}
-          <output>
-            {results.length} {results.length === 1 ? 'projeto' : 'projetos'}
-          </output>
+          <output suppressHydrationWarning>{results.length + (results.length === 1 ? ' projeto' : ' projetos')}</output>
         </div>
+        <div data-early-empty="" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />
         {temporary && <p>Os favoritos só ficarão salvos nesta página.</p>}
         {!results.length && (
           <p>

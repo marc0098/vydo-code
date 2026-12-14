@@ -61,6 +61,7 @@ export function LabHeader() {
       <button
         type="button"
         ref={menu}
+        suppressHydrationWarning
         aria-controls={menuId}
         aria-expanded={open}
         className="lab-menu"
@@ -68,7 +69,7 @@ export function LabHeader() {
       >
         {open ? 'Fechar' : 'Menu'}
       </button>
-      <nav id={menuId} aria-label="Principal" className={open ? 'expanded' : ''}>
+      <nav suppressHydrationWarning id={menuId} aria-label="Principal" className={open ? 'expanded' : ''}>
         <Link onNavigate={() => setOpen(false)} href="/#gratuitos">
           Projetos
         </Link>
@@ -149,6 +150,7 @@ export function HeroSection() {
         />
         <button
           type="button"
+          suppressHydrationWarning
           className="lab-orbit"
           aria-label={joke ? 'Aqui eu dou de graça — Lá ele!' : 'Brincar com o robô do laboratório'}
           aria-pressed={joke}
@@ -207,7 +209,7 @@ export function HeroSection() {
               />
             </g>
           </svg>
-          <span aria-live="polite">{joke ? 'Aqui eu dou de graça — Lá ele!' : 'Me cutuca!'}</span>
+          <span suppressHydrationWarning aria-live="polite">{joke ? 'Aqui eu dou de graça — Lá ele!' : 'Me cutuca!'}</span>
         </button>
       </div>
     </section>

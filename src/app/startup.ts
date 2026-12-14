@@ -8,17 +8,11 @@ export const startup = String.raw`
   ${mobileControls}
   if (/Instagram/i.test(navigator.userAgent) && /Android/i.test(navigator.userAgent)) {
     root.dataset.instagram = 'true'
-    document.addEventListener('DOMContentLoaded', () => {
-      const address = document.querySelector('[data-browser-address]')
-      if (address) {
-        address.value = location.origin + location.pathname + location.hash
-        address.addEventListener('click', () => address.select())
-      }
-    })
   }
   try {
     if (localStorage.getItem('vydo-theme') === 'dark') root.dataset.theme = 'dark'
   } catch {}
+  if (!root.dataset.theme) root.dataset.theme = 'light'
   document.addEventListener('click', event => {
     const button = event.target.closest('button')
     if (!button) return
@@ -82,7 +76,10 @@ export const startup = String.raw`
   })
   // Give an interrupted deployment one fresh request, never a reload loop.
   let edited = false
-  document.addEventListener('input', () => { edited = true }, {once:true})
+  const keepPage = () => { edited = true }
+  document.addEventListener('input', keepPage, {once:true})
+  document.addEventListener('pointerdown', keepPage, {once:true,capture:true})
+  document.addEventListener('keydown', keepPage, {once:true,capture:true})
   window.addEventListener('error', event => {
     const script = event.target
     if (!script || script.tagName !== 'SCRIPT' || !script.src.startsWith(location.origin+'/_next/static/')) return

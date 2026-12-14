@@ -36,6 +36,70 @@ async function run() {
       try{await fn();console.log('OK',name)}
       catch(e){console.error('FAIL',name,e.message.slice(0,290));process.exitCode=1}
     }
+    // Simulate an Instagram WebView that paints HTML well before the Next chunks arrive.
+    async function duringStartup(path, interact, verify) {
+      let release
+      const gate = new Promise(resolve => { release = resolve })
+      const pattern = '**/_next/static/**/*.js'
+      const hold = async route => { await gate; await route.continue() }
+      await page.route(pattern,hold)
+      try {
+        await page.goto(base+path,{waitUntil:'commit',timeout:60000})
+        await page.locator('.lab-menu:not([data-active])').waitFor()
+        await interact()
+      } finally {
+        release()
+        await page.unrouteAll({behavior:'wait'})
+      }
+      await page.locator('.lab-menu[data-active]').waitFor()
+      await verify()
+    }
+    await test('handoff','menu, mascote e tema durante a inicialização',async()=>{
+      await duringStartup('/?utm_source=ig',async()=>{
+        await page.locator('.lab-orbit').tap()
+        await page.locator('[data-mode=dark]').tap()
+        await page.locator('.lab-menu').tap()
+      },async()=>{
+        await page.locator('.lab-orbit[data-active][aria-pressed=true]').waitFor()
+        await page.locator('nav.expanded').waitFor()
+        await page.locator('.lab-menu').tap()
+        await page.locator('nav.expanded').waitFor({state:'hidden'})
+        await page.locator('html[data-theme=dark]').waitFor()
+        await page.locator('[data-mode=light]').tap()
+      })
+    })
+    await test('handoff','busca e sugestão não se perdem',async()=>{
+      await duringStartup('/',async()=>{
+        await page.locator('.lab-search input').fill('xxxyyyzzz')
+        await page.locator('form[data-idea] textarea').fill('Teste local')
+      },async()=>{
+        await page.locator('section[data-active] .lab-search').waitFor()
+        assert.equal(await page.locator('.lab-search input').inputValue(),'xxxyyyzzz')
+        assert.equal(await page.locator('form[data-idea] textarea').inputValue(),'Teste local')
+        await page.getByText(/Nenhum projeto encontrado/).first().waitFor()
+        await page.locator('.lab-search input').fill('')
+        await page.locator('.lab-art').first().waitFor()
+      })
+    })
+    for(const slug of ['bio-para-instagram','criador-de-carrosseis']) await test('handoff','resultado preservado '+slug,async()=>{
+      let early
+      await duringStartup('/ferramentas/'+slug,async()=>{
+        await page.locator('[data-example]').tap()
+        await page.locator('form[data-tool] button[type=submit]').tap()
+        early=await page.locator('form output[data-generated]').textContent()
+        assert(early.length>30)
+        if(slug==='criador-de-carrosseis'){
+          await page.getByText('Próxima',{exact:true}).tap()
+          await page.getByText('Usar formato de Stories',{exact:true}).tap()
+        }
+      },async()=>{
+        await page.locator('form[data-ready]').waitFor()
+        assert.equal(await page.locator('.lab-result pre').textContent(),early)
+        if(slug==='criador-de-carrosseis') await page.locator('a[download="vydo-story-2.png"]').waitFor()
+        await click('Limpar')
+        assert.equal(await page.locator('form[data-tool] input').first().inputValue(),'')
+      })
+    })
     await test('home','tema, menu, animação, busca e favoritos',async()=>{
       await go('/')
       await page.waitForFunction(()=>document.documentElement.dataset.theme==='light')

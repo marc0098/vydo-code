@@ -7,10 +7,11 @@ import { Instagram } from './HeroSection'
 import { Share } from './CatalogSection'
 import { sendMetricEvent } from './MetricsTracker'
 
-function Poster({ slides, path }: { slides: string[]; path: string }) {
-  const [slide, select] = useState(0)
-  const [story, resize] = useState(false)
-  const [style, theme] = useState('Violeta')
+type PosterState = { slide: number; story: boolean; color: string }
+function Poster({ slides, path, initial }: { slides: string[]; path: string; initial?: PosterState }) {
+  const [slide, select] = useState(initial?.slide ?? 0)
+  const [story, resize] = useState(initial?.story ?? false)
+  const [style, theme] = useState(initial?.color ?? 'Violeta')
   const [png, setPng] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [shareError, setShareError] = useState(false)
@@ -110,6 +111,7 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
   const [error, warn] = useState('')
   const [version, refresh] = useState(0)
   const output = useRef<HTMLElement>(null)
+  const [initial, setInitial] = useState<PosterState>()
   const carousel = kind === 'criador-de-carrosseis'
   const bio = kind === 'bio-para-instagram'
   function update(values: string[]) {
@@ -126,7 +128,13 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
     const fallback = form.querySelector('output')
     if (fallback?.dataset.generated && values.every(x => x.trim())) show(generate(kind, values))
     if (fallback?.dataset.pending) requestAnimationFrame(() => form.requestSubmit())
-    form.querySelector('[data-lite-actions]')?.remove()
+    const row = form.querySelector<HTMLElement>('[data-lite-actions]')
+    if (row?.dataset.slide) setInitial({
+      slide: Number(row.dataset.slide),
+      story: row.dataset.story === 'true',
+      color: row.dataset.color || 'Violeta',
+    })
+    row?.remove()
     if (fallback) fallback.textContent = ''
   }, [kind])
   function run() {
@@ -137,6 +145,7 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
     if (carousel && (generated.length > 10 || generated.some((x) => x.length > 180)))
       return warn('Use até 8 ideias de no máximo 180 caracteres cada.')
     show(generated)
+    setInitial(undefined)
     refresh((v) => v + 1)
     void sendMetricEvent({ eventType: 'cta_click', path: '/eventos/resultado' + path })
     requestAnimationFrame(() => output.current?.focus())
@@ -186,7 +195,9 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
             Limpar
           </button>
         </div>
-        <output aria-live="polite" />
+        {/* The initial controls own this region until the effect adopts their state. */}
+        <div data-early-output="" suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: '<output aria-live="polite"></output>' }} />
         {error && <p role="alert">{error}</p>}
       </form>
       <section className="lab-result" ref={output} tabIndex={-1}>
@@ -204,7 +215,7 @@ export function ToolStudio({ kind, path, title }: { kind: Kind; path: string; ti
             <pre tabIndex={0}>{text}</pre>
             <Share key={'share' + version} result={text} path={path} title={title} />
             {(carousel || bio || kind === 'ganchos-para-reels') && (
-              <Poster key={version} slides={result} path={path} />
+              <Poster initial={initial} key={version} slides={result} path={path} />
             )}
             <p>
               Gostou? Marque @marcelo.vydo quando publicar. No Instagram eu mostro como crio essas

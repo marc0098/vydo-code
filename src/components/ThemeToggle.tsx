@@ -15,7 +15,8 @@ export function ThemeToggle() {
       setDark(isDark)
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
     } catch {
-      // ignore storage errors
+      document.documentElement.dataset.theme ||= 'light'
+      setDark(document.documentElement.dataset.theme === 'dark')
     }
   }, [])
 
@@ -33,6 +34,7 @@ export function ThemeToggle() {
     <div className="vydo-theme-pill" role="group" aria-label="Alternar tema">
       <button
         type="button"
+        suppressHydrationWarning
         data-mode="light"
         className={`vydo-theme-btn ${!dark ? 'is-active' : ''}`}
         onClick={() => toggle(false)}
@@ -43,6 +45,7 @@ export function ThemeToggle() {
       </button>
       <button
         type="button"
+        suppressHydrationWarning
         data-mode="dark"
         className={`vydo-theme-btn ${dark ? 'is-active' : ''}`}
         onClick={() => toggle(true)}

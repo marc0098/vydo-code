@@ -33,7 +33,7 @@ export const mobileControls = String.raw`
     const row = document.createElement('div')
     row.dataset.liteActions = ''
     row.className = 'lab-row'
-    form.append(row)
+    form.querySelector('[data-early-output]').append(row)
     row.append(copyButton('Copiar resultado', results.join('\n\n')), copyButton('Copiar link', location.origin+location.pathname))
     if (!/^(criador-de-carrosseis|bio-para-instagram|ganchos-para-reels)$/.test(form.dataset.tool)) return
     const image = document.createElement('img')
@@ -50,6 +50,9 @@ export const mobileControls = String.raw`
     for (const name of ['Violeta','Limão','Grafite']) color.add(new Option(name,name))
     color.onchange = render
     function render() {
+      row.dataset.slide = String(slide)
+      row.dataset.story = String(story)
+      row.dataset.color = color.value
       canvas.width = 1080
       canvas.height = story ? 1920 : 1350
       draw(canvas.getContext('2d'),results,slide,story,color.value)
@@ -109,7 +112,7 @@ export const mobileControls = String.raw`
         section.dataset.filter = 'Todos'
         filter(section)
       }))
-      section.querySelector('.lab-filters').after(empty)
+      section.querySelector('[data-early-empty]').append(empty)
     }
   }
   function menu(button,open) {
@@ -154,6 +157,7 @@ export const mobileControls = String.raw`
     if (target.closest('.lab-art button')) {
       const id = card.dataset.project
       stars = stars.includes(id) ? stars.filter(v=>v!==id) : stars.concat(id)
+      section.dataset.stars = JSON.stringify(stars)
       try { localStorage.setItem('vydo-stars',JSON.stringify(stars)) } catch {}
       filter(section)
     }
@@ -163,7 +167,7 @@ export const mobileControls = String.raw`
       if (!dlg.querySelector('[data-lite-share]')) {
         const copy = copyButton('Copiar link',url)
         copy.dataset.liteShare = ''
-        dlg.append(copy)
+        dlg.querySelector('[data-early-share]').append(copy)
       }
       dlg.showModal()
     }

@@ -1,13 +1,17 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, useId } from 'react'
+import { useEffect, useState, useId } from 'react'
 import { brand } from '@/data/catalog'
 import { Instagram } from './HeroSection'
 
 export function AboutSection() {
   const field = useId()
   const [idea, setIdea] = useState('')
+  useEffect(() => {
+    const entry = document.getElementById(field) as HTMLTextAreaElement | null
+    if (entry?.value) setIdea(entry.value)
+  }, [field])
   return (
     <section className="lab-about" id={brand.anchors.creator}>
       <div>
@@ -51,8 +55,8 @@ export function AboutSection() {
           rows={4}
           placeholder="Eu queria uma ferramenta para…"
         />
-        <span className="idea-count">{idea.length} / 600</span>
-        <button type="submit" className="lab-btn primary" disabled={!idea.trim()}>
+        <span suppressHydrationWarning className="idea-count">{idea.length + ' / 600'}</span>
+        <button suppressHydrationWarning type="submit" className="lab-btn primary" disabled={!idea.trim()}>
           Levar ideia ao WhatsApp
         </button>
         <small>Você revisa a mensagem antes de enviar.</small>
