@@ -1,5 +1,13 @@
 # Vydo Code Lab 2.0
 
+## Story Lab · coleção Influencer
+
+- [x] Preservar os 240 modelos originais em Traços e ilustrações.
+- [x] Adicionar 200 fotos verticais geradas e suas miniaturas WebP em 20 coleções. O filtro Sem rostos reúne 100 cenas, incluindo 50 de gastronomia.
+- [x] Separar o fundo do lettering de três linhas, com 20 composições, detalhes ajustáveis e prompt que acompanha o texto.
+- [x] Reduzir o uso de memória da galeria e carregar o seletor de fotos em lotes de 30.
+- [ ] Conferir a experiência em aparelho físico no navegador do Instagram antes da publicação.
+
 Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore original já tinha arquivos alterados, removidos e fora do Git. Deploy via Docker Compose no servidor doméstico.
 
 ## Implementação

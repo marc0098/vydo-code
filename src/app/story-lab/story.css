@@ -3,6 +3,11 @@
 .lab main.sl{padding-block:36px 80px;max-width:1360px}
 .sl-title{display:flex;align-items:center;gap:30px;margin-bottom:30px}
 .sl-title p{max-width:320px}
+.sl-styles{display:grid;grid-template-columns:1fr 1.3fr 1.8fr;gap:4px;margin:0 0 14px;padding:4px;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:17px}
+.sl .sl-styles button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;border:0;background:none;border-radius:13px;padding:9px 2px;font-weight:650;line-height:1.2;font-size:clamp(12px,1vw,15px)}
+.sl .sl-styles small{color:inherit;font-size:11px;opacity:.9;font-variant-numeric:tabular-nums}
+.sl .sl-styles button[aria-pressed=true]{background:#5445e4;color:white;box-shadow:0 2px 5px #34219332}
+@media(max-width:540px){.sl .sl-styles button{flex-direction:column}}
 .lab .sl-title h1{font:italic clamp(64px,7vw,100px)/1 Editorial,serif;letter-spacing:-.045em}
 .sl-layout{display:grid;grid-template-columns:1fr minmax(480px,42%);gap:3vw;align-items:start}
 .sl-layout>*{min-width:0}
@@ -82,3 +87,59 @@
 .sl-tools input[type=color]{height:38px;width:100%}
 .sl-tools small:empty{display:none}
 .sl-work canvas{max-width:300px;margin:auto}
+.sl-section,.sl-panel{min-width:0}
+.sl-section{display:grid;gap:10px;padding-block:10px;border-bottom:1px solid var(--line)}
+.sl-section label{min-width:0}
+.sl-head,.sl-select,.sl-tabs{display:flex;align-items:center;gap:6px}
+.sl-head{margin-bottom:12px}
+.sl-head button{padding:10px 5px}
+.sl-stage{position:sticky;top:0;align-self:start}
+.sl-stage small{display:block;text-align:center;margin:6px auto;font-size:12px}
+.sl-select button{width:auto;flex:none}
+.sl-select select{min-width:0}
+.sl-delete{color:#bc243e!important;background:#fff0f2!important;border-color:#ffd7db!important}
+.sl-tabs{display:none}
+.sl .sl-options input[type=range]{min-height:32px}
+.sl .sl-options input[type=color]{height:36px}
+.sl .sl-options .sl-lock input{padding:0}
+@media(max-width:850px){
+ html:has(.sl aside.editing),body:has(.sl aside.editing){overflow:hidden;overscroll-behavior:none}
+ .sl aside.editing{position:fixed;inset:var(--offset,0px) 0 auto;z-index:9999;display:flex;flex-direction:column;max-height:none;height:var(--screen,100dvh);padding:max(6px,env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);border:none;border-radius:0;overflow:hidden;background:var(--bg)}
+ .sl-head{padding:0 10px;margin-bottom:6px}
+ .sl-head button{min-height:42px;font-size:13px;white-space:nowrap}
+ .sl-head .sl-back{margin:0;width:auto;flex:none;padding-inline:8px}
+ .sl-head button:not(.sl-back){flex:1;width:auto}
+ .sl-head button.sl-primary{flex:1.35}
+ .sl-head button:disabled{cursor:default}
+ .sl-work{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55fr) minmax(0,45fr);gap:6px}
+ .sl-stage{position:static;display:flex;flex-direction:column;align-items:center;min-height:0;align-self:stretch}
+ .sl-stage canvas{height:100%;width:auto;max-width:100%;min-height:0;aspect-ratio:9/16;object-fit:contain;border-radius:13px}
+ .sl-stage small{margin:5px 0 0;font:500 12px Tight,sans-serif;color:var(--muted)}
+ .sl-panel{display:flex;flex-direction:column;min-height:0;background:var(--bg-card);border-radius:20px 20px 0 0;border:1px solid var(--line);overflow:hidden}
+ .sl-tabs{display:flex;padding:6px;gap:2px;border-bottom:1px solid var(--line)}
+ .sl-tabs button{flex:1 0 auto;width:auto;min-height:42px;padding:4px 5px;font-size:14px;border:0;background:transparent}
+ .sl-tabs button[aria-pressed=true]{background:#5445e4;color:white}
+ .sl-options{display:block;overflow:auto;overscroll-behavior:contain;min-height:0;margin:0;padding:0 14px 20px}
+ .sl-section{display:none;border:none;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+ [data-tab="Texto"] .sl-text,[data-tab="Foto"] .sl-photo,[data-tab="Camadas"] .sl-layers,[data-tab="Traço"] .sl-trace,[data-tab="Salvar"] .sl-export{display:grid}
+ .sl-section>*{grid-column:1/-1}
+ .sl-text label:has(input[maxlength]),.sl-layers label:has(input[type=range]),.sl-layers>button,.sl-export>button{grid-column:auto}
+ .sl-options :is(button,select,input:not([type=checkbox], [type=color]),.sl-upload){min-height:42px}
+ .sl-options .sl-photos button{min-height:0}
+ .sl-options .sl-photos{max-width:none;margin:0;max-height:none;overflow:visible}
+ .sl-upload{background:#5445e4;color:white}
+ .sl-colors,.sl-tools,.sl-prompt{margin:0}
+ .sl-colors{justify-content:space-between}
+ .sl-text .sl-colors>*{height:34px;max-width:36px}
+}
+@media(max-width:850px) and (orientation:landscape){
+ .sl-work{grid-template-columns:36% 1fr;grid-template-rows:minmax(0,1fr)}
+ .sl-stage small{display:none}
+}
+@media(max-width:850px){
+ .sl aside[data-keyboard] .sl-stage small{display:none}
+ .sl aside[data-keyboard] .sl-work{grid-template-rows:minmax(0,1fr) minmax(150px,1fr)}
+}
+@media(max-width:850px) and (orientation:landscape){
+ .sl aside[data-keyboard] .sl-work{grid-template-rows:minmax(0,1fr)}
+}

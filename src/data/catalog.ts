@@ -148,5 +148,5 @@ export const storyLab: LabItem = {
   description:'Personalize figurinhas e monte Stories com suas fotos. Baixe a arte pronta ou o PNG transparente.',
   tier:'free', priceLabel:'Grátis', deliveryUrl:'/story-lab', ctaLabel:'Criar meu Story',
   tags:['Instagram','Figurinhas'], highlights:['Figurinhas editáveis','Fotos no dispositivo','PNG transparente'],
-  meta:'240 figurinhas • 30 coleções', featured:true, icon:'skill',
+  meta:'440 figurinhas • 50 coleções', featured:true, icon:'skill',
 }

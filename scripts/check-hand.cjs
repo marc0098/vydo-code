@@ -32,7 +32,7 @@ async function run(){
  await p.mouse.down()
  await p.mouse.move(box.x+190,box.y+300,{steps:12})
  await p.mouse.up()
- assert.equal(await p.locator('.sl-tools select').inputValue(),'frame')
+ assert.equal(await p.locator('.sl-layers select').inputValue(),'frame')
  console.log('Desenho manual',await p.locator('.sl-tools button').allTextContents())
  await p.getByLabel('Espessura').fill('17')
  const png=await canvas.evaluate(c=>c.toDataURL().split(',')[1])

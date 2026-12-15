@@ -1,3 +1,4 @@
+import { covers, firstCover, drawCover } from './influencer'
 import {lettering,paint} from './lettering'
 import {editions,options,illustrate} from './editions'
 
@@ -23,21 +24,28 @@ export const collections = {
 }
 export const designs = ['Nascer do sol','Recorte','Seta à mão','Selo floral','Órbita','Ingresso','Editorial','Botão',...lettering,...options,...Object.entries(collections).flatMap(([group,names])=>names.map(name=>group+' · '+name.replace('|',' ')))]
 export const colors = ['#fff9ef','#231c35','#ffadca','#d4fc45','#625bff','#ff6946']
+designs.push(...covers.map(s=>s.group+' · '+s.name.replaceAll('|',' ')))
 const gallery = Object.entries(collections).flatMap(([group,names],g)=>
   names.map((name,i)=>{
     const photo=114+g*8+i
     return {group,name,id:group+i,design:56+96+g*8+i,photo,y:22+(g*3+i*5)%9,color:'#ffffff'}
   }))
 const picks=['Rotina0','Manhã1','Praia4','Treino0','Moda0','Casa3','Viagem0','Cozinha6','Estudos4','Amor3','Trabalho0','Semana4']
-export const stickers=[...editions,...picks.map(id=>gallery.find(s=>s.id===id)!),...gallery.filter(s=>!picks.includes(s.id))]
+const originals=[...editions,...picks.map(id=>gallery.find(s=>s.id===id)!),...gallery.filter(s=>!picks.includes(s.id))]
+// Mix both styles without changing existing favorites or photo indices.
+const topicOrder=[10,0,12,3,11,18,13,2,14,17,15,1,16,4,19,6,8,9,7,5]
+const showcase=Array.from({length:10},(_,slot)=>topicOrder.map(topic=>covers[topic*10+slot])).flat()
+export const stickers=originals.flatMap((s,i)=>i<showcase.length?[s,showcase[i]]:[s])
 export const photos = ['1495474472287-4d71bcdd2085','1554118811-1e0d58224f24','1534528741775-53994a69daeb','1509440159596-0249088772ff','1600210492486-724fe5c67fb0','1513364776144-60967b0f800f'].map(id=>'/criador-de-sites/fotos/modelos/photo-'+id+'.webp')
 
 photos.push(...["1500530855697-b586d89ba3ee","1470770841072-f978cf4d019e","1473116763249-2faaef81ccda","1490645935967-10de6ba17061","1511920170033-f8396924c348","1507525428034-b723cf961d3e","1517836357463-d25dfeac3438","1470252649378-9c29740c9fa8","1481627834876-b7833e8f5570","1483985988355-763728e1935b","1487412720507-e7ab37603c6f","1497215728101-856f4ea42174"].map(id=>'/story-'+id+'.jpg'))
 
 photos.push(...Array.from({length:12},(_,i)=>'/diario-'+i+'.webp'))
 photos.push(...Array.from({length:228},(_,i)=>'/story-lab/'+(i+30)+'.webp'))
+photos.push(...covers.map((_,i)=>'/story-lab/influencer/'+i+'.webp'))
 export const thumbnail=(src:string)=>src.startsWith('/story-lab/')?src.replace('.webp','-sm.webp'):src
 export function draw(c:CanvasRenderingContext2D, name:string, style:number, ink:string){
+  if(style>=firstCover)return drawCover(c,style-firstCover,name,ink)
   const [r,g,b]=ink.slice(1).match(/../g)!.map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
   const paper=.2126*r+.7152*g+.0722*b>.25?'#1c152b':'#ffffff'
   const lines=name.split('|').map(x=>x.trim()).filter(Boolean)

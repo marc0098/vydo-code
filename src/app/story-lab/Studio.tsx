@@ -1,21 +1,37 @@
 'use client'
 import {detectHand,smooth,type Point} from './hand'
 import { useMemo, useEffect, useRef, useState } from 'react'
-import { stickers, colors, collections, designs, photos, thumbnail, draw } from './art'
+import { stickers, colors, designs, photos, thumbnail, draw } from './art'
 import { brand } from '@/data/catalog'
 import { faces } from './lettering'
-import { albums,brief,groups,penLines } from './editions'
+import { brief,penLines } from './editions'
 
+import { covers, firstCover } from './influencer'
+
+const styles=['Todos','Influencer','Traços e ilustrações']
+const counts=[stickers.length,covers.length,stickers.length-covers.length]
 const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const key='vydo-story-favorites'
 function Tile({name,design,color,ready}:typeof stickers[number]&{ready:boolean}){
   const ref=useRef<HTMLCanvasElement>(null)
   useEffect(()=>{
-    const ctx=ref.current!.getContext('2d')!
-    ctx.clearRect(0,0,400,280)
-    ctx.save();ctx.scale(.4,.4);draw(ctx,name,design,color);ctx.restore()
+    const canvas=ref.current!
+    if(!ready)return
+    function render(visible:boolean){
+      // Keep only nearby previews at full resolution on mobile.
+      canvas.width=visible?400:10
+      canvas.height=visible?280:7
+      if(!visible)return
+      const ctx=canvas.getContext('2d')!
+      ctx.scale(.4,.4)
+      draw(ctx,name,design,color)
+    }
+    if(typeof IntersectionObserver==='undefined'){render(true);return}
+    const observer=new IntersectionObserver(([entry])=>render(entry.isIntersecting),{rootMargin:'650px'})
+    observer.observe(canvas)
+    return ()=>observer.disconnect()
   },[name,design,color,ready])
-  return <canvas ref={ref} width="400" height="280" aria-hidden="true"/>
+  return <canvas ref={ref} width="10" height="7" aria-hidden="true"/>
 }
 const identity={dx:0,dy:0,zoom:100,angle:0,flip:false,hide:false,color:'',weight:0}
 type Adjust=typeof identity
@@ -33,6 +49,8 @@ function center(d:string){
 }
 export function Studio(){
   const [ready,setReady]=useState(false)
+  const [collection,setCollection]=useState(0)
+  const [objectsOnly,setObjectsOnly]=useState(false)
   const [group,filter]=useState('Todas')
   const [query,search]=useState('')
   const [favorites,save]=useState<string[]>([])
@@ -81,6 +99,25 @@ export function Studio(){
     image.src=bg
     return ()=>{image.onload=image.onerror=null}
   },[bg])
+  const [tab,setTab]=useState('Texto')
+  const [photoLimit,setPhotoLimit]=useState(30)
+  const photoOptions=useMemo(()=>[...new Set([item.photo,...stickers.filter(s=>s.group===item.group).map(s=>s.photo),...photos.map((_,i)=>i)])],[item])
+  const [removed,setRemoved]=useState<string[]>([])
+  const tray=useRef<HTMLDivElement>(null)
+  useEffect(()=>{if(tray.current)tray.current.scrollTop=0},[tab,opened])
+  useEffect(()=>{
+    if(!opened)return
+    const view=window.visualViewport
+    const fit=()=>{
+      panel.current?.style.setProperty('--screen', (view?.height??innerHeight)+'px')
+      panel.current?.toggleAttribute('data-keyboard',!!view&&innerHeight-view.height>120)
+      panel.current?.style.setProperty('--offset', (view?.offsetTop??0)+'px')
+    }
+    fit()
+    view?.addEventListener('resize',fit)
+    view?.addEventListener('scroll',fit)
+    return ()=>{view?.removeEventListener('resize',fit);view?.removeEventListener('scroll',fit)}
+  },[opened])
   const [selected,select]=useState('title')
   const [changes,change]=useState<Record<string,Adjust>>({})
   const [trace,setTrace]=useState('')
@@ -104,6 +141,17 @@ export function Studio(){
       return {...p,key:frame?'frame':'detail'+(++count),label:frame?'Contorno':'Detalhe '+count}
     })
   },[item.photo,trace,hasFrame])
+  const choices=[{key:'title',label:'Lettering'},...layers].filter(l=>!removed.includes(l.key))
+  const noTitle=removed.includes('title')
+  function removeLayer(){
+    cancel()
+    setRemoved(prev=>[...prev,selected])
+    select(choices.find(l=>l.key!==selected)?.key??'')
+  }
+  function undoRemoval(){
+    const last=removed[removed.length-1]
+    if(last){select(last);setRemoved(prev=>prev.slice(0,-1))}
+  }
   const active=changes[selected]??identity
   const current=layers.find(l=>l.key===selected)
   function update(patch:Partial<Adjust>){
@@ -120,8 +168,8 @@ export function Studio(){
     try{
       const result=await detectHand(image)
       if(request.current!==token)return
-      if(!result){status('Não encontrei uma mão. Use Desenhar contorno para traçar a borda.');return}
-      setTrace(result.d);select('frame')
+      if(!result){setTab('Traço');status('Não encontrei uma mão. Use Desenhar contorno para traçar a borda.');return}
+      setRemoved(prev=>prev.filter(k=>k!=='frame'));setTrace(result.d);select('frame');setTab('Camadas')
       change(prev=>({...prev,frame:identity}))
       move({x:50,y:result.textY})
       status('Contorno estimado. Arraste para ajustar ou redesenhe a borda.')
@@ -132,8 +180,8 @@ export function Studio(){
     }
   }
   useEffect(()=>{
-    cancel();setTrace('');select('title')
-    if(photo&&bg.startsWith('blob:')&&item.group==='Manicure')void auto(photo)
+    cancel();setTrace('');select(noTitle?choices.find(l=>l.key!=='frame')?.key??'':'title')
+    if(photo&&bg.startsWith('blob:')&&item.group==='Manicure'&&!removed.includes('frame'))void auto(photo)
     return ()=>{request.current++}
   },[photo,bg,item.id])
   const title=changes.title??identity
@@ -155,7 +203,7 @@ export function Studio(){
     c.lineJoin='round'
     for(const line of layers){
       const adj=changes[line.key]??identity
-      if(adj.hide)continue
+      if(adj.hide||removed.includes(line.key))continue
       c.save()
       c.translate(adj.dx,adj.dy)
       if(adj.angle||adj.flip||adj.zoom!==100){
@@ -173,6 +221,7 @@ export function Studio(){
     }
     c.restore()
     c.save()
+    if(noTitle){c.restore();return}
     c.translate(x*10.8,y*19.2)
     c.rotate(title.angle*Math.PI/180)
     c.scale(title.flip?-1:1,1)
@@ -185,8 +234,9 @@ export function Studio(){
     }
     draw(c,name,style,ink)
     c.restore()
-  },[photo,bg,layers,changes,title,x,y,width,shade,name,style,ink,ready])
+  },[photo,bg,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
   function exportArt(mode:'story'|'sticker'|'copy'|'share'){
+    setTab('Salvar')
     const story=mode==='story'||mode==='share'
     const canvas=story?frame.current!:document.createElement('canvas')
     if(!story){
@@ -219,7 +269,14 @@ export function Studio(){
     }
     void deliver()
   }
-  const visible=stickers.filter(s=>(group==='Todas'||s.group===group||('category' in s&&s.category===group)||(group==='Favoritas'&&favorites.includes(s.id)))&&normalize([s.group,s.name.replace('|',' '),designs[s.design]].join(' ')).includes(normalize(query.trim())))
+  const pool=useMemo(()=>stickers.filter(s=>{
+    if(collection===0)return true
+    if(collection===2)return s.design<firstCover
+    return s.design>=firstCover&&(!objectsOnly||s.design>=firstCover+100)
+  }),[collection,objectsOnly])
+  const groups=[...new Set(pool.flatMap(s=>'category' in s&&typeof s.category==='string'?[s.category]:[]))]
+  const albums=[...new Set(pool.map(s=>s.group))]
+  const visible=pool.filter(s=>(group==='Todas'||s.group===group||('category' in s&&s.category===group)||(group==='Favoritas'&&favorites.includes(s.id)))&&normalize([s.group,s.name.replaceAll('|',' '),designs[s.design]].join(' ')).includes(normalize(query.trim())))
   const prompt=brief(item.group,name,style,designs[style],ink,x,y,size,shade)
   const field=useRef<HTMLTextAreaElement>(null)
   const [feedback,notify]=useState('')
@@ -235,10 +292,36 @@ export function Studio(){
       notify('Texto selecionado. Use Copiar no menu do dispositivo.')
     }
   }
-  const invalid=!ready||!name.replace('|','').trim()
+  const invalid=!ready||noTitle||!name.replaceAll('|','').trim()
   function place(e:React.PointerEvent<HTMLCanvasElement>){
     const r=e.currentTarget.getBoundingClientRect()
     const px=1080*(e.clientX-r.left)/r.width,py=1920*(e.clientY-r.top)/r.height
+    if(!drawing&&e.type==='pointerdown'){
+      const c=e.currentTarget.getContext('2d')!
+      for(const layer of [...layers].reverse()){
+        const adj=changes[layer.key]??identity
+        if(adj.hide||removed.includes(layer.key))continue
+        const pivot=center(layer.d)
+        c.save()
+        c.translate(pivot.x+adj.dx,pivot.y+adj.dy)
+        c.rotate(adj.angle*Math.PI/180)
+        c.scale((adj.flip?-1:1)*adj.zoom/100,adj.zoom/100)
+        c.translate(-pivot.x,-pivot.y)
+        c.lineWidth=Math.max(layer.width,26*1080/r.width*100/adj.zoom)
+        const hit=c.isPointInStroke(new Path2D(layer.d),px,py)
+        c.restore()
+        if(hit){
+          select(layer.key);setTab('Camadas')
+          drag.current={x:px,y:py,dx:adj.dx,dy:adj.dy}
+          return
+        }
+      }
+      if(!noTitle&&Math.abs(py-y*19.2)<width*.35&&Math.abs(px-x*10.8)<width/2){
+        select('title');setTab('Texto')
+        return
+      }
+    }
+    if(!drawing&&(!selected||removed.includes(selected)))return
     if(drawing){
       if(e.type==='pointerdown')points.current=[]
       points.current.push({x:Math.round(px),y:Math.round(py)})
@@ -251,20 +334,25 @@ export function Studio(){
     <div className="sl-title"><h1>Story Lab</h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
     <div className="sl-layout">
       <div>
+        <div className="sl-styles" role="group" aria-label="Estilo de figurinha">
+          {styles.map((label,i)=><button key={label} aria-pressed={collection===i} onClick={()=>{setCollection(i);setObjectsOnly(false);filter('Todas')}}>{label}<small>{counts[i]}</small></button>)}
+        </div>
         <input type="search" aria-label="Buscar figurinhas" placeholder="Buscar por café, oferta, agenda…" value={query} onChange={e=>search(e.target.value)}/>
+        {collection===1&&<label className="sl-lock"><input type="checkbox" checked={objectsOnly} onChange={e=>{setObjectsOnly(e.target.checked);filter('Todas')}}/>Sem rostos</label>}
         <div className="sl-row">{['Todas',...groups,'Favoritas'].map(g=><button key={g} aria-pressed={group===g} onClick={()=>filter(g)}>{g}</button>)}</div>
         <select aria-label="Coleção" value={groups.includes(group)||group==='Favoritas'?'Todas':group} onChange={e=>filter(e.target.value)}>
           <option value="Todas">Todas as coleções</option>
-          {[...albums.map(a=>a[0]),...Object.keys(collections)].map(g=><option key={g}>{g}</option>)}
+          {albums.map(g=><option key={g}>{g}</option>)}
         </select>
         <div className="sl-grid">
           {visible.map(s=>{
-            const label=s.name.replace('|',' '),saved=favorites.includes(s.id)
+            const label=s.name.replaceAll('|',' '),saved=favorites.includes(s.id)
             return <div key={s.id} className="sl-piece">
               <button aria-label={'Editar '+label} aria-pressed={item.id===s.id} onClick={()=>{
-                cancel();change({});choose(s);edit(s.name);design(s.design);tint(s.color);say('');show('');open(true)
-                if(!custom){background(photos[s.photo]);move({x:50,y:s.y});resize(94);dim(28)}
-                if(matchMedia('(max-width: 850px)').matches)requestAnimationFrame(()=>panel.current?.scrollIntoView())
+                cancel();setRemoved([]);setTab('Texto');select('title');change({});choose(s);edit(s.name);design(s.design);tint(s.color);say('');show('');open(true)
+                setPhotoLimit(30)
+                if(!custom)background(photos[s.photo])
+                move({x:50,y:s.y});resize(94);dim(28)
               }}>
                 <img loading="lazy" alt="" src={thumbnail(photos[s.photo])}/>
                 {s.photo>=18 && <svg aria-hidden="true" className="sl-pen" viewBox="0 0 1080 1920" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -283,8 +371,92 @@ export function Studio(){
         {!visible.length&&<p>{group==='Favoritas'?'Toque no coração para guardar uma figurinha.':'Nenhuma figurinha encontrada.'} <button onClick={()=>{filter('Todas');search('')}}>Ver todas</button></p>}
       </div>
       <aside ref={panel} className={opened?'editing':''} aria-label="Editar Story">
-        <button className="sl-back" onClick={()=>{open(false);document.querySelector('.sl-title')?.scrollIntoView()}}>Voltar à galeria</button>
-        <div className="sl-prompt">
+        <div className="sl-head">
+          <button className="sl-back" onClick={()=>{open(false);cancel()}}>Voltar à galeria</button>
+          <button disabled={!removed.length} onClick={undoRemoval}>Desfazer</button>
+          <button className="sl-primary" disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('story')}>Baixar Story</button>
+        </div>
+        <div className="sl-work">
+          <div className="sl-stage">
+            <canvas ref={frame} width="1080" height="1920" aria-label="Prévia do Story" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);place(e)}} onPointerUp={()=>{if(drawing&&points.current.length>1){drawMode(false);setTab('Camadas')}}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))place(e)}}/>
+            <small>{drawing?'Trace a borda com o dedo ou mouse.':'Toque em um detalhe para editar ou arraste para mover.'}</small>
+          </div>
+          <div className="sl-panel">
+            <div className="sl-tabs" role="group" aria-label="Ferramentas">
+              {['Texto','Camadas','Foto','Traço','Salvar'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{
+                if(drawing&&t!=='Traço')cancel()
+                if(t==='Texto'&&!noTitle)select('title')
+                setTab(t)
+              }}>{t}</button>)}
+            </div>
+            <div className="sl-options" ref={tray} data-tab={tab}>
+              <div className="sl-section sl-layers">
+                <div className="sl-select">
+                  <select aria-label="Camada" disabled={!choices.length} value={selected} onChange={e=>{cancel();select(e.target.value)}}>
+                    {choices.map(l=><option key={l.key} value={l.key}>{l.label}</option>)}
+                    {drawing&&!current&&<option value="frame">Novo contorno</option>}
+                    {!choices.length&&<option value="">Sem camadas</option>}
+                  </select>
+                  <button className="sl-delete" disabled={!selected||drawing||busy} onClick={removeLayer}>Excluir</button>
+                </div>
+                {selected&&<>
+                  {current&&<>
+                <label>Escala<input type="range" min="15" max="250" value={active.zoom} onChange={e=>update({zoom:+e.target.value})}/></label>
+                <label>Espessura<input type="range" min="1" max="30" value={active.weight||current.width} onChange={e=>update({weight:+e.target.value})}/></label>
+                <label>Cor do traço<input type="color" value={active.color||current.color.slice(0,7)} onChange={e=>update({color:e.target.value})}/></label>
+                <button onClick={()=>update({hide:!active.hide})}>{active.hide?'Mostrar camada':'Ocultar camada'}</button>
+              </>}
+              <label>Rotação · {active.angle}°<input type="range" min="-180" max="180" value={active.angle} onChange={e=>update({angle:+e.target.value})}/></label>
+              <button aria-pressed={active.flip} onClick={()=>update({flip:!active.flip})}>Espelhar</button>
+              <button onClick={()=>{update(identity);if(selected==='title'){move({x:50,y:item.y});resize(94);tint(item.color)}}}>Redefinir camada</button>
+                </>}
+              </div>
+              <div className="sl-section sl-text">
+                {noTitle?<button onClick={()=>{setRemoved(prev=>prev.filter(k=>k!=='title'));select('title')}}>Restaurar lettering</button>:<>
+                  {name.split('|').map((v,i)=><label key={i}>Linha {i+1}<input maxLength={24} value={v} onChange={e=>edit(name.split('|').map((t,j)=>j===i?e.target.value.replaceAll('|',''):t).join('|'))}/></label>)}
+            <label>Estilo<select value={style} onChange={e=>design(Number(e.target.value))}>{designs.map((d,i)=>(i>=firstCover)===(item.design>=firstCover)&&<option key={i} value={i}>{d}</option>)}</select></label>
+            <div className="sl-colors">{colors.map(c=><button key={c} aria-label={'Cor '+c} style={{background:c}} aria-pressed={c===ink} onClick={()=>tint(c)}/>)}<input aria-label="Outra cor" type="color" value={ink} onChange={e=>tint(e.target.value)}/></div>
+            <label>Tamanho<input type="range" min="20" max="100" value={size} onChange={e=>resize(+e.target.value)}/></label>
+                  <details><summary>Posição</summary>
+              <label>Horizontal<input type="range" value={x} onChange={e=>move({...pos,x:+e.target.value})}/></label>
+              <label>Vertical<input type="range" value={y} onChange={e=>move({...pos,y:+e.target.value})}/></label>
+            </details>
+                </>}
+              </div>
+              <div className="sl-section sl-photo">
+                <label className="sl-upload">Usar minha foto<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{
+              const file=e.target.files?.[0]
+              if(!file)return
+              URL.revokeObjectURL(upload.current)
+              upload.current=URL.createObjectURL(file)
+              personalize(true);background(upload.current);say('');e.target.value=''
+            }}/></label>
+                <label>Escurecer foto<input type="range" value={shade} max="85" onChange={e=>dim(+e.target.value)}/></label>
+                <label className="sl-lock"><input type="checkbox" checked={custom} onChange={e=>personalize(e.target.checked)}/>Manter foto ao trocar</label>
+                <div className="sl-photos" key={item.group}>
+              {photoOptions.slice(0,photoLimit).map(i=>
+                <button key={i} aria-pressed={photos[i]===bg} aria-label={'Foto '+(i+1)} onClick={()=>{background(photos[i]);say('')}}>
+                  <img loading="lazy" alt="" src={thumbnail(photos[i])}/>
+                </button>)}
+            </div>
+            {photoLimit<photoOptions.length&&<button onClick={()=>setPhotoLimit(limit=>limit+30)}>Mais fotos</button>}
+              </div>
+              <div className="sl-section sl-trace">
+                <div className="sl-tools">
+              <button disabled={!photo||busy} onClick={()=>photo&&auto(photo)}>Auto · Contornar mão</button>
+              <button aria-pressed={drawing} onClick={()=>{
+                cancel()
+                if(!drawing){setRemoved(prev=>prev.filter(k=>k!=='frame'));select('frame');change(p=>({...p,frame:identity}));drawMode(true)}
+              }}>{drawing?'Cancelar desenho':'Desenhar contorno'}</button>
+              {trace&&<button onClick={()=>{cancel();setTrace('');select('title');change(p=>({...p,frame:identity}))}}>Restaurar contorno original</button>}
+              <small role="status">{info}</small>
+            </div>
+              </div>
+              <div className="sl-section sl-export">
+                <button disabled={invalid} onClick={()=>exportArt('copy')}>Copiar figurinha</button>
+            <button disabled={invalid} onClick={()=>exportArt('sticker')}>Baixar figurinha PNG</button>
+            <button disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('share')}>Compartilhar Story</button>
+                <div className="sl-prompt">
           <button className="sl-primary" disabled={invalid} onClick={copyPrompt}>Copiar prompt</button>
           <small role="status">{feedback||'Cole com a sua foto em uma IA de imagem. O texto acompanha suas edições.'}</small>
           <details>
@@ -292,70 +464,14 @@ export function Studio(){
             <textarea aria-label="Prompt completo" ref={field} readOnly value={prompt} onFocus={e=>e.target.select()}/>
           </details>
         </div>
-        <div className="sl-work">
-          <div>
-            <canvas ref={frame} width="1080" height="1920" aria-label="Prévia do Story" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);place(e)}} onPointerUp={()=>{if(drawing&&points.current.length>1)drawMode(false)}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))place(e)}}/>
-            <small>{drawing?'Trace a borda com o dedo ou mouse.':'Arraste a camada selecionada na foto.'}</small>
-            <div className="sl-tools">
-              <button disabled={!photo||busy} onClick={()=>photo&&auto(photo)}>Auto · Contornar mão</button>
-              <button aria-pressed={drawing} onClick={()=>{
-                cancel()
-                if(!drawing){select('frame');change(p=>({...p,frame:identity}));drawMode(true)}
-              }}>{drawing?'Cancelar desenho':'Desenhar contorno'}</button>
-              {trace&&<button onClick={()=>{cancel();setTrace('');select('title');change(p=>({...p,frame:identity}))}}>Restaurar contorno original</button>}
-              <small role="status">{info}</small>
-            </div>
-            <div className="sl-photos" key={item.group}>
-              {[...new Set([item.photo,...stickers.filter(s=>s.group===item.group).map(s=>s.photo),...photos.map((_,i)=>i)])].map(i=>
-                <button key={i} aria-pressed={photos[i]===bg} aria-label={'Foto '+(i+1)} onClick={()=>{background(photos[i]);say('')}}>
-                  <img loading="lazy" alt="" src={thumbnail(photos[i])}/>
-                </button>)}
-            </div>
-            <label className="sl-upload">Usar minha foto<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{
-              const file=e.target.files?.[0]
-              if(!file)return
-              URL.revokeObjectURL(upload.current)
-              upload.current=URL.createObjectURL(file)
-              personalize(true);background(upload.current);say('');e.target.value=''
-            }}/></label>
-          </div>
-          <div className="sl-options">
-            <div className="sl-tools">
-              <label>Camada<select aria-label="Camada" value={selected} onChange={e=>{cancel();select(e.target.value)}}>
-                <option value="title">Lettering</option>
-                {layers.map(line=><option key={line.key} value={line.key}>{line.label}</option>)}
-                {drawing&&!current&&<option value="frame">Novo contorno</option>}
-              </select></label>
-              {current&&<>
-                <label>Escala<input type="range" min="15" max="250" value={active.zoom} onChange={e=>update({zoom:+e.target.value})}/></label>
-                <label>Espessura<input type="range" min="1" max="30" value={active.weight||current.width} onChange={e=>update({weight:+e.target.value})}/></label>
-                <label>Cor do traço<input type="color" value={active.color||current.color} onChange={e=>update({color:e.target.value})}/></label>
-                <button onClick={()=>update({hide:!active.hide})}>{active.hide?'Mostrar camada':'Ocultar camada'}</button>
-              </>}
-              <label>Rotação · {active.angle}°<input type="range" min="-180" max="180" value={active.angle} onChange={e=>update({angle:+e.target.value})}/></label>
-              <button aria-pressed={active.flip} onClick={()=>update({flip:!active.flip})}>Espelhar</button>
-              <button onClick={()=>{update(identity);if(selected==='title'){move({x:50,y:item.y});resize(94);tint(item.color)}}}>Redefinir camada</button>
-            </div>
-            <label className="sl-lock"><input type="checkbox" checked={custom} onChange={e=>personalize(e.target.checked)}/>Manter foto ao trocar</label>
-            {name.split('|').map((v,i)=><label key={i}>Linha {i+1}<input maxLength={24} value={v} onChange={e=>edit(name.split('|').map((t,j)=>j===i?e.target.value.replaceAll('|',''):t).join('|'))}/></label>)}
-            <label>Estilo<select value={style} onChange={e=>design(Number(e.target.value))}>{designs.map((d,i)=><option key={d} value={i}>{d}</option>)}</select></label>
-            <div className="sl-colors">{colors.map(c=><button key={c} aria-label={'Cor '+c} style={{background:c}} aria-pressed={c===ink} onClick={()=>tint(c)}/>)}<input aria-label="Outra cor" type="color" value={ink} onChange={e=>tint(e.target.value)}/></div>
-            <label>Tamanho<input type="range" min="20" max="100" value={size} onChange={e=>resize(+e.target.value)}/></label>
-            <label>Escurecer foto<input type="range" value={shade} max="85" onChange={e=>dim(+e.target.value)}/></label>
-            <details><summary>Posição</summary>
-              <label>Horizontal<input type="range" value={x} onChange={e=>move({...pos,x:+e.target.value})}/></label>
-              <label>Vertical<input type="range" value={y} onChange={e=>move({...pos,y:+e.target.value})}/></label>
-            </details>
-            <button disabled={invalid} onClick={()=>exportArt('copy')}>Copiar figurinha</button>
-            <button disabled={invalid} onClick={()=>exportArt('sticker')}>Baixar figurinha PNG</button>
-            <button className="sl-primary" disabled={invalid||!photo||busy||drawing} onClick={()=>exportArt('story')}>Baixar Story</button>
-            <button disabled={invalid||!photo||busy||drawing} onClick={()=>exportArt('share')}>Compartilhar Story</button>
-          </div>
-        </div>
-        <p role="status">{message}</p>
+                <p role="status">{message}</p>
         {fallback&&<div className="sl-save">Se precisar, segure a imagem para salvar.<img src={fallback} alt="Arte pronta para salvar"/></div>}
         <small>Foto processada neste dispositivo. Story de 1080 × 1920 px.</small>
         <p>Publicou? Marque <a href={brand.instagram}>@marcelo.vydo</a> ou <a href="/ugc-studio">planeje seu vídeo UGC</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </aside>
     </div>
   </main>

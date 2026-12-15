@@ -1,3 +1,4 @@
+import { firstPortrait, firstCover, coverDetails, coverDirection } from './influencer'
 import {compose,signature} from './signatures'
 export const groups = ['Nichos','Profissões','Datas comemorativas']
 // Photo-specific pen lines in the same 1080 × 1920 coordinates as the export.
@@ -16,6 +17,7 @@ const margins = [
  ['M263 1453Q102 1154 198 1096M251 1033Q300 986 347 996M459 1442Q711 1273 600 1179M208 1557l-14 183l281 46','M368 1508C189 1392 265 1337 363 1472C465 1327 528 1431 368 1508L275 1605M372 1508l81 130']
 ]
 export function penLines(photo:number){
+ if(photo>=firstPortrait)return coverDetails(photo-firstPortrait)
  if(photo>=30){
    const index=photo<114?(photo-18)%12*8+Math.floor((photo-18)/12):96+photo-114
    const {piece,album,accent}=signature(index)
@@ -82,13 +84,15 @@ export const editions=Array.from({length:8},(_,variant)=>albums.map(([group,...t
 export const options=albums.flatMap(([group,...names])=>names.map(name=>group+' · '+name.replace('|',' ')))
 export function brief(group:string, name:string, style:number, label:string, ink:string, x:number,y:number,size:number,shade:number){
  const n=style-56, i=Math.floor(n/8)
- const directions=n>=0?signature(n).description+(subjects[i]&&n%8===0?'. Ilustre '+subjects[i]:''):'Interprete o estilo “'+label+'” em lettering de duas espessuras. Desenhe à mão o motivo '+label+' com traço orgânico e pequenos detalhes relacionados a '+group
+ const directions=style>=firstCover?coverDirection(style-firstCover):n>=0?signature(n).description+(subjects[i]&&n%8===0?'. Ilustre '+subjects[i]:''):'Interprete o estilo “'+label+'” em lettering de duas espessuras. Desenhe à mão o motivo '+label+' com traço orgânico e pequenos detalhes relacionados a '+group
  return [
  'Edite a minha foto anexada como um Story vertical 9:16, 1080 × 1920 px. Tema: '+group+'.',
  'Use a foto original como base. Preserve a identidade, os rostos, mãos, pele, produtos, marcas, cenário e luz natural. Não gere outra pessoa nem substitua o fundo. Se necessário, expanda somente as bordas.',
  'Escreva somente estas linhas, com grafia e acentos exatos, em português do Brasil:\n'+name.split('|').filter(Boolean).join('\n'),
+ style>=firstCover?'Direção de arte: '+directions+' Cor principal '+ink+'. Mantenha a legibilidade sem acrescentar marcas ou assinaturas.':
  'Direção de arte: '+directions+'. Use tinta principal '+ink+', formas legíveis e leves irregularidades de caneta. Sem ícones de interface ou marca-d’água.',
  'Posicione o centro do lettering a '+Math.round(x)+'% da esquerda e '+Math.round(y)+'% do topo, ocupando no máximo '+size+'% da largura. Escurecimento de referência: '+shade+'%. Ajuste para a área vazia mais próxima se houver sobreposição com o assunto.',
+ style>=firstCover?'Reserve margens para a interface dos Stories. Entregue uma única imagem final em alta resolução.':
  'Acompanhe parte do contorno do assunto com um filete branco interrompido, sem cobrir o detalhe principal. Deixe margens para a interface dos Stories. Entregue uma única imagem final sem moldura.'
  ].join('\n\n')
 }
