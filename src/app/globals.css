@@ -1455,6 +1455,8 @@ a {
 
 .admin-nav {
   display: flex;
+  max-width: 100%;
+  overflow-x: auto;
   align-items: center;
   gap: 8px;
 }

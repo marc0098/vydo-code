@@ -1,5 +1,14 @@
 # Vydo Code Lab 2.0
 
+## Bio do Instagram
+
+- [x] Página /bio exclusiva para navegadores identificados como Instagram. Fora do aplicativo, redirecionamento para a home.
+- [x] Menu Link da bio em /admin/bio com prévia, título, destino, selo e controle individual de visibilidade. A configuração usa a chave instagram_bio_v1 em site_settings.
+- [x] Atalhos diretos por ferramenta e alternativa para copiar o destino quando a abertura externa falhar.
+- [x] Testes isolados no Chrome com identificação do navegador e persistência simuladas. Conferidos os temas, filtros de acesso, edição, salvamento e recarga.
+- [ ] Validar gravação em PostgreSQL de homologação e testar saída do Instagram em Android e iPhone físicos.
+- [ ] Configurar e ativar Último Reels com o destino do vídeo vigente. O destaque começa oculto.
+
 ## Story Lab · coleção Influencer
 
 - [x] Preservar os 240 modelos originais em Traços e ilustrações.

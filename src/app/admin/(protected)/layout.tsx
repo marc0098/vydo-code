@@ -5,6 +5,7 @@ import { VydoLogo } from '@/components/VydoLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import {
   ChartMetricsIcon,
+  ExternalLinkIcon,
   CloudServerIcon,
   FolderContentIcon,
   PlusCircleIcon,
@@ -46,6 +47,10 @@ export default async function AdminProtectedLayout({
             <Link href="/admin/conteudos" className="admin-nav-link">
               <FolderContentIcon size={16} />
               <span>Conteúdos</span>
+            </Link>
+            <Link href="/admin/bio" className="admin-nav-link">
+              <ExternalLinkIcon size={16} />
+              <span>Link da bio</span>
             </Link>
             <Link href="/admin/clientes" className="admin-nav-link">
               <UsersTeamIcon size={16} />
