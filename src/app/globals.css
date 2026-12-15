@@ -5925,11 +5925,12 @@ html.zf-crm-rage body {
 .lab .vydo-coffee-actions{flex-wrap:wrap}
 .lab .vydo-coffee-actions a{border-radius:12px;min-height:46px;padding:0 16px;font-size:14px}
 .lab .vydo-coffee-actions .vydo-p-get{background:var(--ink);color:var(--bg)}
-.lab-support{width:100%;border-block:1px solid var(--line-strong)}
-.lab-support summary{padding:20px 0;font-weight:700}
-.lab-support small{margin-left:8px;font:12px var(--font-mono)}
-.lab-support .vydo-pix-card{margin-bottom:18px;flex-wrap:wrap}
-.lab-support .vydo-pix-info{min-width:min(220px,100%)}
+.lab .lab-support{display:flex;align-items:flex-start;gap:clamp(12px,2vw,24px);padding:clamp(18px,3vw,36px);border-radius:24px;color:#151722;background:var(--lime);text-decoration:none}
+.lab-support>svg{flex:none;width:clamp(32px,4vw,48px);height:auto;transform:rotate(-9deg)}
+.lab-support strong{display:block;font-size:clamp(22px,2.4vw,34px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+.lab-support-link{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700}
+.lab-support-link svg{flex:none}
+.lab-support:is(:hover,:focus-visible) .lab-support-link{text-decoration:underline;text-underline-offset:4px}
 .lab .lab-footer{gap:24px;padding:36px 0}
 .lab .lab-footer nav{gap:clamp(14px,2vw,30px)}
 .lab .lab-footer small{font-weight:500}

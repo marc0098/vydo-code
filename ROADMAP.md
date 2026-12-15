@@ -6,6 +6,8 @@
 - [x] Adicionar 200 fotos verticais geradas e suas miniaturas WebP em 20 coleções. O filtro Sem rostos reúne 100 cenas, incluindo 50 de gastronomia.
 - [x] Separar o fundo do lettering de três linhas, com 20 composições, detalhes ajustáveis e prompt que acompanha o texto.
 - [x] Reduzir o uso de memória da galeria e carregar o seletor de fotos em lotes de 30.
+- [x] Restaurar a foto original, liberar o upload ao sair e manter o fundo entre modelos apenas por escolha explícita.
+- [x] Testar arraste, pinça e giro sobre o lettering, os detalhes e a foto no Chrome com toque emulado.
 - [ ] Conferir a experiência em aparelho físico no navegador do Instagram antes da publicação.
 
 Prévia local em http://127.0.0.1:3000/ na branch feature/vydo-lab-2. A árvore original já tinha arquivos alterados, removidos e fora do Git. Deploy via Docker Compose no servidor doméstico.

@@ -35,6 +35,22 @@ function Tile({name,design,color,ready}:typeof stickers[number]&{ready:boolean})
 }
 const identity={dx:0,dy:0,zoom:100,angle:0,flip:false,hide:false,color:'',weight:0}
 type Adjust=typeof identity
+const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n))
+type Pose={x:number,y:number,scale:number,angle:number}
+const initialCrop:Pose={x:540,y:960,scale:100,angle:0}
+
+// Keep the rotated viewport inside the photograph, even at its minimum zoom.
+function cropPhoto(image:HTMLImageElement,pose:Pose){
+  const angle=pose.angle*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle)
+  const w=1080*Math.abs(cos)+1920*Math.abs(sin)
+  const h=1080*Math.abs(sin)+1920*Math.abs(cos)
+  const ratio=Math.max(w/image.width,h/image.height)*pose.scale/100
+  const width=image.width*ratio,height=image.height*ratio
+  const dx=pose.x-540,dy=pose.y-960
+  const u=clamp(dx*cos+dy*sin,(w-width)/2,(width-w)/2)
+  const v=clamp(dy*cos-dx*sin,(h-height)/2,(height-h)/2)
+  return {...pose,x:540+u*cos-v*sin,y:960+u*sin+v*cos,width,height}
+}
 
 function parts(id:number){
   return penLines(id).flatMap(line=>line.d.split(/(?=M)/).map(d=>({...line,d})))
@@ -60,6 +76,8 @@ export function Studio(){
   const [style,design]=useState(item.design)
   const [bg,background]=useState(photos[item.photo])
   const [custom,personalize]=useState(false)
+  const [crop,setCrop]=useState(initialCrop)
+  const changedPhoto=bg!==photos[item.photo]
   const [loaded,load]=useState<HTMLImageElement>()
   const photo=loaded?.getAttribute('src')===bg?loaded:undefined
   const [pos,move]=useState({x:50,y:item.y})
@@ -126,7 +144,8 @@ export function Studio(){
   const [info,status]=useState('')
   const request=useRef(0)
   const points=useRef<Point[]>([])
-  const drag=useRef({x:0,y:0,dx:0,dy:0})
+  const fingers=useRef(new Map<number,Point>())
+  const gesture=useRef<{key:string,base:Pose,start:ReturnType<typeof contact>}|null>(null)
   const hasFrame=[19,31].includes(item.photo)
   const layers=useMemo(()=>{
     const paths=parts(item.photo)
@@ -151,6 +170,22 @@ export function Studio(){
   function undoRemoval(){
     const last=removed[removed.length-1]
     if(last){select(last);setRemoved(prev=>prev.slice(0,-1))}
+    else if(changedPhoto)restorePhoto()
+  }
+  function useBackground(src:string){
+    cancel()
+    fingers.current.clear();gesture.current=null
+    if(upload.current&&upload.current!==src){
+      URL.revokeObjectURL(upload.current)
+      upload.current=''
+    }
+    background(src);setCrop(initialCrop);say('');show('')
+  }
+  function restorePhoto(){
+    personalize(false)
+    useBackground(photos[item.photo])
+    setTrace('')
+    setTab('Foto')
   }
   const active=changes[selected]??identity
   const current=layers.find(l=>l.key===selected)
@@ -186,16 +221,18 @@ export function Studio(){
   },[photo,bg,item.id])
   const title=changes.title??identity
   const width=size*10.8
-  const bound=(v:number,min:number)=>Math.max(min,Math.min(100-min,v))
-  const x=bound(pos.x,size/2),y=bound(pos.y,size*.197)
+  const x=clamp(pos.x,0,100),y=clamp(pos.y,0,100)
   useEffect(()=>{
     show('')
     const c=frame.current!.getContext('2d')!
     c.clearRect(0,0,1080,1920)
     if(!photo)return
-    const scale=Math.max(1080/photo.width,1920/photo.height)
-    const w=photo.width*scale,h=photo.height*scale
-    c.drawImage(photo,(1080-w)/2,(1920-h)/2,w,h)
+    const view=cropPhoto(photo,crop)
+    c.save()
+    c.translate(view.x,view.y)
+    c.rotate(view.angle*Math.PI/180)
+    c.drawImage(photo,-view.width/2,-view.height/2,view.width,view.height)
+    c.restore()
     c.fillStyle='rgba(0,0,0,'+shade/100+')'
     c.fillRect(0,0,1080,1920)
     c.save()
@@ -234,7 +271,7 @@ export function Studio(){
     }
     draw(c,name,style,ink)
     c.restore()
-  },[photo,bg,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
+  },[photo,bg,crop,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
   function exportArt(mode:'story'|'sticker'|'copy'|'share'){
     setTab('Salvar')
     const story=mode==='story'||mode==='share'
@@ -276,7 +313,7 @@ export function Studio(){
   }),[collection,objectsOnly])
   const groups=[...new Set(pool.flatMap(s=>'category' in s&&typeof s.category==='string'?[s.category]:[]))]
   const albums=[...new Set(pool.map(s=>s.group))]
-  const visible=pool.filter(s=>(group==='Todas'||s.group===group||('category' in s&&s.category===group)||(group==='Favoritas'&&favorites.includes(s.id)))&&normalize([s.group,s.name.replaceAll('|',' '),designs[s.design]].join(' ')).includes(normalize(query.trim())))
+  const visible=useMemo(()=>pool.filter(s=>(group==='Todas'||s.group===group||('category' in s&&s.category===group)||(group==='Favoritas'&&favorites.includes(s.id)))&&normalize([s.group,s.name.replaceAll('|',' '),designs[s.design]].join(' ')).includes(normalize(query.trim()))),[pool,group,favorites,query])
   const prompt=brief(item.group,name,style,designs[style],ink,x,y,size,shade)
   const field=useRef<HTMLTextAreaElement>(null)
   const [feedback,notify]=useState('')
@@ -293,11 +330,21 @@ export function Studio(){
     }
   }
   const invalid=!ready||noTitle||!name.replaceAll('|','').trim()
-  function place(e:React.PointerEvent<HTMLCanvasElement>){
+  function contact(){
+    const [a,b]=fingers.current.values()
+    if(!b)return {...a,distance:0,angle:0}
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.hypot(b.x-a.x,b.y-a.y),angle:Math.atan2(b.y-a.y,b.x-a.x)}
+  }
+  function locate(e:React.PointerEvent<HTMLCanvasElement>){
     const r=e.currentTarget.getBoundingClientRect()
-    const px=1080*(e.clientX-r.left)/r.width,py=1920*(e.clientY-r.top)/r.height
-    if(!drawing&&e.type==='pointerdown'){
-      const c=e.currentTarget.getContext('2d')!
+    return {x:1080*(e.clientX-r.left)/r.width,y:1920*(e.clientY-r.top)/r.height}
+  }
+  function hitTest(p:Point){
+    const canvas=frame.current!
+    const c=canvas.getContext('2d')!
+    const tolerance=1080/canvas.getBoundingClientRect().width
+    // Prefer the closest visible stroke, including transformed thin outlines.
+    for(const radius of [4,13]){
       for(const layer of [...layers].reverse()){
         const adj=changes[layer.key]??identity
         if(adj.hide||removed.includes(layer.key))continue
@@ -307,43 +354,91 @@ export function Studio(){
         c.rotate(adj.angle*Math.PI/180)
         c.scale((adj.flip?-1:1)*adj.zoom/100,adj.zoom/100)
         c.translate(-pivot.x,-pivot.y)
-        c.lineWidth=Math.max(layer.width,26*1080/r.width*100/adj.zoom)
-        const hit=c.isPointInStroke(new Path2D(layer.d),px,py)
+        c.lineWidth=(adj.weight||layer.width)+2*radius*tolerance*100/adj.zoom
+        const hit=c.isPointInStroke(new Path2D(layer.d),p.x,p.y)
         c.restore()
-        if(hit){
-          select(layer.key);setTab('Camadas')
-          drag.current={x:px,y:py,dx:adj.dx,dy:adj.dy}
-          return
-        }
-      }
-      if(!noTitle&&Math.abs(py-y*19.2)<width*.35&&Math.abs(px-x*10.8)<width/2){
-        select('title');setTab('Texto')
-        return
+        if(hit)return layer.key
       }
     }
-    if(!drawing&&(!selected||removed.includes(selected)))return
-    if(drawing){
-      if(e.type==='pointerdown')points.current=[]
-      points.current.push({x:Math.round(px),y:Math.round(py)})
-      if(points.current.length>1)setTrace(smooth(points.current))
-    }else if(selected==='title')move({x:px/10.8,y:py/19.2})
-    else if(e.type==='pointerdown')drag.current={x:px,y:py,dx:active.dx,dy:active.dy}
-    else update({dx:drag.current.dx+px-drag.current.x,dy:drag.current.dy+py-drag.current.y})
+    const rad=title.angle*Math.PI/180
+    const dx=p.x-x*10.8,dy=p.y-y*19.2
+    if(!noTitle&&Math.abs(dx*Math.cos(rad)+dy*Math.sin(rad))<=width/2&&
+      Math.abs(dy*Math.cos(rad)-dx*Math.sin(rad))<=width*.35)return 'title'
+    return 'photo'
   }
-  return <main className="sl">
-    <div className="sl-title"><h1>Story Lab</h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
-    <div className="sl-layout">
-      <div>
-        <div className="sl-styles" role="group" aria-label="Estilo de figurinha">
-          {styles.map((label,i)=><button key={label} aria-pressed={collection===i} onClick={()=>{setCollection(i);setObjectsOnly(false);filter('Todas')}}>{label}<small>{counts[i]}</small></button>)}
-        </div>
-        <input type="search" aria-label="Buscar figurinhas" placeholder="Buscar por café, oferta, agenda…" value={query} onChange={e=>search(e.target.value)}/>
-        {collection===1&&<label className="sl-lock"><input type="checkbox" checked={objectsOnly} onChange={e=>{setObjectsOnly(e.target.checked);filter('Todas')}}/>Sem rostos</label>}
-        <div className="sl-row">{['Todas',...groups,'Favoritas'].map(g=><button key={g} aria-pressed={group===g} onClick={()=>filter(g)}>{g}</button>)}</div>
-        <select aria-label="Coleção" value={groups.includes(group)||group==='Favoritas'?'Todas':group} onChange={e=>filter(e.target.value)}>
-          <option value="Todas">Todas as coleções</option>
-          {albums.map(g=><option key={g}>{g}</option>)}
-        </select>
+  function begin(key:string){
+    const adj=changes[key]??identity
+    let base:Pose
+    if(key==='photo'){
+      if(!photo)return
+      base=cropPhoto(photo,crop)
+      setTab('Foto')
+    }else{
+      select(key)
+      if(key==='title'){
+        base={x:x*10.8,y:y*19.2,scale:size,angle:title.angle}
+        setTab('Texto')
+      }else{
+        const layer=layers.find(l=>l.key===key)
+        if(!layer)return
+        const pivot=center(layer.d)
+        base={x:pivot.x+adj.dx,y:pivot.y+adj.dy,scale:adj.zoom,angle:adj.angle}
+        setTab('Camadas')
+      }
+    }
+    gesture.current={key,base,start:contact()}
+  }
+  function press(e:React.PointerEvent<HTMLCanvasElement>){
+    if(!photo||e.button!==0||fingers.current.size>=(drawing?1:2))return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    const p=locate(e)
+    fingers.current.set(e.pointerId,p)
+    if(drawing){points.current=[p];return}
+    if(busy)cancel()
+    // A second finger joins the existing target, even outside its bounds.
+    begin(gesture.current?.key??hitTest(p))
+  }
+  function place(e:React.PointerEvent<HTMLCanvasElement>){
+    if(!fingers.current.has(e.pointerId))return
+    const p=locate(e)
+    fingers.current.set(e.pointerId,p)
+    if(drawing){
+      points.current.push({x:Math.round(p.x),y:Math.round(p.y)})
+      setTrace(smooth(points.current))
+      return
+    }
+    if(!gesture.current||!photo)return
+    const {key,base,start}=gesture.current,now=contact()
+    const turn=start.distance?now.angle-start.angle:0
+    const factor=start.distance?now.distance/start.distance:1
+    const scale=clamp(base.scale*factor,key==='photo'?100:key==='title'?20:15,key==='photo'?500:key==='title'?160:250)
+    const angle=((Math.round(base.angle+turn*180/Math.PI)+540)%360)-180
+    // Transform around the fingers, preserving the initial grab offset.
+    const dx=(base.x-start.x)*scale/base.scale,dy=(base.y-start.y)*scale/base.scale
+    const cx=now.x+dx*Math.cos(turn)-dy*Math.sin(turn)
+    const cy=now.y+dx*Math.sin(turn)+dy*Math.cos(turn)
+    if(key==='photo'){
+      setCrop(cropPhoto(photo,{x:cx,y:cy,scale,angle}))
+    }else if(key==='title'){
+      move({x:clamp(cx/10.8,0,100),y:clamp(cy/19.2,0,100)})
+      resize(Math.round(scale))
+      if(angle!==title.angle)update({angle})
+    }else{
+      const layer=layers.find(l=>l.key===key)
+      if(!layer)return
+      const pivot=center(layer.d)
+      update({dx:clamp(cx,0,1080)-pivot.x,dy:clamp(cy,0,1920)-pivot.y,zoom:Math.round(scale),angle})
+    }
+  }
+  function release(e:React.PointerEvent<HTMLCanvasElement>){
+    if(!fingers.current.delete(e.pointerId))return
+    if(drawing&&points.current.length>1){drawMode(false);setTab('Camadas')}
+    if(fingers.current.size&&gesture.current)begin(gesture.current.key)
+    else gesture.current=null
+  }
+
+  // Avoid rebuilding hundreds of cards during every pointer move.
+  const grid=useMemo(()=>(
         <div className="sl-grid">
           {visible.map(s=>{
             const label=s.name.replaceAll('|',' '),saved=favorites.includes(s.id)
@@ -351,7 +446,7 @@ export function Studio(){
               <button aria-label={'Editar '+label} aria-pressed={item.id===s.id} onClick={()=>{
                 cancel();setRemoved([]);setTab('Texto');select('title');change({});choose(s);edit(s.name);design(s.design);tint(s.color);say('');show('');open(true)
                 setPhotoLimit(30)
-                if(!custom)background(photos[s.photo])
+                if(!custom)useBackground(photos[s.photo])
                 move({x:50,y:s.y});resize(94);dim(28)
               }}>
                 <img loading="lazy" alt="" src={thumbnail(photos[s.photo])}/>
@@ -368,18 +463,34 @@ export function Studio(){
             </div>
           })}
         </div>
+  ),[visible,ready,item.id,favorites,custom])
+  return <main className="sl">
+    <div className="sl-title"><h1>Story Lab</h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
+    <div className="sl-layout">
+      <div>
+        <div className="sl-styles" role="group" aria-label="Estilo de figurinha">
+          {styles.map((label,i)=><button key={label} aria-pressed={collection===i} onClick={()=>{setCollection(i);setObjectsOnly(false);filter('Todas')}}>{label}<small>{counts[i]}</small></button>)}
+        </div>
+        <input type="search" aria-label="Buscar figurinhas" placeholder="Buscar por café, oferta, agenda…" value={query} onChange={e=>search(e.target.value)}/>
+        {collection===1&&<label className="sl-lock"><input type="checkbox" checked={objectsOnly} onChange={e=>{setObjectsOnly(e.target.checked);filter('Todas')}}/>Sem rostos</label>}
+        <div className="sl-row">{['Todas',...groups,'Favoritas'].map(g=><button key={g} aria-pressed={group===g} onClick={()=>filter(g)}>{g}</button>)}</div>
+        <select aria-label="Coleção" value={groups.includes(group)||group==='Favoritas'?'Todas':group} onChange={e=>filter(e.target.value)}>
+          <option value="Todas">Todas as coleções</option>
+          {albums.map(g=><option key={g}>{g}</option>)}
+        </select>
+        {grid}
         {!visible.length&&<p>{group==='Favoritas'?'Toque no coração para guardar uma figurinha.':'Nenhuma figurinha encontrada.'} <button onClick={()=>{filter('Todas');search('')}}>Ver todas</button></p>}
       </div>
       <aside ref={panel} className={opened?'editing':''} aria-label="Editar Story">
         <div className="sl-head">
-          <button className="sl-back" onClick={()=>{open(false);cancel()}}>Voltar à galeria</button>
-          <button disabled={!removed.length} onClick={undoRemoval}>Desfazer</button>
+          <button className="sl-back" onClick={()=>{open(false);cancel();if(!custom)useBackground(photos[item.photo])}}>Voltar à galeria</button>
+          <button disabled={!removed.length&&!changedPhoto} onClick={undoRemoval}>Desfazer</button>
           <button className="sl-primary" disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('story')}>Baixar Story</button>
         </div>
         <div className="sl-work">
           <div className="sl-stage">
-            <canvas ref={frame} width="1080" height="1920" aria-label="Prévia do Story" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);place(e)}} onPointerUp={()=>{if(drawing&&points.current.length>1){drawMode(false);setTab('Camadas')}}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))place(e)}}/>
-            <small>{drawing?'Trace a borda com o dedo ou mouse.':'Toque em um detalhe para editar ou arraste para mover.'}</small>
+            <canvas ref={frame} width="1080" height="1920" aria-label="Prévia do Story" onPointerDown={press} onPointerMove={place} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}/>
+            <small>{drawing?'Trace a borda com o dedo ou mouse.':'Arraste para mover. Use dois dedos para ampliar ou girar.'}</small>
           </div>
           <div className="sl-panel">
             <div className="sl-tabs" role="group" aria-label="Ferramentas">
@@ -416,7 +527,7 @@ export function Studio(){
                   {name.split('|').map((v,i)=><label key={i}>Linha {i+1}<input maxLength={24} value={v} onChange={e=>edit(name.split('|').map((t,j)=>j===i?e.target.value.replaceAll('|',''):t).join('|'))}/></label>)}
             <label>Estilo<select value={style} onChange={e=>design(Number(e.target.value))}>{designs.map((d,i)=>(i>=firstCover)===(item.design>=firstCover)&&<option key={i} value={i}>{d}</option>)}</select></label>
             <div className="sl-colors">{colors.map(c=><button key={c} aria-label={'Cor '+c} style={{background:c}} aria-pressed={c===ink} onClick={()=>tint(c)}/>)}<input aria-label="Outra cor" type="color" value={ink} onChange={e=>tint(e.target.value)}/></div>
-            <label>Tamanho<input type="range" min="20" max="100" value={size} onChange={e=>resize(+e.target.value)}/></label>
+            <label>Tamanho<input type="range" min="20" max="160" value={size} onChange={e=>resize(+e.target.value)}/></label>
                   <details><summary>Posição</summary>
               <label>Horizontal<input type="range" value={x} onChange={e=>move({...pos,x:+e.target.value})}/></label>
               <label>Vertical<input type="range" value={y} onChange={e=>move({...pos,y:+e.target.value})}/></label>
@@ -427,15 +538,19 @@ export function Studio(){
                 <label className="sl-upload">Usar minha foto<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{
               const file=e.target.files?.[0]
               if(!file)return
-              URL.revokeObjectURL(upload.current)
-              upload.current=URL.createObjectURL(file)
-              personalize(true);background(upload.current);say('');e.target.value=''
+              const src=URL.createObjectURL(file)
+              useBackground(src)
+              upload.current=src
+              e.target.value=''
             }}/></label>
+                {changedPhoto&&<button onClick={restorePhoto}>Restaurar foto original</button>}
+                <label>Zoom da foto<input type="range" min="100" max="500" value={crop.scale} onChange={e=>setCrop({...crop,scale:+e.target.value})}/></label>
+                <button onClick={()=>setCrop(initialCrop)}>Redefinir enquadramento</button>
                 <label>Escurecer foto<input type="range" value={shade} max="85" onChange={e=>dim(+e.target.value)}/></label>
                 <label className="sl-lock"><input type="checkbox" checked={custom} onChange={e=>personalize(e.target.checked)}/>Manter foto ao trocar</label>
                 <div className="sl-photos" key={item.group}>
               {photoOptions.slice(0,photoLimit).map(i=>
-                <button key={i} aria-pressed={photos[i]===bg} aria-label={'Foto '+(i+1)} onClick={()=>{background(photos[i]);say('')}}>
+                <button key={i} aria-pressed={photos[i]===bg} aria-label={'Foto '+(i+1)} onClick={()=>useBackground(photos[i])}>
                   <img loading="lazy" alt="" src={thumbnail(photos[i])}/>
                 </button>)}
             </div>

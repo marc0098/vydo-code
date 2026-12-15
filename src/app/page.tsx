@@ -82,7 +82,7 @@ export default async function HomePage() {
               </a>
             ))}
         </section>
-        {!construction && <CoffeeSupportSection />}
+        <CoffeeSupportSection />
       </main>
       <Footer />
     </div>

@@ -111,7 +111,7 @@ export function HeroSection() {
     <section className="lab-intro" id={brand.anchors.start}>
       <div className="lab-copy">
         <h1>
-          Eu programo.
+          Eu crio!
           <br />
           Você{' '}
           <span>
