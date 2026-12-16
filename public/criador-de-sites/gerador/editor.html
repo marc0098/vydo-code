@@ -215,6 +215,28 @@
           </details>
 
           <details class="grupo-extra">
+            <summary>Depoimentos de clientes (opcional)</summary>
+            <div class="grupo-campos">
+              <p class="ajuda">Adicione até 3 avaliações reais de clientes para aumentar a confiança de quem visita seu site.</p>
+              <div id="campos-depoimentos"></div>
+            </div>
+          </details>
+
+          <details class="grupo-extra">
+            <summary>Botão flutuante de WhatsApp</summary>
+            <div class="grupo-campos">
+              <label class="toggle-linha">
+                <input type="checkbox" name="extras-wa-flutuante" checked>
+                <span><b>Mostrar botão verde do WhatsApp no canto da tela</b><small>Fica sempre visível enquanto a pessoa navega (requer WhatsApp preenchido acima).</small></span>
+              </label>
+              <label class="campo">
+                <span>Mensagem automática ao clicar</span>
+                <input name="extras-wa-mensagem" maxlength="180" placeholder="Olá! Vim pelo seu site e gostaria de saber mais.">
+              </label>
+            </div>
+          </details>
+
+          <details class="grupo-extra">
             <summary>Perguntas frequentes (opcional)</summary>
             <div class="grupo-campos">
               <div id="campos-duvidas"></div>
@@ -346,7 +368,33 @@
         <!-- ═══════════ ABA 4: FOTOS ═══════════ -->
         <section class="painel-aba" data-painel="fotos" hidden>
           <div class="grupo-campos">
-            <div class="grupo-titulo"><span>1</span><h2>Fotos do seu site</h2></div>
+            <div class="grupo-titulo"><span>✨</span><h2>Banco de fotos prontas (grátis)</h2></div>
+            <p class="ajuda">Não tem foto agora? Escolha onde quer aplicar e toque em uma foto pronta abaixo.</p>
+            <div class="galeria-controles">
+              <label class="campo" style="margin-top:0">
+                <span>Aplicar foto em:</span>
+                <select id="galeria-slot">
+                  <option value="foto-1">Foto principal da capa</option>
+                  <option value="foto-2">Item / Destaque 1</option>
+                  <option value="foto-8">Item / Destaque 2</option>
+                  <option value="foto-3">Item / Destaque 3</option>
+                  <option value="foto-4">Item / Destaque 4</option>
+                  <option value="foto-5">Foto da seção Sobre</option>
+                  <option value="foto-6">Foto da seção Etapas</option>
+                </select>
+              </label>
+              <div class="galeria-cats" role="tablist" aria-label="Categorias de fotos prontas">
+                <button type="button" class="gcat-btn ativa" data-gcat="gastronomia">Gastronomia</button>
+                <button type="button" class="gcat-btn" data-gcat="beleza">Beleza &amp; Moda</button>
+                <button type="button" class="gcat-btn" data-gcat="negocios">Escritório &amp; Saúde</button>
+                <button type="button" class="gcat-btn" data-gcat="criativo">Criativo</button>
+              </div>
+            </div>
+            <div class="galeria-grade" id="galeria-pronta"></div>
+          </div>
+
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>1</span><h2>Enviar suas próprias fotos</h2></div>
             <p class="ajuda">Envie fotos do celular/computador ou cole um link público. Tudo é otimizado automaticamente para carregar rápido.</p>
             <div id="campos-fotos"></div>
           </div>
@@ -354,6 +402,20 @@
 
         <!-- ═══════════ ABA 5: PUBLICAR & EXPORTAR ═══════════ -->
         <section class="painel-aba" data-painel="publicar" hidden>
+          <div class="grupo-campos">
+            <div class="grupo-titulo"><span>✓</span><h2>Pronto para lançar?</h2></div>
+            <ul class="pub-checklist" id="pub-checklist" aria-label="Checklist de lançamento"></ul>
+
+            <div class="social-preview" id="social-preview-card">
+              <small class="social-preview-tag">COMO SEU LINK APARECE NO WHATSAPP / INSTAGRAM</small>
+              <div class="social-preview-box">
+                <strong id="social-preview-titulo">Sua marca</strong>
+                <p id="social-preview-desc">Descrição do seu negócio...</p>
+                <span id="social-preview-url">sites.vydocode.com.br/meu-negocio</span>
+              </div>
+            </div>
+          </div>
+
           <div class="grupo-campos">
             <div class="grupo-titulo"><span>🚀</span><h2>Colocar seu site no ar</h2></div>
             <p class="ajuda">Escolha como você prefere levar o seu site pronto:</p>
@@ -371,6 +433,11 @@
               <p>Baixe o HTML, CSS, JavaScript, fontes e fotos já otimizados para hospedar onde quiser (GitHub Pages, Cloudflare, Netlify ou servidor próprio).</p>
               <button type="button" class="botao botao-baixar pub-go" data-baixar-aba>Baixar site completo (.zip) ↓</button>
             </div>
+
+            <label class="toggle-linha" style="margin-top:14px">
+              <input type="checkbox" name="extras-selo-vydo" checked>
+              <span><b>Exibir crédito discreto "Criado com Vydo Code" no rodapé</b><small>Ajuda a divulgar a ferramenta gratuita para mais pessoas.</small></span>
+            </label>
 
             <div class="nota-editorial">
               <span class="nota-simbolo">i</span>

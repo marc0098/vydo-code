@@ -449,6 +449,54 @@
       });
       mostrar(document.querySelector('.duvidas'), duvidas.length > 0);
     }
+    if (Array.isArray(dados.depoimentos)) {
+      const depoimentos = dados.depoimentos.filter((dep) =>
+        dep && typeof dep.texto === 'string' && dep.texto.trim()
+        && typeof dep.autor === 'string' && dep.autor.trim()
+      ).slice(0, 3);
+      document.querySelectorAll('[data-cfg-depoimentos]').forEach((grade) => {
+        grade.textContent = '';
+        depoimentos.forEach((dep) => {
+          const card = document.createElement('article');
+          card.className = 'depoimento-card revela visto';
+          const estrelas = document.createElement('div');
+          estrelas.className = 'depoimento-estrelas';
+          estrelas.setAttribute('aria-label', 'Avaliação 5 estrelas');
+          estrelas.textContent = '★★★★★';
+          const texto = document.createElement('p');
+          texto.className = 'depoimento-texto';
+          texto.textContent = `“${dep.texto.trim().replace(/^["“]+|["”]+$/g, '')}”`;
+          const autorWrap = document.createElement('div');
+          autorWrap.className = 'depoimento-autor';
+          const nome = document.createElement('strong');
+          nome.textContent = dep.autor.trim();
+          autorWrap.append(nome);
+          if (typeof dep.detalhe === 'string' && dep.detalhe.trim()) {
+            const det = document.createElement('small');
+            det.textContent = dep.detalhe.trim();
+            autorWrap.append(det);
+          }
+          card.append(estrelas, texto, autorWrap);
+          grade.appendChild(card);
+        });
+      });
+      const secDep = document.querySelector('.depoimentos');
+      if (secDep) mostrar(secDep, depoimentos.length > 0);
+    }
+    const waFlut = document.querySelector('[data-wa-flutuante]');
+    if (waFlut) {
+      const numeroWa = String(dados.whatsapp || '').replace(/\D/g, '');
+      const ativoWa = dados.extras?.whatsappFlutuante !== false && /^\d{10,15}$/.test(numeroWa);
+      if (ativoWa) {
+        const msgWa = encodeURIComponent(dados.extras?.whatsappMensagem || `Olá! Vim pelo site da ${marca || 'sua marca'} e gostaria de saber mais.`);
+        waFlut.setAttribute('href', `https://wa.me/${numeroWa}?text=${msgWa}`);
+      }
+      mostrar(waFlut, ativoWa);
+    }
+    const seloVydo = document.querySelector('[data-selo-vydo]');
+    if (seloVydo) {
+      mostrar(seloVydo, dados.extras?.seloVydo !== false);
+    }
     if (dados.whatsapp) {
       const numero = String(dados.whatsapp).replace(/\D/g, '');
       if (/^\d{10,15}$/.test(numero)) {

@@ -13,13 +13,13 @@ export async function GET() {
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editor de sites | Vydo Code Lab</title>
-<link rel="stylesheet" href="/criador-de-sites/gerador/gerador.css?v=lab3">
+<link rel="stylesheet" href="/criador-de-sites/gerador/gerador.css?v=lab4">
 </head><body>
 <script>try { if (localStorage.getItem('vydo-theme') === 'dark') document.documentElement.dataset.theme='dark' } catch {}</script>
 <a style="display:inline-block;padding:14px;color:inherit" href="/#gratuitos">← Voltar ao catálogo</a>
 ${editor}
 <script src="/criador-de-sites/config.js"></script>
-<script src="/criador-de-sites/gerador/gerador.js?v=lab3"></script>
+<script src="/criador-de-sites/gerador/gerador.js?v=lab4"></script>
 </body></html>`
   return new Response(html, { headers: {
     'Content-Type': 'text/html; charset=utf-8',

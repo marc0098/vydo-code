@@ -1857,3 +1857,97 @@ body.preview-editavel [data-edit-hint]:hover {
   outline-offset: 4px;
   border-radius: 6px;
 }
+
+/* =========================================================
+   CRIADOR 3.0 (FASE 3) — DEPOIMENTOS & WHATSAPP FLUTUANTE
+   ========================================================= */
+.depoimentos {
+  padding: clamp(70px, 9vw, 120px) 0;
+  scroll-margin-top: 96px;
+}
+.depoimentos-grade {
+  margin-top: clamp(32px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.depoimento-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(22px, 2.5vw, 32px);
+  border-radius: var(--raio);
+  border: 1px solid var(--linha);
+  background: var(--branco);
+}
+.depoimento-estrelas {
+  color: var(--cobre);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+}
+.depoimento-texto {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--tinta);
+}
+.depoimento-autor {
+  display: grid;
+  gap: 2px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linha);
+}
+.depoimento-autor strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tinta);
+}
+.depoimento-autor small {
+  font-size: 12.5px;
+  color: var(--tinta-2);
+}
+body[data-arte="luxo"] .depoimento-card,
+body[data-arte="neon"] .depoimento-card {
+  background: color-mix(in srgb, var(--papel) 86%, #ffffff 14%);
+  border-color: color-mix(in srgb, var(--tinta) 16%, transparent);
+}
+@media (max-width: 860px) {
+  .depoimentos-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wa-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-family: var(--fonte-texto);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s var(--suave), box-shadow 0.2s ease, filter 0.2s ease;
+}
+.wa-flutuante:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 16px 34px rgba(37, 211, 102, 0.45);
+}
+@media (max-width: 600px) {
+  .wa-flutuante {
+    right: 14px;
+    bottom: 14px;
+    padding: 0 16px;
+    min-height: 46px;
+    font-size: 13px;
+  }
+}

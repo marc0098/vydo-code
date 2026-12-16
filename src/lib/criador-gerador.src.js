@@ -437,6 +437,24 @@
       linksBio.append(bloco);
     });
 
+    const depoimentosBox = document.getElementById('campos-depoimentos');
+    if (depoimentosBox) {
+      depoimentosBox.textContent = '';
+      const listaDep = Array.isArray(config.depoimentos) ? config.depoimentos : [];
+      Array.from({ length: 3 }, (_, i) => listaDep[i] || { texto: '', autor: '', detalhe: '' }).forEach((dep, i) => {
+        const bloco = document.createElement('div');
+        bloco.className = 'duvida-editor';
+        const subtitulo = document.createElement('span');
+        subtitulo.className = 'subtitulo-campo';
+        subtitulo.textContent = `DEPOIMENTO ${i + 1}`;
+        const texto = criarCampo('O que o cliente disse', `dep-texto-${i}`, dep.texto, { area: true, rows: 2, max: 260 });
+        const autor = criarCampo('Nome do cliente', `dep-autor-${i}`, dep.autor, { max: 80 });
+        const detalhe = criarCampo('Cidade ou detalhe (opcional)', `dep-detalhe-${i}`, dep.detalhe, { max: 80 });
+        bloco.append(subtitulo, texto, autor, detalhe);
+        depoimentosBox.append(bloco);
+      });
+    }
+
     const painelFotos = document.getElementById('campos-fotos');
     painelFotos.textContent = '';
     const outrasFotos = document.createElement('details');
@@ -535,6 +553,11 @@
       sobreTitulo: 'Açaí de verdade, sem gelo e sem economia',
       apresentacao: 'Trabalhamos com polpa selecionada direto do Pará, frutas cortadas no dia e entrega cuidadosa para chegar geladinho na sua casa.',
       responsavel: 'Equipe Açaí da Praça', destaqueSobre: 'Cada copo sai montado na hora, do jeitinho que você pediu.',
+      depoimentos: [
+        { texto: 'Chegou super gelado e bem servido! O creme de Ninho com morango é absurdo de bom.', autor: 'Juliana M.', detalhe: 'Pediu pelo WhatsApp' },
+        { texto: 'Melhor açaí da região. A barca de 1 litro serve muito bem e vem tudo separadinho.', autor: 'Rafael S.', detalhe: 'Cliente recorrente' },
+        { texto: 'Atendimento rápido e entrega antes do prazo. Já virou pedido fixo de domingo.', autor: 'Beatriz L.', detalhe: 'Avaliação 5★' },
+      ],
       cores: { papel: '#f7f3eb', tinta: '#1c2b24', cobre: '#7c3aed' },
       visual: { hero: 'foto', destaques: 'foto', arte: 'organico', fonte: 'moderno', movimento: 'dinamico' },
       imagens: {
@@ -566,6 +589,11 @@
       sobreTitulo: 'Um espaço pensado para desacelerar',
       apresentacao: 'Acreditamos em beleza leve, natural e fácil de manter no dia a dia. Atendemos com horário reservado para dedicar 100% de atenção a você.',
       responsavel: 'Camila & Equipe Lumière', destaqueSobre: 'Você sai se reconhecendo ainda mais no espelho.',
+      depoimentos: [
+        { texto: 'Primeira vez que faço mechas e meu cabelo sai mais macio do que entrou. Experiência impecável.', autor: 'Fernanda R.', detalhe: 'Mechas & Iluminação' },
+        { texto: 'Ambiente calmo, pontualidade e um corte que realmente funciona no meu dia a dia.', autor: 'Mariana C.', detalhe: 'Corte & Visagismo' },
+        { texto: 'Equipe atenciosa do começo ao fim. Recomendo de olhos fechados!', autor: 'Larissa P.', detalhe: 'Cliente há 2 anos' },
+      ],
       cores: { papel: '#0f1014', tinta: '#f4efe6', cobre: '#c9a24b' },
       visual: { hero: 'foto', destaques: 'foto', arte: 'luxo', fonte: 'classico', movimento: 'editorial' },
       imagens: {
@@ -597,6 +625,11 @@
       sobreTitulo: 'Medicina e cuidado centrados na pessoa',
       apresentacao: 'Nascemos com a proposta de oferecer um atendimento próximo, pontual e transparente — onde todas as suas dúvidas são ouvidas com calma.',
       responsavel: 'Direção Clínica Vida Plena', destaqueSobre: 'Cuidar bem começa por ouvir com atenção.',
+      depoimentos: [
+        { texto: 'Consulta sem pressa, explicação clara e acompanhamento real depois do atendimento.', autor: 'Eduardo T.', detalhe: 'Consulta Clínica' },
+        { texto: 'Agendei pelo WhatsApp em 2 minutos e fui atendida no horário exato.', autor: 'Patrícia A.', detalhe: 'Nutrição' },
+        { texto: 'A equipe passa muita segurança e acolhimento. Fez toda a diferença.', autor: 'Renata G.', detalhe: 'Telemedicina' },
+      ],
       cores: { papel: '#f2f1e9', tinta: '#172f30', cobre: '#356b5b' },
       visual: { hero: 'foto', destaques: 'foto', arte: 'editorial', fonte: 'editorial', movimento: 'suave' },
       imagens: {
@@ -628,6 +661,11 @@
       sobreTitulo: 'Menos pressa, mais peças que duram',
       apresentacao: 'Desenhamos roupas pensadas para acompanhar mulheres reais com conforto, elegância discreta e acabamento cuidadoso.',
       responsavel: 'Curadoria Casa Nômade', destaqueSobre: 'Elegância simples para vestir todos os dias.',
+      depoimentos: [
+        { texto: 'O caimento do vestido de linho é perfeito e o tecido tem um toque incrível.', autor: 'Amanda F.', detalhe: 'São Paulo · SP' },
+        { texto: 'Atendimento super atencioso no WhatsApp para ajudar a escolher o tamanho certo.', autor: 'Cláudia B.', detalhe: 'Belo Horizonte · MG' },
+        { texto: 'Chegou bem embalado e perfumado. Já quero o conjunto em outra cor!', autor: 'Sofia V.', detalhe: 'Curitiba · PR' },
+      ],
       cores: { papel: '#ffffff', tinta: '#18181b', cobre: '#0f766e' },
       visual: { hero: 'foto', destaques: 'foto', arte: 'comercial', fonte: 'classico', movimento: 'suave' },
       imagens: {
@@ -659,6 +697,11 @@
       sobreTitulo: 'Compromisso com clareza e resultado',
       apresentacao: 'Traduzimos questões técnicas complexas em orientações simples para que você tome decisões com segurança e tranquilidade.',
       responsavel: 'Equipe Nogueira & Associados', destaqueSobre: 'Transparência do primeiro contato até a entrega final.',
+      depoimentos: [
+        { texto: 'Resolveram nossa revisão contratual em tempo recorde e com linguagem super objetiva.', autor: 'Henrique D.', detalhe: 'Diretor Comercial' },
+        { texto: 'Ter acompanhamento mensal nos deu tranquilidade para crescer sem surpresas.', autor: 'Luciana M.', detalhe: 'Empresária' },
+        { texto: 'Atendimento direto ao ponto e muito profissional.', autor: 'Carlos E.', detalhe: 'Consultoria Preventiva' },
+      ],
       cores: { papel: '#f8fafc', tinta: '#0f172a', cobre: '#4f6bff' },
       visual: { hero: 'foto', destaques: 'foto', arte: 'tech', fonte: 'moderno', movimento: 'editorial' },
       imagens: {
@@ -707,6 +750,50 @@
       },
     },
   };
+  const galeriaCurada = {
+    gastronomia: [
+      'fotos/modelos/photo-1550547660-d9450f859349.webp',
+      'fotos/modelos/photo-1568901346375-23c9450c58cd.webp',
+      'fotos/modelos/photo-1571091718767-18b5b1457add.webp',
+      'fotos/modelos/photo-1578985545062-69928b1d9587.webp',
+      'fotos/modelos/photo-1587241321921-91a834d6d191.webp',
+      'fotos/modelos/photo-1627308594190-a057cd4bfac8.webp',
+      'fotos/modelos/photo-1509440159596-0249088772ff.webp',
+      'fotos/modelos/photo-1549931319-a545dcf3bc73.webp',
+      'fotos/modelos/photo-1555507036-ab1f4038808a.webp',
+      'fotos/modelos/photo-1495474472287-4d71bcdd2085.webp',
+      'fotos/modelos/photo-1554118811-1e0d58224f24.webp',
+    ],
+    beleza: [
+      'fotos/modelos/photo-1534528741775-53994a69daeb.webp',
+      'fotos/modelos/photo-1490312278390-ab64016e0aa9.webp',
+      'fotos/modelos/photo-1603006905003-be475563bc59.webp',
+      'fotos/modelos/photo-1597696929736-6d13bed8e6a8.webp',
+      'fotos/modelos/photo-1610701596007-11502861dcfa.webp',
+      'fotos/modelos/photo-1565193566173-7a0ee3dbe261.webp',
+      'fotos/modelos/photo-1578749556568-bc2c40e68b61.webp',
+      'fotos/modelos/photo-1578500494198-246f612d3b3d.webp',
+    ],
+    negocios: [
+      'fotos/modelos/photo-1497366216548-37526070297c.webp',
+      'fotos/modelos/photo-1497366754035-f200968a6e72.webp',
+      'fotos/modelos/photo-1497366811353-6870744d04b2.webp',
+      'fotos/modelos/photo-1600210492486-724fe5c67fb0.webp',
+      'fotos/modelos/photo-1600607687939-ce8a6c25118c.webp',
+      'fotos/modelos/photo-1455390582262-044cdead277a.webp',
+    ],
+    criativo: [
+      'fotos/modelos/photo-1531058020387-3be344556be6.webp',
+      'fotos/modelos/photo-1626785774573-4b799315345d.webp',
+      'fotos/modelos/photo-1541961017774-22349e4a1262.webp',
+      'fotos/modelos/photo-1513364776144-60967b0f800f.webp',
+      'fotos/modelos/photo-1603064752734-4c48eff53d05.webp',
+      'fotos/modelos/photo-1654923064926-be7e64267a31.webp',
+      'fotos/modelos/photo-1684403620650-81dc661a69db.webp',
+      'fotos/modelos/photo-1724582586495-d050726cf354.webp',
+    ],
+  };
+  let categoriaGaleriaAtual = 'gastronomia';
   let timerRascunho = null;
   let selecionarEtapaGlobal = null;
   let imagensBaseAtuais = null;
@@ -773,6 +860,16 @@
       pergunta: String(dados[`duvida-pergunta-${i}`] || '').trim(),
       resposta: String(dados[`duvida-resposta-${i}`] || '').trim(),
     })).filter((d) => d.pergunta && d.resposta);
+    config.depoimentos = Array.from({ length: 3 }, (_, i) => ({
+      texto: String(dados[`dep-texto-${i}`] || '').trim(),
+      autor: String(dados[`dep-autor-${i}`] || '').trim(),
+      detalhe: String(dados[`dep-detalhe-${i}`] || '').trim(),
+    })).filter((d) => d.texto && d.autor);
+    config.extras = {
+      whatsappFlutuante: form.elements.namedItem('extras-wa-flutuante')?.checked !== false,
+      whatsappMensagem: String(dados['extras-wa-mensagem'] || '').trim(),
+      seloVydo: form.elements.namedItem('extras-selo-vydo')?.checked !== false,
+    };
     config.catalogo = {
       ativo: document.querySelector('[data-cerebro="tipo"]').value === 'produto'
         && document.querySelector('[data-cerebro="objetivo"]').value === 'compra',
@@ -840,8 +937,81 @@
         ? (endereco.startsWith('data:') ? endereco : new URL(endereco, raiz))
         : imagemInicial(thumb.dataset.thumb);
     });
+    const waFlutCheck = form.elements.namedItem('extras-wa-flutuante');
+    if (waFlutCheck) waFlutCheck.checked = config.extras?.whatsappFlutuante !== false;
+    const waMsgInput = form.elements.namedItem('extras-wa-mensagem');
+    if (waMsgInput) waMsgInput.value = config.extras?.whatsappMensagem || '';
+    const seloCheck = form.elements.namedItem('extras-selo-vydo');
+    if (seloCheck) seloCheck.checked = config.extras?.seloVydo !== false;
     atualizarLogoUi();
     preencherSubeditores(config);
+  }
+
+  function renderizarGaleriaCurada() {
+    const grade = document.getElementById('galeria-pronta');
+    const slotSelect = document.getElementById('galeria-slot');
+    if (!grade) return;
+    const lista = galeriaCurada[categoriaGaleriaAtual] || [];
+    const slotAtual = slotSelect?.value || 'foto-1';
+    const fotoAtualNoSlot = imagensBaseAtuais?.[slotAtual] || modelos[modeloAtual]?.dados?.imagens?.[slotAtual];
+    grade.textContent = '';
+    lista.forEach((caminho) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'galeria-item' + (fotoAtualNoSlot === caminho ? ' aplicada' : '');
+      btn.title = 'Toque para aplicar esta foto';
+      const img = document.createElement('img');
+      img.src = new URL(caminho, raiz).href;
+      img.alt = '';
+      img.loading = 'lazy';
+      btn.appendChild(img);
+      btn.addEventListener('click', () => {
+        const slot = slotSelect?.value || 'foto-1';
+        customFotos.delete(slot);
+        imagensBaseAtuais = { ...(imagensBaseAtuais || modelos[modeloAtual].dados.imagens), [slot]: caminho };
+        const thumb = document.querySelector(`[data-thumb="${slot}"]`);
+        if (thumb) thumb.src = new URL(caminho, raiz).href;
+        const urlCampo = document.querySelector(`[data-url-foto="${slot}"]`);
+        if (urlCampo) urlCampo.value = '';
+        houveEdicao = true;
+        renderizarGaleriaCurada();
+        atualizarPreview();
+        estado.textContent = 'Foto pronta aplicada!';
+      });
+      grade.appendChild(btn);
+    });
+  }
+
+  function atualizarChecklistESocial(config) {
+    const lista = document.getElementById('pub-checklist');
+    if (lista) {
+      const temNome = Boolean(config.escritorio);
+      const temContato = Boolean(config.whatsapp || config.email || config.ctaUrl);
+      const temConteudo = config.modelo === 'bio'
+        ? (config.linksBio || []).some((l) => l.titulo && l.url)
+        : (config.destaques || []).some((d) => d.titulo);
+      const itens = [
+        { ok: temNome, texto: temNome ? `Nome definido: ${config.escritorio}` : 'Preencha o nome do seu negócio na aba Textos' },
+        { ok: temContato, texto: temContato ? 'Canal de contato (WhatsApp / e-mail) configurado' : 'Adicione seu WhatsApp ou e-mail para receber contatos' },
+        { ok: temConteudo, texto: temConteudo ? 'Produtos, serviços ou links preenchidos' : 'Adicione pelo menos 1 item ou link principal' },
+      ];
+      lista.textContent = '';
+      itens.forEach((item) => {
+        const li = document.createElement('li');
+        if (item.ok) li.className = 'ok';
+        const ic = document.createElement('i');
+        ic.textContent = item.ok ? '✓' : '○';
+        li.append(ic, document.createTextNode(item.texto));
+        lista.appendChild(li);
+      });
+    }
+    const slug = (config.escritorio || 'meu-negocio').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36) || 'meu-negocio';
+    const tituloEl = document.getElementById('social-preview-titulo');
+    const descEl = document.getElementById('social-preview-desc');
+    const urlEl = document.getElementById('social-preview-url');
+    if (tituloEl) tituloEl.textContent = [config.escritorio || 'Sua marca', config.categoria].filter(Boolean).join(' · ');
+    if (descEl) descEl.textContent = config.topoFrase || 'Conheça os produtos, serviços e contatos da marca.';
+    if (urlEl) urlEl.textContent = `sites.vydocode.com.br/${slug}`;
   }
 
   function atualizarLogoUi() {
@@ -1066,7 +1236,20 @@
   function atualizarPreview() {
     const config = lerConfig();
     const doc = new DOMParser().parseFromString(templateHtml, 'text/html');
-    doc.title = [config.escritorio || 'Sua marca', [config.categoria, config.cidade].filter(Boolean).join(' · ')].filter(Boolean).join(' — ');
+    const tituloSite = [config.escritorio || 'Sua marca', [config.categoria, config.cidade].filter(Boolean).join(' · ')].filter(Boolean).join(' — ');
+    doc.title = tituloSite;
+    const descSite = config.topoFrase || 'Conheça os produtos, serviços e informações desta marca.';
+    const metaDesc = doc.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', descSite);
+    [['og:type', 'website'], ['og:title', tituloSite], ['og:description', descSite]].forEach(([prop, val]) => {
+      let m = doc.querySelector(`meta[property="${prop}"]`);
+      if (!m) {
+        m = doc.createElement('meta');
+        m.setAttribute('property', prop);
+        doc.head.appendChild(m);
+      }
+      m.setAttribute('content', val);
+    });
     const base = doc.createElement('base');
     base.href = raiz.href;
     doc.head.prepend(base);
@@ -1075,7 +1258,7 @@
     doc.querySelector('link[rel="stylesheet"][href="estilo.css"]')?.replaceWith(folha);
     doc.querySelector('link[rel="preload"][href^="fotos/"]')?.remove();
     const scriptPagina = doc.querySelector('script[src="pagina.js"]');
-    if (scriptPagina) scriptPagina.src = new URL('pagina.js?v=lab3', raiz).href;
+    if (scriptPagina) scriptPagina.src = new URL('pagina.js?v=lab4', raiz).href;
 
     const scriptConfig = doc.createElement('script');
     const configSegura = JSON.stringify(config).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
@@ -1091,6 +1274,7 @@
     });
     frame.srcdoc = `<!doctype html>${doc.documentElement.outerHTML}`;
     estado.textContent = 'Prévia atualizada';
+    atualizarChecklistESocial(config);
     agendarSalvarRascunho();
   }
 
@@ -1620,6 +1804,16 @@
       });
     }
 
+    // Galeria de fotos prontas (categorias e slot)
+    document.querySelectorAll('[data-gcat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        categoriaGaleriaAtual = btn.dataset.gcat || 'gastronomia';
+        document.querySelectorAll('[data-gcat]').forEach((b) => b.classList.toggle('ativa', b === btn));
+        renderizarGaleriaCurada();
+      });
+    });
+    document.getElementById('galeria-slot')?.addEventListener('change', renderizarGaleriaCurada);
+
     // Restaurar modelo padrão (limpar rascunho local)
     const btnLimparRascunho = document.getElementById('limpar-rascunho');
     if (btnLimparRascunho) {
@@ -1691,6 +1885,7 @@
         aplicarForm(configDoModelo(modeloAtual));
       }
       atualizarGuia();
+      renderizarGaleriaCurada();
       ligarEventos();
       inicializando = false;
       atualizarPreview();

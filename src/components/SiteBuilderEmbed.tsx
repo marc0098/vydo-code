@@ -8,7 +8,7 @@ export async function SiteBuilderEmbed() {
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/criador-de-sites/gerador/gerador.css?v=lab3">
+<link rel="stylesheet" href="/criador-de-sites/gerador/gerador.css?v=lab4">
 </head><body class="gerador-incorporado">
 <script>
 const root = parent.document.documentElement
@@ -20,7 +20,7 @@ addEventListener('pagehide', () => observer.disconnect(), {once:true})
 </script>
 ${editor}
 <script src="/criador-de-sites/config.js"></script>
-<script src="/criador-de-sites/gerador/gerador.js?v=lab3" onerror="document.getElementById('estado').textContent='Falha ao carregar o editor. Reabra a página no navegador.'"></script>
+<script src="/criador-de-sites/gerador/gerador.js?v=lab4" onerror="document.getElementById('estado').textContent='Falha ao carregar o editor. Reabra a página no navegador.'"></script>
 </body></html>`
   return (
     <div className="vydo-builder-wrap">
