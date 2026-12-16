@@ -1,5 +1,12 @@
 # Vydo Code Lab
 
+## Story Lab — tipografia e legendas
+
+- [x] Vydo Pingo, Brisa e Pulso em WOFF2, com desenho de letras e acentos em scripts/vydo-glyphs.txt e gerador scripts/vydo-fonts.py.
+- [x] Seleção visual de fontes no lettering do modelo e nas legendas. Botão Aa para criar textos independentes, mover, girar, redimensionar, duplicar e excluir.
+- [x] Alinhamento, cores e efeitos nas legendas, salvamento local e inclusão nos links de modelo e na arte completa.
+- [ ] Conferir teclado e gestos multitoque em iOS e Android físicos. Ampliar o conjunto de caracteres além do português.
+
 ## Story Lab Pro — primeira entrega local
 
 - [x] Kits com fonte, logo, assinatura e paleta. O navegador armazena os projetos, kits e imagens em IndexedDB. Limpar os dados do site apaga os arquivos locais.

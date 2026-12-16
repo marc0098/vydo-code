@@ -1,11 +1,12 @@
 'use client'
 import { blankKit, decorations, surface, cutPhoto, formatFrame, png, db, download, motions, composite, record, type Cut, type Ornament, type Kit } from './pro'
+import { flushSync } from 'react-dom'
 import { LabScene } from '@/components/LabScene'
 import {detectHand,smooth,type Point} from './hand'
 import { useMemo, useEffect, useRef, useState } from 'react'
 import { stickers, colors, designs, photos, thumbnail, draw } from './art'
 import { brand } from '@/data/catalog'
-import { faces } from './lettering'
+import { families, labels, fontName, fontSpec, withFace, empty, caption, type Caption, validFont, captionsFrom, effects, aligns, limit } from './typography'
 import { brief,penLines } from './editions'
 
 import { covers, firstCover } from './influencer'
@@ -97,7 +98,7 @@ export function Studio(){
       if(Array.isArray(ids))save(stickers.filter(s=>ids.includes(s.id)).map(s=>s.id))
     }catch{}
     // Register the lettering faces independently of CSS swaps during navigation.
-    const fonts=faces.map(face=>new FontFace(face,'url(/fonts/'+face+'.woff2)'))
+    const fonts=families.slice(0,9).map(face=>new FontFace(face,'url(/fonts/'+face+'.woff2)'))
     let active=true
     Promise.allSettled([...fonts.map(font=>font.load()),document.fonts.load('italic 100px Editorial'),document.fonts.load('900 100px Tight')]).then(results=>{
       if(!active)return
@@ -151,6 +152,30 @@ export function Studio(){
   const [kit,setKit]=useState(blankKit)
   const [face,setFace]=useState('')
   const [logo,setLogo]=useState<HTMLImageElement>()
+  const [typeface,type]=useState(-1)
+  const [captions,setCaptions]=useState<Caption[]>([])
+  const input=useRef<HTMLTextAreaElement>(null)
+  const index=selected.startsWith('text')?Number(selected.slice(4)):-1
+  const target=captions[index]
+  const patchText=(patch:Partial<Caption>)=>setCaptions(old=>old.map((v,i)=>i===index?{...v,...patch}:v))
+  function addText(copy=false){
+    if(captions.length>=12)return
+    cancel()
+    const key='text'+captions.length
+    const v=copy&&target?target:{...empty,font:typeface<0?0:typeface}
+    const ctx=frame.current?.getContext('2d')
+    const gap=copy&&ctx ? caption(ctx,v,face,false).h*active.zoom/100+24 : 0
+    const dy=active.dy+gap*1.5>930?active.dy-gap:active.dy+gap
+    flushSync(()=>{
+      setCaptions([...captions,v])
+      change(old=>({...old,[key]:copy?{...active,dy:clamp(dy,-880,880)}:{...identity,dy:(y<50?300:-300)+(captions.length%3-1)*130}}))
+      select(key);setTab('Texto')
+    })
+    input.current?.focus()
+  }
+  function resetText(){
+    setCaptions([]);type(-1)
+  }
   const [extras,setExtras]=useState<Ornament[]>([])
   const [cut,setCut]=useState<Cut>()
   const [pick,setPick]=useState(false)
@@ -204,7 +229,8 @@ export function Studio(){
     c.font='600 38px Jakarta';c.fillText(kit.signature,540,signatureY*19.2,960)
   }
   function lettering(c:CanvasRenderingContext2D){
-    if(!face)return draw(c,name,style,ink)
+    if(typeface<0)return draw(c,name,style,ink)
+    if(families[typeface]!=='VydoCustom'||!face)return draw(withFace(c,fontName(typeface,face)),name,style,ink)
     const lines=name.split('|')
     c.save();c.font='140px '+face;c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink
     const step=Math.min(158,650/lines.length)
@@ -219,7 +245,7 @@ export function Studio(){
     finally{work(false)}
   }
   function snapshot(){
-    return {id:item.id,name,style,ink,pos,size,shade,changes,removed,extras,crop,trace,cut,edge,stroke,format,motion,kit,signatureY,logoWidth}
+    return {typeface,captions,id:item.id,name,style,ink,pos,size,shade,changes,removed,extras,crop,trace,cut,edge,stroke,format,motion,kit,signatureY,logoWidth}
   }
   type Saved=ReturnType<typeof snapshot>&{source:string|Blob;png:Blob}
   async function saveProject(){
@@ -241,6 +267,7 @@ export function Studio(){
     useBackground(source)
     if(typeof s.source!=='string')upload.current=source
     savedTrace.current=source!==bg||s.id!==item.id?{bg:source,id:s.id,trace:s.trace}:null
+    type(s.typeface===undefined&&s.kit.font?families.indexOf('VydoCustom'):validFont(s.typeface));setCaptions(captionsFrom(s.captions))
     choose(model);edit(s.name);design(s.style);tint(s.ink);move(s.pos);resize(s.size);dim(s.shade)
     change(s.changes);setRemoved(s.removed);setExtras(s.extras);setCrop(s.crop);setTrace(s.trace)
     setCut(s.cut);setEdge(s.edge);setStroke(s.stroke);setFormat(s.format);setMotion(s.motion)
@@ -286,7 +313,7 @@ export function Studio(){
   }
   // Shared links carry only a validated layout, never local files or personal branding.
   function templateURL(){
-    const data={id:item.id,name,ink,style,x,y,size,shade,extras,changes,removed}
+    const data={typeface,captions:captions.map((v,i)=>removed.includes('text'+i)?empty:v),id:item.id,name,ink,style,x,y,size,shade,extras,changes,removed}
     return location.origin+'/story-lab#modelo='+encodeURIComponent(JSON.stringify(data))
   }
   useEffect(()=>{
@@ -301,7 +328,7 @@ export function Studio(){
           ![data.x,data.y,data.size,data.shade].every(Number.isFinite)||!Array.isArray(data.extras)||data.extras.length>24||
           !data.extras.every((v:unknown)=>typeof v==='string'&&Object.prototype.hasOwnProperty.call(decorations,v)))throw Error()
         const safe:Record<string,Adjust>={}
-        const valid=(k:string)=>/^(title|frame|detail\d{1,3}|extra\d{1,2})$/.test(k)
+        const valid=(k:string)=>/^(title|frame|detail\d{1,3}|text\d{1,2}|extra\d{1,2})$/.test(k)
         for(const [key,v] of Object.entries(data.changes as Record<string,Adjust>)){
           if(!valid(key)||![v.dx,v.dy,v.angle,v.zoom,v.weight].every(Number.isFinite))continue
           safe[key]={dx:clamp(v.dx,-1080,1080),dy:clamp(v.dy,-1920,1920),angle:clamp(v.angle,-180,180),
@@ -310,6 +337,7 @@ export function Studio(){
         if(!Array.isArray(data.removed))throw Error()
         useBackground(photos[model.photo]);choose(model);edit(data.name);tint(data.ink);design(data.style)
         move({x:clamp(data.x,0,100),y:clamp(data.y,0,100)});resize(clamp(data.size,20,160));dim(clamp(data.shade,0,85))
+        type(validFont(data.typeface));setCaptions(captionsFrom(data.captions))
         change(safe);setRemoved(data.removed.filter((k:unknown)=>typeof k==='string'&&valid(k)));setExtras(data.extras)
         setProject('');setKit(blankKit);setShared(true);open(true);setTab('Foto')
       }catch{tell('Link de modelo inválido.');setTab('Pro');open(true)}
@@ -333,7 +361,7 @@ export function Studio(){
     })
     return [...pathsWithKeys,...extras.map((label,i)=>({key:'extra'+i,label:label+' '+(i+1),d:decorations[label],color:'#ffffff',width:12,dash:[]}))]
   },[item.photo,trace,hasFrame,extras])
-  const choices=[{key:'title',label:'Lettering'},...layers].filter(l=>!removed.includes(l.key))
+  const choices=[{key:'title',label:'Lettering'},...layers,...captions.map((v,i)=>({key:'text'+i,label:v.text.slice(0,20)||'Texto '+(i+1)}))].filter(l=>!removed.includes(l.key))
   const noTitle=removed.includes('title')
   function removeLayer(){
     cancel()
@@ -441,7 +469,7 @@ export function Studio(){
     }
     c.restore()
     brandArt(c)
-    if(noTitle)return
+    if(noTitle&&!captions.length)return
     const base=buffers.current?.base??surface(),letters=buffers.current?.letters??surface()
     buffers.current={base,letters}
     base.getContext("2d")!.clearRect(0,0,1080,1920)
@@ -449,6 +477,7 @@ export function Studio(){
     base.getContext('2d')!.drawImage(canvas,0,0)
     still.current={base,letters}
     c=letters.getContext('2d')!
+    if(!noTitle){
     c.save()
     c.translate(x*10.8,y*19.2)
     c.rotate(title.angle*Math.PI/180)
@@ -462,8 +491,20 @@ export function Studio(){
     }
     lettering(c)
     c.restore()
+    }
+    captions.forEach((v,i)=>{
+      const key='text'+i
+      const a=changes[key]??identity
+      if(removed.includes(key)||a.hide)return
+      c.save()
+      c.translate(540+a.dx,960+a.dy)
+      c.rotate(a.angle*Math.PI/180)
+      c.scale((a.flip?-1:1)*a.zoom/100,a.zoom/100)
+      caption(c,v,face,true)
+      c.restore()
+    })
     canvas.getContext('2d')!.drawImage(letters,0,0)
-  },[kit,logo,signatureY,logoWidth,face,cut,edge,stroke,photo,bg,crop,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
+  },[captions,typeface,kit,logo,signatureY,logoWidth,face,cut,edge,stroke,photo,bg,crop,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
   function exportArt(mode:'story'|'sticker'|'copy'|'share'){
     setTab('Salvar')
     const story=mode==='story'||mode==='share'
@@ -521,6 +562,8 @@ export function Studio(){
       notify('Texto selecionado. Use Copiar no menu do dispositivo.')
     }
   }
+  const noLetters=noTitle||!name.replaceAll('|','').trim()
+  const invalidVideo=!ready||noLetters&&!captions.some((v,i)=>v.text.trim()&&!removed.includes('text'+i))
   const invalid=!ready||noTitle||!name.replaceAll('|','').trim()
   function contact(){
     const [a,b]=fingers.current.values()
@@ -535,6 +578,14 @@ export function Studio(){
     const canvas=frame.current!
     const c=canvas.getContext('2d')!
     const tolerance=1080/canvas.getBoundingClientRect().width
+    for(let i=captions.length-1;i>=0;i--){
+      const key='text'+i,a=changes[key]??identity
+      if(removed.includes(key)||a.hide||!captions[i].text.trim())continue
+      const {w,h}=caption(c,captions[i],face,false)
+      const angle=a.angle*Math.PI/180,dx=p.x-540-a.dx,dy=p.y-960-a.dy
+      if(Math.abs(dx*Math.cos(angle)+dy*Math.sin(angle))<=w*a.zoom/200+5*tolerance&&
+        Math.abs(dy*Math.cos(angle)-dx*Math.sin(angle))<=h*a.zoom/200+5*tolerance)return key
+    }
     // Prefer the closest visible stroke, including transformed thin outlines.
     for(const radius of [4,13]){
       for(const layer of [...layers].reverse()){
@@ -567,7 +618,10 @@ export function Studio(){
       setTab('Foto')
     }else{
       select(key)
-      if(key==='title'){
+      if(key.startsWith('text')){
+        base={x:540+adj.dx,y:960+adj.dy,scale:adj.zoom,angle:adj.angle}
+        setTab('Texto')
+      }else if(key==='title'){
         base={x:x*10.8,y:y*19.2,scale:size,angle:title.angle}
         setTab('Texto')
       }else{
@@ -612,6 +666,8 @@ export function Studio(){
     const cy=now.y+dx*Math.sin(turn)+dy*Math.cos(turn)
     if(key==='photo'){
       setCut(undefined);setCrop(cropPhoto(photo,{x:cx,y:cy,scale,angle}))
+    }else if(key.startsWith('text')){
+      update({dx:clamp(cx,0,1080)-540,dy:clamp(cy,0,1920)-960,zoom:Math.round(scale),angle})
     }else if(key==='title'){
       move({x:clamp(cx/10.8,0,100),y:clamp(cy/19.2,0,100)})
       resize(Math.round(scale))
@@ -637,7 +693,7 @@ export function Studio(){
             const label=s.name.replaceAll('|',' '),saved=favorites.includes(s.id)
             return <div key={s.id} className="sl-piece">
               <button aria-label={'Editar '+label} aria-pressed={item.id===s.id} onClick={()=>{
-                cancel();setProject('');setShared(false);setExtras([]);setRemoved([]);setTab('Texto');select('title');change({});choose(s);edit(s.name);design(s.design);tint(s.color);say('');show('');open(true)
+                cancel();resetText();setProject('');setShared(false);setExtras([]);setRemoved([]);setTab('Texto');select('title');change({});choose(s);edit(s.name);design(s.design);tint(s.color);say('');show('');open(true)
                 setPhotoLimit(30)
                 if(!custom)useBackground(photos[s.photo])
                 move({x:50,y:s.y});resize(94);dim(28)
@@ -659,7 +715,7 @@ export function Studio(){
   ),[visible,ready,item.id,favorites,custom])
   return <main className="sl">
     <div className="sl-title lab-mast"><LabScene scene="stories"/><h1>Story Lab <sup>Pro</sup></h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
-    <button className="sl-projects" disabled={!ready} onClick={()=>{open(true);setTab("Pro")}}>Meus projetos e kits de marca</button>
+    <button className="sl-projects" onClick={()=>{open(true);setTab("Pro")}}>Meus projetos e kits de marca</button>
     <div className="sl-layout">
       <div>
         <div className="sl-styles" role="group" aria-label="Estilo de figurinha">
@@ -683,6 +739,7 @@ export function Studio(){
         </div>
         <div className="sl-work">
           <div className="sl-stage">
+            <button className="sl-aa" aria-label="Adicionar texto" disabled={captions.length>=12} onClick={()=>addText()}>Aa</button>
             <canvas ref={frame} width="1080" height="1920" aria-label="Prévia do Story" onPointerDown={press} onPointerMove={place} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}/>
             <small>{pick?'Toque na área de fundo que deseja apagar.':drawing?'Trace a borda com o dedo ou mouse.':'Arraste para mover. Use dois dedos para ampliar ou girar.'}</small>
           </div>
@@ -690,7 +747,7 @@ export function Studio(){
             <div className="sl-tabs" role="group" aria-label="Ferramentas">
               {['Texto','Camadas','Foto','Traço','Pro','Salvar'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{
                 if((drawing&&t!=='Traço')||pick)cancel()
-                if(t==='Texto'&&!noTitle)select('title')
+                if(t==='Texto'&&!target&&!noTitle)select('title')
                 setTab(t)
               }}>{t}</button>)}
             </div>
@@ -723,7 +780,7 @@ export function Studio(){
                         const file=e.target.files?.[0];e.target.value=''
                         if(!file)return
                         if(file.size>5000000){tell('O limite por arquivo é de 5 MB.');return}
-                        setKit({...kit,[k]:file});tell('')
+                        setKit({...kit,[k]:file});tell('');if(k==='font')type(families.indexOf('VydoCustom'))
                       }}/>
                     </label>
                     {kit[k]&&<button onClick={()=>setKit({...kit,[k]:undefined})}>Remover {kit[k]?.name}</button>}
@@ -738,7 +795,7 @@ export function Studio(){
                     await db(key,kit);await refresh();tell('Kit e paleta salvos.')
                   })}>Salvar kit</button>
                   {library.filter(k=>k.startsWith('k:')).map(key=><div className="pro-file" key={key}>
-                    <button style={{gridColumn:'1/3'}} onClick={()=>run(async()=>{setKit(await db<Kit>(key));tell('Kit aplicado.')})}>{key.slice(2)}</button>
+                    <button style={{gridColumn:'1/3'}} onClick={()=>run(async()=>{const saved=await db<Kit>(key);setKit(saved);if(saved.font)type(families.indexOf('VydoCustom'));tell('Kit aplicado.')})}>{key.slice(2)}</button>
                     <button aria-label={'Excluir kit '+key.slice(2)} onClick={()=>run(async()=>{if(confirm('Excluir kit salvo?')){await db(key,null);await refresh()}})}>×</button>
                   </div>)}
                   <button onClick={()=>setKit(blankKit)}>Retirar marca da arte</button>
@@ -770,6 +827,7 @@ export function Studio(){
                   <button className="sl-delete" disabled={!selected||drawing||busy} onClick={removeLayer}>Excluir</button>
                 </div>
                 {selected&&<>
+                  {target&&<button onClick={()=>setTab('Texto')}>Editar texto</button>}
                   {current&&<>
                 <label>Escala<input type="range" min="15" max="250" value={active.zoom} onChange={e=>update({zoom:+e.target.value})}/></label>
                 <label>Espessura<input type="range" min="1" max="30" value={active.weight||current.width} onChange={e=>update({weight:+e.target.value})}/></label>
@@ -782,7 +840,33 @@ export function Studio(){
                 </>}
               </div>
               <div className="sl-section sl-text">
-                {noTitle?<button onClick={()=>{setRemoved(prev=>prev.filter(k=>k!=='title'));select('title')}}>Restaurar lettering</button>:<>
+                <div className="sl-typebar">
+                  <select aria-label="Texto ativo" value={target?selected:'title'} onChange={e=>select(e.target.value)}>
+                    <option value="title">Texto original</option>
+                    {captions.map((v,i)=>!removed.includes('text'+i)&&<option key={i} value={'text'+i}>{v.text.slice(0,18)||'Texto '+(i+1)}</option>)}
+                  </select>
+                  <button disabled={captions.length>=12} onClick={()=>addText()}>+ Texto</button>
+                </div>
+                {target&&<textarea ref={input} aria-label="Seu texto" placeholder="Escreva aqui…" rows={2} value={target.text} onChange={e=>patchText({text:limit(e.target.value)})}/>}
+                {!ready&&<small role="status">Carregando fontes…</small>}
+                <div className="sl-fonts" role="group" aria-label="Fontes">
+                  {!target&&<button aria-pressed={typeface===-1} onClick={()=>type(-1)}>Original</button>}
+                  {families.map((f,i)=>f==='VydoCustom'&&!face?null:<button key={f} title={labels[i]} aria-label={labels[i]}
+                    aria-pressed={(target?.font??typeface)===i} onClick={()=>target?patchText({font:i}):type(i)}>
+                    <span style={{fontFamily:f,fontStyle:f==='Editorial'?'italic':'normal',fontWeight:fontSpec(f)==='800 '?800:400}}>Aa</span>{labels[i]}
+                  </button>)}
+                </div>
+                {target?<><div className="sl-typebar">
+                  <select aria-label="Alinhamento" value={target.align} onChange={e=>patchText({align:+e.target.value})}>{aligns.map((a,i)=><option key={a} value={i}>{a}</option>)}</select>
+                  <select aria-label="Efeito de texto" value={target.effect} onChange={e=>patchText({effect:+e.target.value})}>{effects.map((a,i)=><option key={a} value={i}>{a}</option>)}</select>
+                </div>
+                <div className="sl-colors">{[...new Set([...kit.palette,...colors])].map(color=><button aria-label={'Cor '+color} key={color} style={{background:color}} aria-pressed={target.color===color} onClick={()=>patchText({color})}/>)}<input type="color" aria-label="Cor livre" value={target.color} onChange={e=>patchText({color:e.target.value})}/></div>
+                <label>Tamanho<input type="range" min="15" max="250" value={active.zoom} onChange={e=>update({zoom:+e.target.value})}/></label>
+                <label>Rotação<input type="range" min="-180" max="180" value={active.angle} onChange={e=>update({angle:+e.target.value})}/></label>
+                <div className="sl-typebar">
+                  <button disabled={captions.length>=12} onClick={()=>addText(true)}>Duplicar</button>
+                  <button className="sl-delete" onClick={removeLayer}>Excluir texto</button>
+                </div></>:noTitle?<button onClick={()=>{setRemoved(prev=>prev.filter(k=>k!=='title'));select('title')}}>Restaurar lettering</button>:<>
                   {name.split('|').map((v,i)=><label key={i}>Linha {i+1}<input maxLength={24} value={v} onChange={e=>edit(name.split('|').map((t,j)=>j===i?e.target.value.replaceAll('|',''):t).join('|'))}/></label>)}
             <label>Estilo<select value={style} onChange={e=>design(Number(e.target.value))}>{designs.map((d,i)=>(i>=firstCover)===(item.design>=firstCover)&&<option key={i} value={i}>{d}</option>)}</select></label>
             <div className="sl-colors">{[...new Set([...kit.palette,...colors])].map(c=><button key={c} aria-label={'Cor '+c} style={{background:c}} aria-pressed={c===ink} onClick={()=>tint(c)}/>)}<input aria-label="Outra cor" type="color" value={ink} onChange={e=>tint(e.target.value)}/></div>
@@ -842,9 +926,10 @@ export function Studio(){
                 </select></label>
                 {format!==1920&&<small>A arte inteira fica centralizada com laterais {cut?'transparentes':'desfocadas'}.</small>}
                 <label>Animação do lettering<select value={motion} onChange={e=>setMotion(e.target.value)}>{motions.map(m=><option key={m}>{m}</option>)}</select></label>
-                <button disabled={!photo||invalid||working} onClick={()=>animate(false)}>Prévia de 4 segundos</button>
-                <button disabled={!photo||invalid||working} onClick={()=>run(()=>animate(true))}>Exportar vídeo · 4 s</button>
+                <button disabled={!photo||invalidVideo||working} onClick={()=>animate(false)}>Prévia de 4 segundos</button>
+                <button disabled={!photo||invalidVideo||working} onClick={()=>run(()=>animate(true))}>Exportar vídeo · 4 s</button>
                 <small role="status">{notice||'MP4 ou WebM conforme o navegador. Recortes usam fundo escuro no vídeo.'}</small>
+                <small>O PNG da figurinha inclui só o lettering principal. Baixe a arte completa para incluir as legendas.</small>
                 <button disabled={invalid} onClick={()=>exportArt('copy')}>Copiar figurinha</button>
             <button disabled={invalid} onClick={()=>exportArt('sticker')}>Baixar figurinha PNG</button>
             <button disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('share')}>Compartilhar Story</button>

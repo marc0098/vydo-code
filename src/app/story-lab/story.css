@@ -176,3 +176,33 @@
  .lab main.sl .sl-title h1{font-size:clamp(38px,12vw,54px)}
  .sl .sl-tabs{grid-template-columns: .9fr 1.45fr .8fr .9fr .7fr 1fr}
 }
+
+/* Type tools */
+.sl .sl-stage .sl-aa{
+  position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;
+  z-index:1;background:#151622dc;border:1px solid #fff9;color:white;
+  font:700 21px Jakarta,sans-serif;letter-spacing:-.07em;border-radius:50%;box-shadow:0 3px 12px #0003
+}
+.sl .sl-options .sl-text{grid-template-columns:minmax(0,1fr)}
+.sl .sl-text>*{grid-column:1/-1}
+.sl .sl-text textarea{
+  font:500 17px/1.35 Jakarta,sans-serif;color:var(--ink);background:var(--bg);
+  resize:vertical;min-height:64px;width:100%;border:1px solid var(--line);border-radius:13px;padding:10px 12px
+}
+.sl-typebar{display:flex;align-items:center;gap:6px}
+.sl .sl-typebar>*{flex:1;min-width:0;padding:8px 4px;font-size:13px}
+.sl .sl-fonts{
+  display:flex;gap:6px;min-width:0;overflow:auto;scroll-snap-type:x proximity;
+  scrollbar-width:thin;overscroll-behavior-inline:contain;padding:2px 1px 7px
+}
+.sl .sl-fonts button{
+  flex:0 0 76px;scroll-snap-align:start;min-height:68px;display:grid;align-content:center;
+  padding:2px;gap:1px;background:var(--bg);color:var(--ink);font-size:11px
+}
+.sl .sl-fonts span{font-size:26px;line-height:1.45}
+.sl .sl-fonts button[aria-pressed=true]{background:var(--action);color:var(--action-ink)}
+.sl .sl-fonts button:first-child{font-weight:700}
+@media(max-width:850px){
+  .sl .sl-stage{position:relative}
+  .sl .sl-text .sl-colors{grid-column:1/-1}
+}
