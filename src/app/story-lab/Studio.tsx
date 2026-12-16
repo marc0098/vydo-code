@@ -14,7 +14,24 @@ import { covers, firstCover } from './influencer'
 
 const styles=['Todos','Influencer','Traços e ilustrações']
 const counts=[stickers.length,covers.length,stickers.length-covers.length]
+const extraColors=['#ffffff','#ff4f8b','#ffd166','#38d399','#38bdf8','#a855f7']
 const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+
+function ColorPalette({value,palette,onChange}:{value:string,palette:string[],onChange:(color:string)=>void}){
+  const swatches=[...new Set([...palette,...colors,...extraColors])]
+  return (
+    <div className="sl-colors">
+      {swatches.map(color=>(
+        <button key={color} type="button" aria-label={'Cor '+color} style={{background:color}}
+          aria-pressed={value.toLowerCase()===color.toLowerCase()} onClick={()=>onChange(color)}/>
+      ))}
+      <label className="sl-color-pick" title="Escolher qualquer cor">
+        <span>+ Cor</span>
+        <input type="color" aria-label="Escolher qualquer cor" value={value} onChange={e=>onChange(e.target.value)}/>
+      </label>
+    </div>
+  )
+}
 const key='vydo-story-favorites'
 function Tile({name,design,color,ready}:typeof stickers[number]&{ready:boolean}){
   const ref=useRef<HTMLCanvasElement>(null)
@@ -871,7 +888,7 @@ export function Studio(){
                   <select aria-label="Alinhamento" value={target.align} onChange={e=>patchText({align:+e.target.value})}>{aligns.map((a,i)=><option key={a} value={i}>{a}</option>)}</select>
                   <select aria-label="Efeito de texto" value={target.effect} onChange={e=>patchText({effect:+e.target.value})}>{effects.map((a,i)=><option key={a} value={i}>{a}</option>)}</select>
                 </div>
-                <div className="sl-colors">{[...new Set([...kit.palette,...colors])].map(color=><button aria-label={'Cor '+color} key={color} style={{background:color}} aria-pressed={target.color===color} onClick={()=>patchText({color})}/>)}<input type="color" aria-label="Cor livre" value={target.color} onChange={e=>patchText({color:e.target.value})}/></div>
+                <ColorPalette value={target.color} palette={kit.palette} onChange={color=>patchText({color})}/>
                 <label>Tamanho<input type="range" min="15" max="250" value={active.zoom} onChange={e=>update({zoom:+e.target.value})}/></label>
                 <label>Rotação<input type="range" min="-180" max="180" value={active.angle} onChange={e=>update({angle:+e.target.value})}/></label>
                 <div className="sl-typebar">
@@ -880,7 +897,7 @@ export function Studio(){
                 </div></>:noTitle?<button onClick={()=>{setRemoved(prev=>prev.filter(k=>k!=='title'));select('title')}}>Restaurar lettering</button>:<>
                   {name.split('|').map((v,i)=><label key={i}>Linha {i+1}<input maxLength={24} value={v} onChange={e=>edit(name.split('|').map((t,j)=>j===i?e.target.value.replaceAll('|',''):t).join('|'))}/></label>)}
             <label>Estilo<select value={style} onChange={e=>design(Number(e.target.value))}>{designs.map((d,i)=>(i>=firstCover)===(item.design>=firstCover)&&<option key={i} value={i}>{d}</option>)}</select></label>
-            <div className="sl-colors">{[...new Set([...kit.palette,...colors])].map(c=><button key={c} aria-label={'Cor '+c} style={{background:c}} aria-pressed={c===ink} onClick={()=>tint(c)}/>)}<input aria-label="Outra cor" type="color" value={ink} onChange={e=>tint(e.target.value)}/></div>
+            <ColorPalette value={ink} palette={kit.palette} onChange={c=>tint(c)}/>
             <label>Tamanho<input type="range" min="20" max="160" value={size} onChange={e=>resize(+e.target.value)}/></label>
                   <details><summary>Posição</summary>
               <label>Horizontal<input type="range" value={x} onChange={e=>move({...pos,x:+e.target.value})}/></label>
@@ -939,7 +956,8 @@ export function Studio(){
                 <small>O PNG da figurinha inclui só o lettering principal. Baixe a arte completa para incluir as legendas.</small>
                 <button disabled={invalid} onClick={()=>exportArt('copy')}>Copiar figurinha</button>
             <button disabled={invalid} onClick={()=>exportArt('sticker')}>Baixar figurinha PNG</button>
-            <button disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('share')}>Compartilhar Story</button>
+            <button disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('share')}>Enviar para o Instagram / Compartilhar</button>
+            <small>No Chrome ou Safari do celular, este botão envia direto para os Stories sem precisar salvar na galeria.</small>
                 <div className="sl-prompt">
           <button className="sl-primary" disabled={invalid} onClick={copyPrompt}>Copiar prompt</button>
           <small role="status">{feedback||'Cole com a sua foto em uma IA de imagem. O texto acompanha suas edições.'}</small>
