@@ -501,6 +501,216 @@
     });
   }
 
+  const DRAFT_KEY = 'vydo_site_builder_draft_v3';
+  const direcoesArte = {
+    editorial: { papel: '#f2f1e9', tinta: '#172f30', cobre: '#356b5b', fonte: 'editorial' },
+    luxo: { papel: '#0f1014', tinta: '#f4efe6', cobre: '#c9a24b', fonte: 'classico' },
+    neon: { papel: '#0c0e14', tinta: '#f8fafc', cobre: '#d8f852', fonte: 'impacto' },
+    organico: { papel: '#f7f3eb', tinta: '#1c2b24', cobre: '#b56547', fonte: 'moderno' },
+    tech: { papel: '#f8fafc', tinta: '#0f172a', cobre: '#4f6bff', fonte: 'moderno' },
+    comercial: { papel: '#ffffff', tinta: '#18181b', cobre: '#0f766e', fonte: 'moderno' },
+  };
+  const paletasCores = {
+    'cor-papel': ['#ffffff', '#f8fafc', '#f2f1e9', '#f7f3eb', '#fdf2f8', '#f0fdf4', '#eff6ff', '#fefce8', '#18181b', '#0f1014', '#0c0e14', '#141e1a'],
+    'cor-tinta': ['#111318', '#172f30', '#0f172a', '#1c2b24', '#27272a', '#3b0764', '#451a03', '#1e3a8a', '#ffffff', '#f8fafc', '#f4efe6', '#e2e8f0'],
+    'cor-cobre': ['#4f6bff', '#d8f852', '#356b5b', '#0f766e', '#c9a24b', '#b56547', '#e11d48', '#f97316', '#7c3aed', '#0284c7', '#16a34a', '#ec4899'],
+  };
+  const nichosProntos = {
+    acai: {
+      modelo: 'loja', tipo: 'produto', objetivo: 'compra',
+      escritorio: 'Açaí da Praça', categoria: 'Açaí & Delivery', cidade: 'Entrega rápida',
+      topoTitulo: 'Açaí cremoso\nfeito na hora\n*do seu jeito*',
+      topoFrase: 'Monte seu copo ou barca com frutas frescas e acompanhamentos selecionados. Peça direto no WhatsApp.',
+      ctaTexto: 'Montar pedido',
+      fato1Rotulo: 'Entrega', fato1Valor: 'Em até 35 min',
+      fato2Rotulo: 'Pagamento', fato2Valor: 'Pix e cartão',
+      fato3Rotulo: 'Funcionamento', fato3Valor: 'Todos os dias · 14h às 23h',
+      destaquesTitulo: 'Mais pedidos hoje', destaquesFrase: 'Escolha o tamanho ideal e finalize seu pedido em segundos.',
+      destaques: [
+        { titulo: 'Copo 500ml Tradicional', descricao: 'Açaí puro batido na hora com leite condensado, granola e banana.', itens: ['500ml', '3 adicionais grátis'], preco: 22 },
+        { titulo: 'Copo 700ml Turbo', descricao: 'Camadas generosas de açaí com creme de Ninho, Nutella e morango.', itens: ['700ml', 'Mais vendido'], preco: 32 },
+        { titulo: 'Barca 1 Litro Família', descricao: 'Perfeita para dividir, com 6 acompanhamentos separados.', itens: ['1 Litro', '6 adicionais'], preco: 54 },
+        { titulo: 'Combo 2 Copos 500ml', descricao: 'Dois copos completos com desconto especial para pedir em dupla.', itens: ['Combo', 'Economia'], preco: 39 },
+      ],
+      sobreTitulo: 'Açaí de verdade, sem gelo e sem economia',
+      apresentacao: 'Trabalhamos com polpa selecionada direto do Pará, frutas cortadas no dia e entrega cuidadosa para chegar geladinho na sua casa.',
+      responsavel: 'Equipe Açaí da Praça', destaqueSobre: 'Cada copo sai montado na hora, do jeitinho que você pediu.',
+      cores: { papel: '#f7f3eb', tinta: '#1c2b24', cobre: '#7c3aed' },
+      visual: { hero: 'foto', destaques: 'foto', arte: 'organico', fonte: 'moderno', movimento: 'dinamico' },
+      imagens: {
+        'foto-1': 'fotos/modelos/photo-1550547660-d9450f859349.webp',
+        'foto-2': 'fotos/modelos/photo-1578985545062-69928b1d9587.webp',
+        'foto-3': 'fotos/modelos/photo-1587241321921-91a834d6d191.webp',
+        'foto-4': 'fotos/modelos/photo-1627308594190-a057cd4bfac8.webp',
+        'foto-5': 'fotos/modelos/photo-1554118811-1e0d58224f24.webp',
+        'foto-6': 'fotos/modelos/photo-1495474472287-4d71bcdd2085.webp',
+        'foto-8': 'fotos/modelos/photo-1555507036-ab1f4038808a.webp',
+      },
+    },
+    salao: {
+      modelo: 'catalogo', tipo: 'servico', objetivo: 'contato',
+      escritorio: 'Atelier Lumière', categoria: 'Salão & Estética', cidade: 'Atendimento com hora marcada',
+      topoTitulo: 'Beleza com\nassinatura e\n*tempo só seu*',
+      topoFrase: 'Cortes autorais, coloração personalizada e tratamentos capilares em um ambiente calmo e exclusivo.',
+      ctaTexto: 'Agendar horário',
+      fato1Rotulo: 'Agenda', fato1Valor: 'Terça a sábado · 9h às 19h',
+      fato2Rotulo: 'Especialidade', fato2Valor: 'Mechas e visagismo',
+      fato3Rotulo: 'Local', fato3Valor: 'Estacionamento próprio',
+      destaquesTitulo: 'Serviços em destaque', destaquesFrase: 'Cada atendimento começa com diagnóstico personalizado.',
+      destaques: [
+        { titulo: 'Mechas & Iluminação', descricao: 'Técnica personalizada respeitando a saúde e o movimento natural do fio.', itens: ['Diagnóstico incluso', 'Tratamento pós-cor'], preco: null },
+        { titulo: 'Corte & Visagismo', descricao: 'Corte pensado para o seu formato de rosto e rotina diária.', itens: ['Lavagem relaxante', 'Finalização'], preco: null },
+        { titulo: 'Terapia Capilar', descricao: 'Reconstrução profunda com ativos nobres para brilho e maciez.', itens: ['Nutrição', 'Escova modelada'], preco: null },
+        { titulo: 'Design & Maquiagem Social', descricao: 'Produção completa para eventos com acabamento leve e duradouro.', itens: ['Alta fixação', 'Prova sob consulta'], preco: null },
+      ],
+      sobreTitulo: 'Um espaço pensado para desacelerar',
+      apresentacao: 'Acreditamos em beleza leve, natural e fácil de manter no dia a dia. Atendemos com horário reservado para dedicar 100% de atenção a você.',
+      responsavel: 'Camila & Equipe Lumière', destaqueSobre: 'Você sai se reconhecendo ainda mais no espelho.',
+      cores: { papel: '#0f1014', tinta: '#f4efe6', cobre: '#c9a24b' },
+      visual: { hero: 'foto', destaques: 'foto', arte: 'luxo', fonte: 'classico', movimento: 'editorial' },
+      imagens: {
+        'foto-1': 'fotos/modelos/photo-1534528741775-53994a69daeb.webp',
+        'foto-2': 'fotos/modelos/photo-1603006905003-be475563bc59.webp',
+        'foto-3': 'fotos/modelos/photo-1597696929736-6d13bed8e6a8.webp',
+        'foto-4': 'fotos/modelos/photo-1600210492486-724fe5c67fb0.webp',
+        'foto-5': 'fotos/modelos/photo-1534528741775-53994a69daeb.webp',
+        'foto-6': 'fotos/modelos/photo-1600607687939-ce8a6c25118c.webp',
+        'foto-8': 'fotos/modelos/photo-1578500494198-246f612d3b3d.webp',
+      },
+    },
+    clinica: {
+      modelo: 'institucional', tipo: 'servico', objetivo: 'contato',
+      escritorio: 'Clínica Vida Plena', categoria: 'Saúde & Bem-estar', cidade: 'Presencial e Online',
+      topoTitulo: 'Cuidado humano,\nclaro e *sem\npressa*',
+      topoFrase: 'Consultas acolhedoras com acompanhamento contínuo para você entender cada etapa da sua saúde.',
+      ctaTexto: 'Agendar consulta',
+      fato1Rotulo: 'Atendimento', fato1Valor: 'Seg a Sex · 8h às 19h',
+      fato2Rotulo: 'Modalidade', fato2Valor: 'Presencial e Telemedicina',
+      fato3Rotulo: 'Retorno', fato3Valor: 'Acompanhamento dedicado',
+      destaquesTitulo: 'Especialidades', destaquesFrase: 'Atendimento integrado com foco em prevenção e qualidade de vida.',
+      destaques: [
+        { titulo: 'Consulta Clínica Completa', descricao: 'Avaliação detalhada, histórico de saúde e plano preventivo personalizado.', itens: ['Sem pressa', 'Plano claro'], preco: null },
+        { titulo: 'Nutrição & Hábitos', descricao: 'Orientação alimentar realista, adaptada à sua rotina e objetivos.', itens: ['Cardápio flexível', 'Acompanhamento'], preco: null },
+        { titulo: 'Saúde Emocional', descricao: 'Escuta qualificada e acolhedora em sessões presenciais ou por vídeo.', itens: ['Sigilo total', 'Online ou presencial'], preco: null },
+        { titulo: 'Check-up Preventivo', descricao: 'Solicitação e interpretação clara de exames para cuidar antes de tratar.', itens: ['Exames', 'Prevenção'], preco: null },
+      ],
+      sobreTitulo: 'Medicina e cuidado centrados na pessoa',
+      apresentacao: 'Nascemos com a proposta de oferecer um atendimento próximo, pontual e transparente — onde todas as suas dúvidas são ouvidas com calma.',
+      responsavel: 'Direção Clínica Vida Plena', destaqueSobre: 'Cuidar bem começa por ouvir com atenção.',
+      cores: { papel: '#f2f1e9', tinta: '#172f30', cobre: '#356b5b' },
+      visual: { hero: 'foto', destaques: 'foto', arte: 'editorial', fonte: 'editorial', movimento: 'suave' },
+      imagens: {
+        'foto-1': 'fotos/modelos/photo-1497366216548-37526070297c.webp',
+        'foto-2': 'fotos/modelos/photo-1600607687939-ce8a6c25118c.webp',
+        'foto-3': 'fotos/modelos/photo-1497366754035-f200968a6e72.webp',
+        'foto-4': 'fotos/modelos/photo-1600210492486-724fe5c67fb0.webp',
+        'foto-5': 'fotos/modelos/photo-1497366811353-6870744d04b2.webp',
+        'foto-6': 'fotos/modelos/photo-1497366216548-37526070297c.webp',
+        'foto-8': 'fotos/modelos/photo-1578500494198-246f612d3b3d.webp',
+      },
+    },
+    moda: {
+      modelo: 'loja', tipo: 'produto', objetivo: 'compra',
+      escritorio: 'Casa Nômade', categoria: 'Moda Feminina', cidade: 'Envio para todo Brasil',
+      topoTitulo: 'Peças essenciais\ncom caimento\n*impecável*',
+      topoFrase: 'Tecidos naturais, modelagem confortável e coleções em pequenas tiragens. Escolha suas peças e finalize no WhatsApp.',
+      ctaTexto: 'Ver coleção',
+      fato1Rotulo: 'Envio', fato1Valor: 'Para todo o Brasil',
+      fato2Rotulo: 'Troca', fato2Valor: 'Primeira troca grátis',
+      fato3Rotulo: 'Pagamento', fato3Valor: 'Pix 5% OFF ou 4x',
+      destaquesTitulo: 'Coleção atual', destaquesFrase: 'Peças versáteis para usar do trabalho ao fim de semana.',
+      destaques: [
+        { titulo: 'Vestido Linho Areia', descricao: 'Corte midi fluido em linho misto com alças reguláveis.', itens: ['P · M · G', 'Linho natural'], preco: 249 },
+        { titulo: 'Conjunto Alfaiataria', descricao: 'Colete estruturado + calça pantalona de caimento leve.', itens: ['P · M · G', 'Mais vendido'], preco: 319 },
+        { titulo: 'Camisa Oversized Branca', descricao: 'Algodão 100% toque macio, peça-chave atemporal.', itens: ['P · M · G · GG', '100% Algodão'], preco: 169 },
+        { titulo: 'Bolsa Tote Couro Soft', descricao: 'Espaçosa, leve e estruturada para acompanhar sua rotina.', itens: ['Cor caramelo', 'Edição limitada'], preco: 289 },
+      ],
+      sobreTitulo: 'Menos pressa, mais peças que duram',
+      apresentacao: 'Desenhamos roupas pensadas para acompanhar mulheres reais com conforto, elegância discreta e acabamento cuidadoso.',
+      responsavel: 'Curadoria Casa Nômade', destaqueSobre: 'Elegância simples para vestir todos os dias.',
+      cores: { papel: '#ffffff', tinta: '#18181b', cobre: '#0f766e' },
+      visual: { hero: 'foto', destaques: 'foto', arte: 'comercial', fonte: 'classico', movimento: 'suave' },
+      imagens: {
+        'foto-1': 'fotos/modelos/photo-1490312278390-ab64016e0aa9.webp',
+        'foto-2': 'fotos/modelos/photo-1534528741775-53994a69daeb.webp',
+        'foto-3': 'fotos/modelos/photo-1610701596007-11502861dcfa.webp',
+        'foto-4': 'fotos/modelos/photo-1565193566173-7a0ee3dbe261.webp',
+        'foto-5': 'fotos/modelos/photo-1490312278390-ab64016e0aa9.webp',
+        'foto-6': 'fotos/modelos/photo-1578749556568-bc2c40e68b61.webp',
+        'foto-8': 'fotos/modelos/photo-1597696929736-6d13bed8e6a8.webp',
+      },
+    },
+    servicos: {
+      modelo: 'institucional', tipo: 'servico', objetivo: 'contato',
+      escritorio: 'Nogueira & Associados', categoria: 'Consultoria & Serviços', cidade: 'Atendimento Nacional',
+      topoTitulo: 'Estratégia clara\npara decisões\n*seguras*',
+      topoFrase: 'Assessoria técnica objetiva para empresas e profissionais que precisam de previsibilidade e agilidade.',
+      ctaTexto: 'Solicitar diagnóstico',
+      fato1Rotulo: 'Atendimento', fato1Valor: 'Online e presencial',
+      fato2Rotulo: 'Resposta', fato2Valor: 'Em até 1 dia útil',
+      fato3Rotulo: 'Foco', fato3Valor: 'Empresas e autônomos',
+      destaquesTitulo: 'Áreas de atuação', destaquesFrase: 'Soluções diretas, sem burocracia e com acompanhamento próximo.',
+      destaques: [
+        { titulo: 'Consultoria Preventiva', descricao: 'Análise de contratos, riscos e processos antes que virem problemas.', itens: ['Revisão completa', 'Parecer objetivo'], preco: null },
+        { titulo: 'Estruturação Empresarial', descricao: 'Apoio completo para abrir, organizar e escalar sua operação.', itens: ['Planejamento', 'Regularização'], preco: null },
+        { titulo: 'Atendimento Recorrente', descricao: 'Suporte mensal contínuo pelo WhatsApp e reuniões de alinhamento.', itens: ['Plano mensal', 'Prioridade'], preco: null },
+        { titulo: 'Auditoria & Diagnóstico', descricao: 'Mapeamento rápido de gargalos com plano de ação em 7 dias.', itens: ['Relatório prático', 'Reunião inclusa'], preco: null },
+      ],
+      sobreTitulo: 'Compromisso com clareza e resultado',
+      apresentacao: 'Traduzimos questões técnicas complexas em orientações simples para que você tome decisões com segurança e tranquilidade.',
+      responsavel: 'Equipe Nogueira & Associados', destaqueSobre: 'Transparência do primeiro contato até a entrega final.',
+      cores: { papel: '#f8fafc', tinta: '#0f172a', cobre: '#4f6bff' },
+      visual: { hero: 'foto', destaques: 'foto', arte: 'tech', fonte: 'moderno', movimento: 'editorial' },
+      imagens: {
+        'foto-1': 'fotos/modelos/photo-1497366811353-6870744d04b2.webp',
+        'foto-2': 'fotos/modelos/photo-1497366216548-37526070297c.webp',
+        'foto-3': 'fotos/modelos/photo-1497366754035-f200968a6e72.webp',
+        'foto-4': 'fotos/modelos/photo-1455390582262-044cdead277a.webp',
+        'foto-5': 'fotos/modelos/photo-1497366811353-6870744d04b2.webp',
+        'foto-6': 'fotos/modelos/photo-1626785774573-4b799315345d.webp',
+        'foto-8': 'fotos/modelos/photo-1600607687939-ce8a6c25118c.webp',
+      },
+    },
+    criador: {
+      modelo: 'bio', tipo: 'portfolio', objetivo: 'conhecer',
+      escritorio: '@seu.perfil', categoria: 'Criador de Conteúdo & UGC', cidade: 'Parcerias abertas',
+      topoTitulo: 'Conteúdo real\nque gera\n*conexão*',
+      topoFrase: 'Vídeos curtos, reviews autênticos e campanhas para marcas que querem atenção de verdade.',
+      ctaTexto: 'Falar sobre publis',
+      fato1Rotulo: 'Formato', fato1Valor: 'Reels · TikTok · UGC',
+      fato2Rotulo: 'Entrega', fato2Valor: 'Roteiro + edição',
+      fato3Rotulo: 'Contato', fato3Valor: 'Resposta rápida',
+      destaquesTitulo: 'Trabalhos recentes', destaquesFrase: 'Formatos que combinam naturalidade com alta retenção.',
+      destaques: [
+        { titulo: 'Vídeos UGC para Anúncios', descricao: 'Criativos autênticos com gancho forte e chamada clara para conversão.', itens: ['9:16 vertical', 'Com legenda'], preco: null },
+        { titulo: 'Publis & Reviews', descricao: 'Apresentação natural do produto no dia a dia com storytelling.', itens: ['Reels', 'Stories'], preco: null },
+      ],
+      linksBio: [
+        { titulo: 'Mídia Kit & Portfólio', url: 'https://vydocode.com.br' },
+        { titulo: 'Orçamento de Publi (WhatsApp)', url: 'https://wa.me/5511999999999' },
+        { titulo: 'Último vídeo no YouTube', url: 'https://youtube.com' },
+        { titulo: 'Meus links favoritos', url: 'https://instagram.com' },
+      ],
+      sobreTitulo: 'Criatividade com foco em retenção',
+      apresentacao: 'Ajudo marcas a se comunicarem de forma humana e direta nas redes sociais, sem cara de comercial engessado.',
+      responsavel: 'Criador Independente', destaqueSobre: 'Atenção se conquista nos primeiros 3 segundos.',
+      cores: { papel: '#0c0e14', tinta: '#f8fafc', cobre: '#d8f852' },
+      visual: { hero: 'cor', destaques: 'foto', arte: 'neon', fonte: 'impacto', movimento: 'dinamico' },
+      imagens: {
+        'foto-1': 'fotos/modelos/photo-1531058020387-3be344556be6.webp',
+        'foto-2': 'fotos/modelos/photo-1626785774573-4b799315345d.webp',
+        'foto-3': 'fotos/modelos/photo-1541961017774-22349e4a1262.webp',
+        'foto-4': 'fotos/modelos/photo-1513364776144-60967b0f800f.webp',
+        'foto-5': 'fotos/modelos/photo-1534528741775-53994a69daeb.webp',
+        'foto-6': 'fotos/modelos/photo-1531058020387-3be344556be6.webp',
+        'foto-8': 'fotos/modelos/photo-1541961017774-22349e4a1262.webp',
+      },
+    },
+  };
+  let timerRascunho = null;
+  let selecionarEtapaGlobal = null;
+  let imagensBaseAtuais = null;
+
   function configDoModelo(id) {
     const modelo = modelos[id] || modelos.loja;
     return {
@@ -508,7 +718,7 @@
       ...modelo.dados,
       modelo: id in modelos ? id : 'loja',
       cores: { ...modelo.dados.cores },
-      visual: { ...modelo.dados.visual },
+      visual: { arte: 'editorial', fonte: 'editorial', movimento: 'suave', ...modelo.dados.visual },
       destaques: modelo.dados.destaques.map((item) => ({ ...item, itens: [...item.itens] })),
       etapas: modelo.dados.etapas.map((item) => ({ ...item, itens: [...item.itens] })),
       duvidas: modelo.dados.duvidas.map((item) => ({ ...item })),
@@ -544,6 +754,9 @@
     config.visual = {
       hero: dados['visual-hero'] === 'cor' ? 'cor' : 'foto',
       destaques: dados['visual-destaques'] === 'cor' ? 'cor' : 'foto',
+      arte: dados['visual-arte'] || 'editorial',
+      fonte: dados['visual-fonte'] || 'editorial',
+      movimento: dados['visual-movimento'] || 'suave',
     };
     config.destaques = destaquesIniciais.map((_, i) => ({
       titulo: String(dados[`destaque-titulo-${i}`] || '').trim(),
@@ -564,10 +777,14 @@
       ativo: document.querySelector('[data-cerebro="tipo"]').value === 'produto'
         && document.querySelector('[data-cerebro="objetivo"]').value === 'compra',
     };
-    config.imagens = { ...modelos[modeloAtual].dados.imagens };
+    config.imagens = { ...modelos[modeloAtual].dados.imagens, ...(imagensBaseAtuais || {}) };
     Object.assign(config.imagens, Object.fromEntries([...customFotos.entries()]
       .filter(([, imagem]) => imagem.tipo === 'url')
       .map(([slot, imagem]) => [slot, imagem.url])));
+    const logoUpload = customFotos.get('logo');
+    if (logoUpload && logoUpload.tipo === 'upload' && logoUpload.dataUrl) {
+      config.imagens.logo = logoUpload.dataUrl;
+    }
     config.apiUrl = '';
     config.contaId = null;
     return config;
@@ -589,6 +806,8 @@
 
   function aplicarForm(config) {
     modeloAtual = modelos[config.modelo] ? config.modelo : 'loja';
+    imagensBaseAtuais = config.imagens ? { ...config.imagens } : null;
+    if (imagensBaseAtuais) delete imagensBaseAtuais.logo;
     const modeloSelecionado = document.querySelector(`input[name="modelo"][value="${modeloAtual}"]`);
     if (modeloSelecionado) modeloSelecionado.checked = true;
     valoresTexto.forEach((campo) => {
@@ -596,22 +815,145 @@
       if (input) input.value = config[campo] || '';
     });
     ['papel', 'tinta', 'cobre'].forEach((cor) => {
-      form.elements.namedItem(`cor-${cor}`).value = config.cores[cor];
+      const campo = form.elements.namedItem(`cor-${cor}`);
+      if (campo && config.cores?.[cor]) campo.value = config.cores[cor];
     });
-    form.elements.namedItem('visual-hero').value = config.visual.hero;
-    form.elements.namedItem('visual-destaques').value = config.visual.destaques;
-    document.querySelector('[data-cerebro="tipo"]').value = modelos[modeloAtual].tipo;
-    document.querySelector('[data-cerebro="objetivo"]').value = modelos[modeloAtual].objetivo;
+    const visual = config.visual || {};
+    form.elements.namedItem('visual-hero').value = visual.hero || 'foto';
+    form.elements.namedItem('visual-destaques').value = visual.destaques || 'foto';
+    const arteVal = visual.arte || 'editorial';
+    const fonteVal = visual.fonte || 'editorial';
+    const movVal = visual.movimento || 'suave';
+    if (form.elements.namedItem('visual-arte')) form.elements.namedItem('visual-arte').value = arteVal;
+    if (form.elements.namedItem('visual-fonte')) form.elements.namedItem('visual-fonte').value = fonteVal;
+    if (form.elements.namedItem('visual-movimento')) form.elements.namedItem('visual-movimento').value = movVal;
+    atualizarControlesVisuais();
+    document.querySelector('[data-cerebro="tipo"]').value = config._guiaTipo || modelos[modeloAtual].tipo;
+    document.querySelector('[data-cerebro="objetivo"]').value = config._guiaObjetivo || modelos[modeloAtual].objetivo;
+    if (config._guiaFotos) document.querySelector('[data-cerebro="fotos"]').value = config._guiaFotos;
     const edicaoLinksBio = document.querySelector('[data-links-bio]');
     edicaoLinksBio.hidden = modeloAtual !== 'bio';
     edicaoLinksBio.open = modeloAtual === 'bio';
     document.querySelectorAll('[data-thumb]').forEach((thumb) => {
-      const endereco = config.imagens[thumb.dataset.thumb];
+      const endereco = config.imagens?.[thumb.dataset.thumb];
       thumb.src = typeof endereco === 'string'
-        ? new URL(endereco, raiz)
+        ? (endereco.startsWith('data:') ? endereco : new URL(endereco, raiz))
         : imagemInicial(thumb.dataset.thumb);
     });
+    atualizarLogoUi();
     preencherSubeditores(config);
+  }
+
+  function atualizarLogoUi() {
+    const img = document.getElementById('logo-thumb');
+    const ph = document.getElementById('logo-placeholder');
+    const rem = document.getElementById('logo-remover');
+    if (!img || !ph || !rem) return;
+    const logo = customFotos.get('logo');
+    if (logo && logo.dataUrl) {
+      img.src = logo.dataUrl;
+      img.hidden = false;
+      ph.hidden = true;
+      rem.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      img.hidden = true;
+      ph.hidden = false;
+      rem.hidden = true;
+    }
+  }
+
+  function atualizarControlesVisuais() {
+    const arte = form.elements.namedItem('visual-arte')?.value || 'editorial';
+    const fonte = form.elements.namedItem('visual-fonte')?.value || 'editorial';
+    const mov = form.elements.namedItem('visual-movimento')?.value || 'suave';
+    document.querySelectorAll('[data-arte-opt]').forEach((b) => {
+      b.classList.toggle('ativa', b.dataset.arteOpt === arte);
+    });
+    document.querySelectorAll('[data-fonte-opt]').forEach((b) => {
+      b.classList.toggle('ativa', b.dataset.fonteOpt === fonte);
+    });
+    document.querySelectorAll('[data-mov-opt]').forEach((b) => {
+      b.classList.toggle('ativa', b.dataset.movOpt === mov);
+    });
+    ['cor-papel', 'cor-tinta', 'cor-cobre'].forEach((nome) => {
+      const val = String(form.elements.namedItem(nome)?.value || '').toLowerCase();
+      const hexEl = document.querySelector(`[data-cor-hex="${nome}"]`);
+      if (hexEl) hexEl.textContent = val;
+      document.querySelectorAll(`[data-swatches="${nome}"] .cor-dot`).forEach((dot) => {
+        dot.classList.toggle('ativo', dot.dataset.corVal === val);
+      });
+    });
+  }
+
+  function montarPaletasCores() {
+    Object.entries(paletasCores).forEach(([nome, cores]) => {
+      const box = document.querySelector(`[data-swatches="${nome}"]`);
+      const input = form.elements.namedItem(nome);
+      if (!box || !input) return;
+      box.textContent = '';
+      cores.forEach((hex) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cor-dot';
+        btn.dataset.corVal = hex.toLowerCase();
+        btn.style.background = hex;
+        btn.setAttribute('aria-label', `Escolher cor ${hex}`);
+        btn.addEventListener('click', () => {
+          input.value = hex;
+          houveEdicao = true;
+          atualizarControlesVisuais();
+          agendarPreview();
+        });
+        box.appendChild(btn);
+      });
+      const mais = document.createElement('button');
+      mais.type = 'button';
+      mais.className = 'cor-mais';
+      mais.textContent = '+ Cor';
+      mais.addEventListener('click', () => input.click());
+      box.appendChild(mais);
+      input.addEventListener('input', () => {
+        atualizarControlesVisuais();
+      });
+    });
+  }
+
+  function salvarRascunhoLocal() {
+    if (inicializando) return;
+    try {
+      const config = lerConfig();
+      const payload = {
+        ...config,
+        _guiaTipo: document.querySelector('[data-cerebro="tipo"]')?.value,
+        _guiaObjetivo: document.querySelector('[data-cerebro="objetivo"]')?.value,
+        _guiaFotos: document.querySelector('[data-cerebro="fotos"]')?.value,
+      };
+      if (payload.imagens?.logo && payload.imagens.logo.length > 260000) {
+        delete payload.imagens.logo;
+      }
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+    } catch {}
+  }
+
+  function agendarSalvarRascunho() {
+    clearTimeout(timerRascunho);
+    timerRascunho = setTimeout(salvarRascunhoLocal, 450);
+  }
+
+  function carregarRascunhoLocal() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !parsed.modelo) return null;
+      if (parsed.imagens?.logo && /^data:image\//i.test(parsed.imagens.logo)) {
+        customFotos.set('logo', { tipo: 'upload', dataUrl: parsed.imagens.logo, blob: null });
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
   }
 
   function atualizarGuia() {
@@ -733,7 +1075,7 @@
     doc.querySelector('link[rel="stylesheet"][href="estilo.css"]')?.replaceWith(folha);
     doc.querySelector('link[rel="preload"][href^="fotos/"]')?.remove();
     const scriptPagina = doc.querySelector('script[src="pagina.js"]');
-    if (scriptPagina) scriptPagina.src = new URL('pagina.js?v=gerador-modelos-2', raiz).href;
+    if (scriptPagina) scriptPagina.src = new URL('pagina.js?v=lab3', raiz).href;
 
     const scriptConfig = doc.createElement('script');
     const configSegura = JSON.stringify(config).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
@@ -749,6 +1091,7 @@
     });
     frame.srcdoc = `<!doctype html>${doc.documentElement.outerHTML}`;
     estado.textContent = 'Prévia atualizada';
+    agendarSalvarRascunho();
   }
 
   function agendarPreview() {
@@ -763,7 +1106,7 @@
       const url = URL.createObjectURL(arquivo);
       const imagem = new Image();
       imagem.onload = () => {
-        const max = slot === 'foto-1' || slot === 'foto-1-celular' ? 2400 : 1800;
+        const max = slot === 'logo' ? 600 : (slot === 'foto-1' || slot === 'foto-1-celular' ? 2400 : 1800);
         const escala = Math.min(1, max / Math.max(imagem.naturalWidth, imagem.naturalHeight));
         const canvas = document.createElement('canvas');
         canvas.width = Math.max(1, Math.round(imagem.naturalWidth * escala));
@@ -969,7 +1312,7 @@
         if (incompleto) throw new Error('Cada produto precisa de um nome e um preço maior que zero.');
       }
       customFotos.forEach((imagem, slot) => {
-        if (imagem.tipo === 'upload') config.imagens[slot] = { arquivo: `fotos/personalizadas/${slot}.webp` };
+        if (imagem.tipo === 'upload' && imagem.blob) config.imagens[slot] = { arquivo: `fotos/personalizadas/${slot}.webp` };
       });
 
       const imagensModelo = [...new Set(Object.values(config.imagens).filter((valor) =>
@@ -978,7 +1321,7 @@
       const caminhos = [
         'index.html', 'privacidade.html', 'estilo.css', 'pagina.js', 'favicon.svg', 'CREDITOS.md',
         'fontes/OFL.txt', 'fontes/instrument-serif.woff2', 'fontes/instrument-serif-italico.woff2',
-        'fontes/inter-tight.woff2',
+        'fontes/inter-tight.woff2', 'fontes/jakarta.woff2', 'fontes/playfair-display.woff2', 'fontes/bebas-neue.woff2',
         ...new Set(fotos.map((foto) => `fotos/${foto.file}`)),
         ...imagensModelo,
       ];
@@ -990,7 +1333,7 @@
         return { nome: caminho, bytes };
       }));
       const imagensEnviadas = await Promise.all([...customFotos.entries()]
-        .filter(([, imagem]) => imagem.tipo === 'upload')
+        .filter(([, imagem]) => imagem.tipo === 'upload' && imagem.blob)
         .map(async ([slot, imagem]) => ({
           nome: `fotos/personalizadas/${slot}.webp`,
           bytes: new Uint8Array(await imagem.blob.arrayBuffer()),
@@ -1057,9 +1400,11 @@
     const botoesEtapa = [...document.querySelectorAll('[data-aba]')];
     const paineisEtapa = [...document.querySelectorAll('[data-painel]')];
     const nomesEtapa = {
-      conteudo: 'Seu negócio',
+      modelo: 'Modelo',
+      conteudo: 'Textos',
       aparencia: 'Visual',
       fotos: 'Fotos',
+      publicar: 'Publicar',
     };
     const statusEtapa = document.getElementById('etapa-status');
     const voltarEtapa = document.querySelector('[data-etapa-voltar]');
@@ -1076,17 +1421,21 @@
         painel.classList.toggle('ativa', !painel.hidden);
       });
       const indice = botoesEtapa.findIndex((botao) => botao.dataset.aba === nome);
+      if (indice < 0) return;
       statusEtapa.textContent = `Etapa ${indice + 1} de ${botoesEtapa.length}: ${nomesEtapa[nome]}`;
       voltarEtapa.hidden = indice === 0;
       continuarEtapa.textContent = indice === botoesEtapa.length - 1
-        ? 'Baixar meu site'
+        ? 'Baixar meu site (.zip)'
         : `Continuar para ${nomesEtapa[botoesEtapa[indice + 1].dataset.aba].toLowerCase()}`;
       if (focar) {
         const titulo = paineisEtapa[indice].querySelector('h2');
-        titulo.setAttribute('tabindex', '-1');
-        titulo.focus({ preventScroll: true });
+        if (titulo) {
+          titulo.setAttribute('tabindex', '-1');
+          titulo.focus({ preventScroll: true });
+        }
       }
     };
+    selecionarEtapaGlobal = selecionarEtapa;
 
     document.querySelectorAll('[data-aba]').forEach((botao) => {
       botao.addEventListener('click', () => selecionarEtapa(botao.dataset.aba, true));
@@ -1172,6 +1521,146 @@
     });
 
     document.getElementById('baixar').addEventListener('click', baixarSite);
+    document.querySelectorAll('[data-baixar-aba]').forEach((b) => b.addEventListener('click', baixarSite));
+
+    // Presets "Preenche pra mim" (6 nichos prontos)
+    document.querySelectorAll('[data-nicho]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.nicho;
+        const preset = nichosProntos[id];
+        if (!preset) return;
+        document.querySelectorAll('[data-nicho]').forEach((el) => el.classList.toggle('ativo', el === btn));
+        const base = configDoModelo(preset.modelo);
+        const mesclado = {
+          ...base,
+          ...preset,
+          cores: { ...base.cores, ...preset.cores },
+          visual: { ...base.visual, ...preset.visual },
+          imagens: { ...base.imagens, ...preset.imagens },
+          destaques: preset.destaques || base.destaques,
+          linksBio: preset.linksBio || base.linksBio,
+          _guiaTipo: preset.tipo,
+          _guiaObjetivo: preset.objetivo,
+        };
+        customFotos.clear();
+        aplicarForm(mesclado);
+        atualizarGuia();
+        houveEdicao = true;
+        atualizarPreview();
+        estado.textContent = `Preset "${btn.querySelector('b')?.textContent || id}" aplicado!`;
+      });
+    });
+
+    // 6 Direções de Arte
+    document.querySelectorAll('[data-arte-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const arte = btn.dataset.arteOpt;
+        const spec = direcoesArte[arte];
+        if (!spec) return;
+        form.elements.namedItem('visual-arte').value = arte;
+        form.elements.namedItem('cor-papel').value = spec.papel;
+        form.elements.namedItem('cor-tinta').value = spec.tinta;
+        form.elements.namedItem('cor-cobre').value = spec.cobre;
+        if (spec.fonte && form.elements.namedItem('visual-fonte')) {
+          form.elements.namedItem('visual-fonte').value = spec.fonte;
+        }
+        houveEdicao = true;
+        atualizarControlesVisuais();
+        agendarPreview();
+      });
+    });
+
+    // 4 Fontes pareadas
+    document.querySelectorAll('[data-fonte-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        form.elements.namedItem('visual-fonte').value = btn.dataset.fonteOpt;
+        houveEdicao = true;
+        atualizarControlesVisuais();
+        agendarPreview();
+      });
+    });
+
+    // 4 Ritmos de animação
+    document.querySelectorAll('[data-mov-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        form.elements.namedItem('visual-movimento').value = btn.dataset.movOpt;
+        houveEdicao = true;
+        atualizarControlesVisuais();
+        agendarPreview();
+      });
+    });
+
+    // Upload e remoção de Logo
+    const logoUpload = document.getElementById('logo-upload');
+    const logoRemover = document.getElementById('logo-remover');
+    if (logoUpload) {
+      logoUpload.addEventListener('change', async () => {
+        if (!logoUpload.files?.[0]) return;
+        estado.textContent = 'Otimizando sua logo…';
+        try {
+          const imagem = await normalizarImagem(logoUpload.files[0], 'logo');
+          customFotos.set('logo', imagem);
+          atualizarLogoUi();
+          houveEdicao = true;
+          atualizarPreview();
+          estado.textContent = 'Logo adicionada ao topo do site!';
+        } catch (err) {
+          estado.textContent = err instanceof Error ? err.message : 'Não foi possível carregar a logo.';
+        }
+      });
+    }
+    if (logoRemover) {
+      logoRemover.addEventListener('click', () => {
+        customFotos.delete('logo');
+        if (logoUpload) logoUpload.value = '';
+        atualizarLogoUi();
+        houveEdicao = true;
+        atualizarPreview();
+        estado.textContent = 'Logo removida.';
+      });
+    }
+
+    // Restaurar modelo padrão (limpar rascunho local)
+    const btnLimparRascunho = document.getElementById('limpar-rascunho');
+    if (btnLimparRascunho) {
+      btnLimparRascunho.addEventListener('click', () => {
+        if (!confirm('Restaurar o modelo padrão e apagar o rascunho salvo neste aparelho?')) return;
+        try { localStorage.removeItem(DRAFT_KEY); } catch {}
+        customFotos.clear();
+        aplicarForm(configDoModelo('loja'));
+        atualizarGuia();
+        houveEdicao = false;
+        atualizarPreview();
+        if (selecionarEtapaGlobal) selecionarEtapaGlobal('modelo', false);
+        estado.textContent = 'Modelo padrão restaurado.';
+      });
+    }
+
+    // Toque direto na prévia -> foca o campo correspondente no editor
+    window.addEventListener('message', (ev) => {
+      const msg = ev.data;
+      if (!msg || msg.tipo !== 'vydo-editar-campo') return;
+      if (typeof window.__vydoSetMobileView === 'function') {
+        window.__vydoSetMobileView('editor');
+      }
+      if (msg.aba && selecionarEtapaGlobal) {
+        selecionarEtapaGlobal(msg.aba, false);
+      }
+      const alvo = form.elements.namedItem(msg.campo) || document.getElementById(msg.campo);
+      if (alvo && alvo instanceof HTMLElement) {
+        let det = alvo.closest('details');
+        while (det) {
+          det.open = true;
+          det = det.parentElement?.closest('details') || null;
+        }
+        alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        alvo.focus({ preventScroll: true });
+        alvo.classList.remove('vydo-campo-foco');
+        void alvo.offsetWidth;
+        alvo.classList.add('vydo-campo-foco');
+      }
+    });
+
     document.querySelectorAll('[data-largura]').forEach((botao) => {
       botao.addEventListener('click', () => {
         document.querySelectorAll('[data-largura]').forEach((item) => {
@@ -1193,11 +1682,19 @@
       if (!html.ok || !css.ok) throw new Error('Não foi possível carregar o modelo. Confira se a pasta inteira está hospedada.');
       templateHtml = await html.text();
       templateCss = await css.text();
-      aplicarForm(configDoModelo(modeloAtual));
+      montarPaletasCores();
+      const rascunho = carregarRascunhoLocal();
+      if (rascunho) {
+        aplicarForm({ ...configDoModelo(rascunho.modelo), ...rascunho });
+        houveEdicao = true;
+      } else {
+        aplicarForm(configDoModelo(modeloAtual));
+      }
       atualizarGuia();
       ligarEventos();
       inicializando = false;
       atualizarPreview();
+      if (rascunho) estado.textContent = 'Rascunho restaurado automaticamente';
     } catch (erro) {
       estado.textContent = erro instanceof Error ? erro.message : 'Falha ao iniciar o gerador.';
       frame.srcdoc = '<!doctype html><meta charset="utf-8"><p style="font:16px sans-serif;padding:24px">Não foi possível carregar a prévia. Verifique a hospedagem do modelo.</p>';

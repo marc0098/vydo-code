@@ -26,6 +26,9 @@
 
   function enderecoImagem(valor, slot) {
     if (typeof valor === 'string') {
+      if (/^data:image\/(webp|png|jpeg|jpg|svg\+xml);base64,/i.test(valor)) {
+        return valor;
+      }
       const remota = imagemHttps(valor);
       if (remota) return remota;
       if (/^fotos\/modelos\/photo-[a-zA-Z0-9-]+\.webp$/.test(valor)) {
@@ -211,6 +214,27 @@
       document.querySelectorAll('.cartao-area').forEach((cartao) => {
         cartao.classList.toggle('sem-foto', dados.visual.destaques === 'cor');
       });
+      const artes = ['editorial', 'luxo', 'neon', 'organico', 'tech', 'comercial'];
+      const fontes = ['editorial', 'moderno', 'impacto', 'classico'];
+      const movimentos = ['suave', 'editorial', 'dinamico', 'nenhum'];
+      if (artes.includes(dados.visual.arte)) document.body.dataset.arte = dados.visual.arte;
+      else delete document.body.dataset.arte;
+      if (fontes.includes(dados.visual.fonte)) document.body.dataset.fonte = dados.visual.fonte;
+      else document.body.dataset.fonte = 'editorial';
+      if (movimentos.includes(dados.visual.movimento)) document.body.dataset.movimento = dados.visual.movimento;
+      else document.body.dataset.movimento = 'suave';
+    }
+    const logoImg = document.querySelector('[data-logo-marca]');
+    if (logoImg) {
+      const logoSrc = enderecoImagem(dados.imagens?.logo, 'logo');
+      if (logoSrc) {
+        logoImg.src = logoSrc;
+        logoImg.alt = marca || 'Logo';
+        mostrar(logoImg, true);
+      } else {
+        logoImg.removeAttribute('src');
+        mostrar(logoImg, false);
+      }
     }
     document.querySelectorAll('[data-cfg]').forEach((el) => {
       const valor = dados[el.dataset.cfg];
@@ -630,7 +654,7 @@
 
   // Animações e scroll da landing (só roda quando há elementos na página)
   const raiz = document.documentElement;
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.dataset.movimento === 'nenhum';
   const largo = matchMedia('(min-width: 821px)');
   const trilhoRolante = document.body.dataset.modelo === 'catalogo';
 
@@ -695,4 +719,45 @@
   addEventListener('load', () => { medir(); pedir(); });
   medir();
   atualizar();
+
+  // Toque direto na prévia para editar (ativo SOMENTE dentro do iframe de prévia do editor)
+  if (window.parent !== window && location.href === 'about:srcdoc') {
+    document.body.classList.add('preview-editavel');
+    const mapaEditaveis = [
+      ['[data-cfg="escritorio"]', 'escritorio', 'conteudo'],
+      ['[data-cfg-titulo="topoTitulo"]', 'topoTitulo', 'conteudo'],
+      ['[data-cfg="topoFrase"]', 'topoFrase', 'conteudo'],
+      ['[data-cfg="ctaTexto"]', 'ctaTexto', 'conteudo'],
+      ['[data-cfg="destaquesTitulo"]', 'destaquesTitulo', 'conteudo'],
+      ['[data-cfg="destaquesFrase"]', 'destaquesFrase', 'conteudo'],
+      ['[data-cfg="sobreTitulo"]', 'sobreTitulo', 'conteudo'],
+      ['[data-cfg="apresentacao"]', 'apresentacao', 'conteudo'],
+      ['[data-cfg="etapasTitulo"]', 'etapasTitulo', 'conteudo'],
+      ['[data-cfg="contatoTitulo"]', 'contatoTitulo', 'conteudo'],
+      ['[data-cfg-destaque-titulo="0"]', 'destaque-titulo-0', 'conteudo'],
+      ['[data-cfg-destaque-titulo="1"]', 'destaque-titulo-1', 'conteudo'],
+      ['[data-cfg-destaque-titulo="2"]', 'destaque-titulo-2', 'conteudo'],
+      ['[data-cfg-destaque-titulo="3"]', 'destaque-titulo-3', 'conteudo'],
+      ['[data-logo-marca]', 'logo-upload', 'aparencia'],
+    ];
+    mapaEditaveis.forEach(([seletor, campo, aba]) => {
+      document.querySelectorAll(seletor).forEach((el) => {
+        el.dataset.editHint = `${aba}:${campo}`;
+        el.title = 'Clique para editar este campo no editor';
+      });
+    });
+    document.addEventListener('click', (ev) => {
+      const alvo = ev.target instanceof Element ? ev.target : null;
+      if (!alvo) return;
+      if (alvo.closest('[data-adicionar], [data-carrinho-menos], [data-carrinho-mais], [data-enviar-pedido]')) return;
+      const editavel = alvo.closest('[data-edit-hint]');
+      if (!editavel) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      const [aba, campo] = String(editavel.dataset.editHint || '').split(':');
+      try {
+        window.parent.postMessage({ tipo: 'vydo-editar-campo', aba, campo }, '*');
+      } catch {}
+    }, true);
+  }
 })();

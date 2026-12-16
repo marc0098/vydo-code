@@ -22,6 +22,9 @@
 @font-face { font-family: 'Instrument Serif'; src: url('fontes/instrument-serif.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; font-style: italic; src: url('fontes/instrument-serif-italico.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Inter Tight'; src: url('fontes/inter-tight.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fontes/jakarta.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('fontes/playfair-display.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Bebas Neue'; src: url('fontes/bebas-neue.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
 /* ─── Base ─────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -1659,4 +1662,198 @@ body[data-modelo="institucional"] .cartao-area {
     order: 2;
     aspect-ratio: 16 / 10;
   }
+}
+
+/* =========================================================
+   CRIADOR DE SITES 3.0 — LOGO, ARTES, FONTES, RITMO E EDIÇÃO
+   ========================================================= */
+.nav-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo {
+  height: 34px;
+  max-width: 140px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+/* ---------- Fontes pareadas (4 bibliotecas locais) ---------- */
+body[data-fonte="editorial"] {
+  --fonte-titulo: 'Instrument Serif', Georgia, serif;
+  --fonte-texto: 'Inter Tight', system-ui, sans-serif;
+}
+body[data-fonte="moderno"] {
+  --fonte-titulo: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fonte-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+body[data-fonte="moderno"] .titulo,
+body[data-fonte="moderno"] .topo-titulo,
+body[data-fonte="moderno"] .contato-titulo,
+body[data-fonte="moderno"] .cartao-area h3 {
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+body[data-fonte="impacto"] {
+  --fonte-titulo: 'Bebas Neue', Impact, sans-serif;
+  --fonte-texto: 'Inter Tight', system-ui, sans-serif;
+}
+body[data-fonte="impacto"] .titulo,
+body[data-fonte="impacto"] .topo-titulo,
+body[data-fonte="impacto"] .contato-titulo {
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+}
+body[data-fonte="classico"] {
+  --fonte-titulo: 'Playfair Display', Georgia, serif;
+  --fonte-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+body[data-fonte="classico"] .titulo,
+body[data-fonte="classico"] .topo-titulo,
+body[data-fonte="classico"] .contato-titulo {
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+/* ---------- 6 Direções de Arte (sobre qualquer modelo) ---------- */
+body[data-arte] {
+  --papel-2: color-mix(in srgb, var(--papel) 90%, var(--tinta) 10%);
+  --tinta-2: color-mix(in srgb, var(--tinta) 70%, var(--papel) 30%);
+  --linha: color-mix(in srgb, var(--tinta) 16%, transparent);
+  --cobre-claro: color-mix(in srgb, var(--cobre) 32%, #ffffff 68%);
+}
+body[data-arte="editorial"] {
+  --raio: 20px;
+}
+body[data-arte="luxo"],
+body[data-arte="neon"] {
+  --branco: color-mix(in srgb, var(--papel) 88%, #ffffff 12%);
+  --escuro: color-mix(in srgb, var(--papel) 76%, #000000 24%);
+  --linha: color-mix(in srgb, var(--tinta) 18%, transparent);
+}
+body[data-arte="luxo"] {
+  --raio: 12px;
+}
+body[data-arte="neon"] {
+  --raio: 18px;
+}
+body[data-arte="luxo"] .nav.rolou,
+body[data-arte="neon"] .nav.rolou {
+  background: color-mix(in srgb, var(--papel) 86%, transparent);
+}
+body[data-arte="luxo"] .nav-links,
+body[data-arte="neon"] .nav-links {
+  background: color-mix(in srgb, var(--tinta) 10%, transparent);
+}
+body[data-arte="luxo"] .topo::before,
+body[data-arte="neon"] .topo::before {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--papel) 95%, transparent) 0%, color-mix(in srgb, var(--papel) 72%, transparent) 38%, transparent 72%);
+}
+body[data-arte="luxo"] .botao,
+body[data-arte="neon"] .botao {
+  background: var(--cobre);
+  color: #0d1016;
+}
+body[data-arte="luxo"] .botao:hover,
+body[data-arte="neon"] .botao:hover {
+  filter: brightness(1.08);
+  background: var(--cobre);
+}
+body[data-arte="luxo"] .cartao-area,
+body[data-arte="neon"] .cartao-area,
+body[data-arte="luxo"] .pedido-carrinho,
+body[data-arte="neon"] .pedido-carrinho {
+  background: color-mix(in srgb, var(--papel) 86%, #ffffff 14%);
+  border: 1px solid color-mix(in srgb, var(--tinta) 16%, transparent);
+  color: var(--tinta);
+}
+body[data-arte="luxo"] .cartao-area p,
+body[data-arte="neon"] .cartao-area p {
+  color: var(--tinta-2);
+}
+body[data-arte="luxo"] .cartao-escuro,
+body[data-arte="neon"] .cartao-escuro,
+body[data-arte="luxo"] .palco,
+body[data-arte="neon"] .palco,
+body[data-arte="luxo"] .contato-painel,
+body[data-arte="neon"] .contato-painel {
+  background: color-mix(in srgb, var(--papel) 72%, #000000 28%);
+  color: var(--tinta);
+}
+body[data-arte="luxo"] .contato-painel .botao-contorno-claro,
+body[data-arte="neon"] .contato-painel .botao-contorno-claro {
+  background: transparent;
+  color: var(--tinta);
+  border-color: color-mix(in srgb, var(--tinta) 32%, transparent);
+}
+body[data-arte="luxo"] .campo-pedido input,
+body[data-arte="luxo"] .campo-pedido textarea,
+body[data-arte="neon"] .campo-pedido input,
+body[data-arte="neon"] .campo-pedido textarea {
+  background: color-mix(in srgb, var(--papel) 92%, #ffffff 8%);
+  color: var(--tinta);
+}
+body[data-arte="organico"] {
+  --raio: 28px;
+}
+body[data-arte="organico"] .cartao-area {
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--tinta) 7%, transparent);
+}
+body[data-arte="tech"] {
+  --raio: 10px;
+}
+body[data-arte="tech"] .cartao-area,
+body[data-arte="tech"] .pedido-carrinho {
+  border: 1px solid color-mix(in srgb, var(--tinta) 15%, transparent);
+}
+body[data-arte="tech"] .botao {
+  border-radius: 10px;
+}
+body[data-arte="comercial"] {
+  --raio: 16px;
+}
+body[data-arte="comercial"] .cartao-area,
+body[data-arte="comercial"] .pedido-carrinho {
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--tinta) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tinta) 10%, transparent);
+}
+
+/* ---------- Ritmo de Animações (4 opções) ---------- */
+body[data-movimento="editorial"] .revela {
+  transition-duration: 1.25s !important;
+}
+body[data-movimento="dinamico"] .revela {
+  transition-duration: 0.48s !important;
+  transition-timing-function: cubic-bezier(0.22, 1.25, 0.36, 1) !important;
+}
+body[data-movimento="dinamico"] .cartao-area.visto:hover {
+  transform: translateY(-7px) scale(1.01);
+}
+body[data-movimento="nenhum"] .revela,
+body[data-movimento="nenhum"] .topo-conteudo > *,
+body[data-movimento="nenhum"] .topo-fatos li,
+body[data-movimento="nenhum"] .topo-foto img {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---------- Toque direto para editar (somente na prévia do editor) ---------- */
+body.preview-editavel [data-edit-hint] {
+  cursor: pointer;
+  transition: outline-color 0.16s ease, box-shadow 0.16s ease;
+}
+body.preview-editavel [data-edit-hint]:hover {
+  outline: 2px dashed var(--cobre, #4f6bff);
+  outline-offset: 4px;
+  border-radius: 6px;
 }

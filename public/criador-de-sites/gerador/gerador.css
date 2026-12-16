@@ -903,6 +903,8 @@ html, body {
 
 /* Vydo 3.0 — editor only */
 @font-face{font-family:Jakarta;src:url('/fonts/jakarta.woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('../fontes/playfair-display.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Bebas Neue';src:url('../fontes/bebas-neue.woff2') format('woff2');font-weight:400;font-display:swap}
 :root{--brand:#5745d8;--marker:#d4fc45}
 [data-theme=dark]{--brand:#aea3ff}
 .barra{background:linear-gradient(105deg,#111424,#242044);box-shadow:0 4px 22px #23145512}
@@ -912,3 +914,354 @@ html, body {
 .campo :is(input:not([type=color],[type=range],[type=checkbox],[type=radio]),select,textarea){border-radius:12px;background:var(--surface-soft,var(--chalk));border:1px solid var(--line);color:var(--ink)}
 .campo :is(input,select,textarea):focus{outline:2px solid var(--brand);outline-offset:2px}
 @media(max-width:600px){.campo :is(input,textarea,select){font-size:16px}}
+
+/* =========================================================
+   CRIADOR 3.0 — 5 ABAS, NICHOS, ARTES, FONTES, + COR, LOGO
+   ========================================================= */
+.abas.abas-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 10px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.abas-5 .aba {
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 4px;
+  min-height: 50px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.abas-5 .aba > em {
+  font-style: normal;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.abas-5 .aba > span {
+  width: 20px;
+  height: 20px;
+  font-size: 10.5px;
+}
+
+/* Nichos 1-clique */
+.nichos-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.nicho-btn {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft, var(--chalk));
+  color: var(--ink);
+  transition: border-color 0.16s ease, transform 0.14s ease, background-color 0.16s ease;
+}
+.nicho-btn:hover {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+.nicho-btn.ativo {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--paper));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 22%, transparent);
+}
+.nicho-btn b {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.nicho-btn small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* 6 Direções de arte */
+.artes-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.arte-card {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft, var(--chalk));
+  color: var(--ink);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.arte-card.ativa {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--paper));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 24%, transparent);
+}
+.arte-dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+.arte-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  display: inline-block;
+}
+.arte-card b {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.arte-card small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* 4 Fontes pareadas */
+.fontes-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.fonte-card {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft, var(--chalk));
+  color: var(--ink);
+}
+.fonte-card.ativa {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--paper));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 24%, transparent);
+}
+.fonte-amostra {
+  font-size: 24px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.fonte-card b {
+  font-size: 12px;
+  font-weight: 700;
+}
+.fonte-card small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Paleta de 12 cores + Cor livre */
+.cor-bloco {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.cor-bloco:first-of-type {
+  border-top: 0;
+}
+.cor-bloco-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.cor-bloco-head span {
+  display: grid;
+  gap: 1px;
+}
+.cor-bloco-head b {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.cor-bloco-head small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.cor-bloco-head code {
+  font: 600 11px ui-monospace, monospace;
+  color: var(--muted);
+  background: var(--surface-soft, var(--chalk));
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.cor-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.cor-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid rgba(128, 128, 128, 0.25);
+  padding: 0;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.cor-dot:hover {
+  transform: scale(1.08);
+}
+.cor-dot.ativo {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--brand);
+}
+.cor-mais {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: conic-gradient(from 45deg, #ff5e5e, #ffd84d, #57e389, #4f6bff, #c084fc, #ff5e5e);
+  color: #111318;
+  font-size: 11px;
+  font-weight: 800;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+.cor-native {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Logo da marca */
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft, var(--chalk));
+}
+.logo-preview-wrap {
+  width: 68px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.logo-preview-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+.logo-preview-wrap span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.logo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Ritmo de animações */
+.movimento-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.mov-pill {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft, var(--chalk));
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.mov-pill.ativa {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+/* Aba 5: Publicar */
+.pub-card-op {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft, var(--chalk));
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.pub-card-op.destaque {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 7%, var(--paper));
+}
+.pub-card-op h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pub-card-op p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pub-tag.secundario {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-reset-rascunho {
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Destaque momentâneo quando clicado na prévia */
+.vydo-campo-foco {
+  animation: vydo-flash 1.4s ease;
+}
+@keyframes vydo-flash {
+  0% { box-shadow: 0 0 0 4px rgba(87, 69, 216, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(87, 69, 216, 0); }
+}
+
+@media (max-width: 960px) {
+  .abas.abas-5 {
+    top: 60px;
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 640px) {
+  .abas.abas-5 {
+    padding: 8px 8px;
+    gap: 4px;
+  }
+  .abas-5 .aba {
+    font-size: 10.5px;
+    padding: 6px 2px;
+  }
+}
