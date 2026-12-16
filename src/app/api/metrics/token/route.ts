@@ -8,15 +8,42 @@ import {
   METRICS_SESSION_COOKIE,
   signMetricsToken,
 } from '@/lib/metrics-auth'
+import {
+  hasValidOwnerDeviceCookie,
+  isAllowedMetricsHost,
+  isOwnerIpIgnored,
+} from '@/lib/metrics-owner'
 import { consumeRateLimit, getClientIp } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: Request) {
+  if (!isAllowedMetricsHost(request)) {
+    return NextResponse.json(
+      { token: null, ignored: 'host' },
+      { headers: { 'Cache-Control': 'no-store' } },
+    )
+  }
+
   const adminSession = await getAdminSession()
   if (adminSession) {
     return NextResponse.json(
       { token: null, ignored: 'admin' },
+      { headers: { 'Cache-Control': 'no-store' } },
+    )
+  }
+
+  if (await hasValidOwnerDeviceCookie()) {
+    return NextResponse.json(
+      { token: null, ignored: 'owner_device' },
+      { headers: { 'Cache-Control': 'no-store' } },
+    )
+  }
+
+  const clientIp = getClientIp(request.headers)
+  if (await isOwnerIpIgnored(clientIp)) {
+    return NextResponse.json(
+      { token: null, ignored: 'owner_ip' },
       { headers: { 'Cache-Control': 'no-store' } },
     )
   }
@@ -26,7 +53,6 @@ export async function GET(request: Request) {
     return NextResponse.json({ token: null }, { status: 403 })
   }
 
-  const clientIp = getClientIp(request.headers)
   const rate = consumeRateLimit(`mtok:${clientIp}`, 15, 5 * 60_000)
   if (!rate.allowed) {
     return NextResponse.json(

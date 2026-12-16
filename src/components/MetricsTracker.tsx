@@ -5,6 +5,14 @@ import { useEffect, useRef } from 'react'
 const DEDUP_WINDOW_MS = 30 * 60 * 1000
 const TOKEN_TTL_MS = 12 * 60 * 1000
 const TOKEN_CACHE_KEY = 'vydo_mtok'
+const IGNORED_CACHE_KEY = 'vydo_mign'
+const IGNORED_TTL_MS = 10 * 60 * 1000
+
+function isProductionHost(): boolean {
+  if (typeof window === 'undefined') return false
+  const host = window.location.hostname.toLowerCase()
+  return host === 'vydocode.com.br' || host === 'www.vydocode.com.br'
+}
 
 function shouldSkipDuplicateMetric(storageKey: string): boolean {
   try {
@@ -23,6 +31,11 @@ function shouldSkipDuplicateMetric(storageKey: string): boolean {
 async function getOrFetchMetricsToken(): Promise<string | null> {
   try {
     if (globalThis.window?.sessionStorage) {
+      const ignoredUntil = Number(window.sessionStorage.getItem(IGNORED_CACHE_KEY) ?? 0)
+      if (Number.isFinite(ignoredUntil) && Date.now() < ignoredUntil) {
+        return null
+      }
+
       const cachedRaw = window.sessionStorage.getItem(TOKEN_CACHE_KEY)
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw) as { token?: string; exp?: number }
@@ -43,8 +56,13 @@ async function getOrFetchMetricsToken(): Promise<string | null> {
     })
     if (!res.ok) return null
 
-    const data = (await res.json()) as { token?: string | null }
-    if (!data.token) return null
+    const data = (await res.json()) as { token?: string | null; ignored?: string }
+    if (!data.token) {
+      if (data.ignored && globalThis.window?.sessionStorage) {
+        window.sessionStorage.setItem(IGNORED_CACHE_KEY, String(Date.now() + IGNORED_TTL_MS))
+      }
+      return null
+    }
 
     try {
       if (globalThis.window?.sessionStorage) {
@@ -71,6 +89,7 @@ export async function sendMetricEvent(payload: {
   try {
     if (
       process.env.NODE_ENV !== 'production' ||
+      !isProductionHost() ||
       navigator.webdriver ||
       navigator.doNotTrack === '1'
     ) {
@@ -153,8 +172,8 @@ export function MetricsTracker({
             ? 'comunidade'
             : a.hash === '#pro'
               ? 'area-pro'
-              : a.hostname === 'wa.me' && a.closest('.lab-share')
-                ? 'compartilhar'
+              : a.hostname === 'wa.me'
+                ? 'whatsapp'
                 : ''
       if (action) void sendMetricEvent({ eventType: 'cta_click', path: '/eventos/' + action })
     }

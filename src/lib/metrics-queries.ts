@@ -1,7 +1,15 @@
+import { headers } from 'next/headers'
 import { gte } from 'drizzle-orm'
 import { withRlsContext } from '@/db'
 import { labItems, metricsEvents } from '@/db/schema'
 import { getAdminSession } from '@/lib/auth'
+import {
+  hasValidOwnerDeviceCookie,
+  maskIpForDisplay,
+  signOwnerLinkToken,
+  syncAdminOwnerIp,
+} from '@/lib/metrics-owner'
+import { getClientIp } from '@/lib/rate-limit'
 
 export interface DailyMetricPoint {
   dateKey: string
@@ -38,17 +46,22 @@ export async function getDashboardMetrics() {
   const sevenDaysAgo = new Date(now - 7 * 24 * 60 * 60 * 1000)
   const thirtyDaysAgo = new Date(now - 30 * 24 * 60 * 60 * 1000)
 
-  const [events30d, allItems] = await withRlsContext(
-    { role: 'admin', userId: session.sub },
-    async (tx) =>
-      Promise.all([
-        tx
-          .select()
-          .from(metricsEvents)
-          .where(gte(metricsEvents.createdAt, thirtyDaysAgo)),
-        tx.select().from(labItems),
-      ]),
-  )
+  const clientIp = getClientIp(await headers())
+  const [ownerShield, currentDeviceMarked, ignoreToken, [events30d, allItems]] =
+    await Promise.all([
+      syncAdminOwnerIp(session.sub, clientIp),
+      hasValidOwnerDeviceCookie(),
+      signOwnerLinkToken(),
+      withRlsContext({ role: 'admin', userId: session.sub }, async (tx) =>
+        Promise.all([
+          tx
+            .select()
+            .from(metricsEvents)
+            .where(gte(metricsEvents.createdAt, thirtyDaysAgo)),
+          tx.select().from(labItems),
+        ]),
+      ),
+    ])
 
   let views7d = 0
   let views30d = 0
@@ -70,6 +83,8 @@ export async function getDashboardMetrics() {
   }
 
   const itemStatsMap = new Map<string, { views: number; clicks: number }>()
+  const pageViewsMap = new Map<string, number>()
+  const sourceStatsMap = new Map<string, number>()
 
   for (const ev of events30d) {
     const ts = ev.createdAt instanceof Date ? ev.createdAt.getTime() : Number(ev.createdAt)
@@ -87,6 +102,9 @@ export async function getDashboardMetrics() {
       if (isLast7d) views7d++
       const bucket = dayBuckets.get(dateKey)
       if (bucket) bucket.views++
+      if (ev.eventType === 'page_view') {
+        pageViewsMap.set(ev.path, (pageViewsMap.get(ev.path) ?? 0) + 1)
+      }
     }
 
     if (isClick) {
@@ -95,6 +113,9 @@ export async function getDashboardMetrics() {
       const bucket = dayBuckets.get(dateKey)
       if (bucket) bucket.clicks++
     }
+
+    const src = ev.sourceLabel ?? 'Direto'
+    sourceStatsMap.set(src, (sourceStatsMap.get(src) ?? 0) + 1)
 
     if (ev.itemId) {
       const current = itemStatsMap.get(ev.itemId) ?? { views: 0, clicks: 0 }
@@ -148,6 +169,16 @@ export async function getDashboardMetrics() {
           : new Date(Number(ev.createdAt)),
     }))
 
+  const topPages = Array.from(pageViewsMap.entries())
+    .map(([path, views]) => ({ path, views }))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 6)
+
+  const topSources = Array.from(sourceStatsMap.entries())
+    .map(([source, count]) => ({ source, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6)
+
   return {
     views7d,
     views30d,
@@ -161,6 +192,15 @@ export async function getDashboardMetrics() {
     proCount,
     dailySeries: Array.from(dayBuckets.values()),
     topItems,
+    topPages,
+    topSources,
     recentAccesses,
+    ownerShield: {
+      enabled: ownerShield.enabled,
+      ipMasks: ownerShield.ipHashes.map((e) => e.mask),
+      currentIpMask: maskIpForDisplay(clientIp),
+      currentDeviceMarked,
+      ignorePath: `/api/metrics/ignore?t=${encodeURIComponent(ignoreToken)}`,
+    },
   }
 }

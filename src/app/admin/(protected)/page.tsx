@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { OwnerMetricsShieldCard } from '@/components/admin/OwnerMetricsShieldCard'
 import { ResetMetricsButton } from '@/components/admin/ResetMetricsButton'
 import { getDashboardMetrics } from '@/lib/metrics-queries'
 
@@ -39,8 +40,10 @@ export default async function AdminDashboardPage() {
       </div>
 
       <p className="admin-metrics-note">
-        Robôs, recarregamentos repetidos (F5) em menos de 30 minutos e seus próprios acessos logado no Admin são filtrados automaticamente.
+        Robôs, localhost, recarregamentos repetidos (F5 &lt; 30 min), seu Wi-Fi residencial e seus dispositivos marcados como Dono são filtrados automaticamente.
       </p>
+
+      <OwnerMetricsShieldCard {...metrics.ownerShield} />
 
       <section className="admin-kpi-grid" aria-label="Indicadores principais">
         <div className="admin-kpi-card">
@@ -106,28 +109,49 @@ export default async function AdminDashboardPage() {
 
         <section className="admin-panel">
           <div className="admin-panel-head">
-            <h2 className="admin-panel-title">Conteúdos em destaque</h2>
+            <h2 className="admin-panel-title">Páginas mais acessadas (30d)</h2>
+            <span className="admin-panel-sub">Visitantes reais</span>
+          </div>
+
+          <div className="admin-rank-list">
+            {metrics.topPages.map((pg) => (
+              <div key={pg.path} className="admin-rank-row">
+                <div className="admin-rank-info">
+                  <span className="admin-rank-title">
+                    {pg.path === '/' ? 'Página Inicial (/)' : pg.path}
+                  </span>
+                </div>
+                <div className="admin-rank-numbers">
+                  <span>{pg.views} views</span>
+                </div>
+              </div>
+            ))}
+            {metrics.topPages.length === 0 && (
+              <p className="admin-empty-cell">Nenhuma visualização registrada.</p>
+            )}
+          </div>
+
+          <div className="admin-panel-head" style={{ marginTop: 18 }}>
+            <h2 className="admin-panel-title">Origens de tráfego (30d)</h2>
             <Link href="/admin/conteudos" className="course-link">
-              Gerenciar todos →
+              Catálogo →
             </Link>
           </div>
 
           <div className="admin-rank-list">
-            {metrics.topItems.map((item) => (
-              <div key={item.slug} className="admin-rank-row">
+            {metrics.topSources.map((src) => (
+              <div key={src.source} className="admin-rank-row">
                 <div className="admin-rank-info">
-                  <span className="admin-rank-title">{item.title}</span>
-                  <span className="admin-rank-meta">
-                    {item.category.toUpperCase()} •{' '}
-                    {item.tier === 'pro' ? 'Pro' : 'Grátis'}
-                  </span>
+                  <span className="admin-rank-title">{src.source}</span>
                 </div>
                 <div className="admin-rank-numbers">
-                  <span>{item.views} views</span>
-                  <span className="admin-rank-clicks">{item.clicks} cliques</span>
+                  <span>{src.count} eventos</span>
                 </div>
               </div>
             ))}
+            {metrics.topSources.length === 0 && (
+              <p className="admin-empty-cell">Nenhuma origem registrada.</p>
+            )}
           </div>
         </section>
       </div>

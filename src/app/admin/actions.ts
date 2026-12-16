@@ -24,6 +24,7 @@ import {
   resetRateLimit,
 } from '@/lib/rate-limit'
 import { verifyTotpCode } from '@/lib/totp'
+import { issueOwnerDeviceCookie, setOwnerIpShieldEnabled } from '@/lib/metrics-owner'
 
 export interface ActionState {
   error?: string
@@ -85,6 +86,8 @@ async function issueAdminSessionCookie(user: {
     path: '/',
     maxAge: 60 * 60 * 12,
   })
+
+  await issueOwnerDeviceCookie()
 }
 
 export async function loginAdminAction(
@@ -536,5 +539,16 @@ export async function resetMetricsAction() {
     },
   )
 
+  revalidatePath('/admin')
+}
+
+export async function toggleOwnerIpShieldAction(formData: FormData) {
+  const session = await getAdminSession()
+  if (!session) {
+    throw new Error('Não autorizado')
+  }
+
+  const enabled = formData.get('enabled') === 'true'
+  await setOwnerIpShieldEnabled(session.sub, enabled)
   revalidatePath('/admin')
 }

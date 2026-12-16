@@ -12,6 +12,11 @@ import {
   METRICS_SESSION_COOKIE,
   verifyMetricsToken,
 } from '@/lib/metrics-auth'
+import {
+  hasValidOwnerDeviceCookie,
+  isAllowedMetricsHost,
+  isOwnerIpIgnored,
+} from '@/lib/metrics-owner'
 import { consumeRateLimit, getClientIp } from '@/lib/rate-limit'
 
 const VALID_EVENTS = new Set(['page_view', 'item_view', 'cta_click', 'download'])
@@ -77,9 +82,22 @@ function detectSourceLabel(userAgent: string, referrer: string | null): string {
 
 export async function POST(request: Request) {
   try {
+    if (!isAllowedMetricsHost(request)) {
+      return NextResponse.json({ ok: true, ignored: 'host' })
+    }
+
     const adminSession = await getAdminSession()
     if (adminSession) {
       return NextResponse.json({ ok: true, ignored: 'admin' })
+    }
+
+    if (await hasValidOwnerDeviceCookie()) {
+      return NextResponse.json({ ok: true, ignored: 'owner_device' })
+    }
+
+    const clientIp = getClientIp(request.headers)
+    if (await isOwnerIpIgnored(clientIp)) {
+      return NextResponse.json({ ok: true, ignored: 'owner_ip' })
     }
 
     const purpose = request.headers.get('purpose')?.toLowerCase() ?? ''
@@ -113,7 +131,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false }, { status: 403 })
     }
 
-    const clientIp = getClientIp(request.headers)
     const rateIp1m = consumeRateLimit(`metrics:ip1m:${clientIp}`, 10, 60_000)
     const rateIp15m = consumeRateLimit(`metrics:ip15m:${clientIp}`, 40, 15 * 60_000)
     const rateSid = consumeRateLimit(`metrics:sid:${sid}`, 15, 15 * 60_000)

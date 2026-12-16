@@ -1,5 +1,6 @@
 'use client'
 import { blankKit, decorations, surface, cutPhoto, formatFrame, png, db, download, motions, composite, record, type Cut, type Ornament, type Kit } from './pro'
+import { sendMetricEvent } from '@/components/MetricsTracker'
 import { flushSync } from 'react-dom'
 import { LabScene } from '@/components/LabScene'
 import {detectHand,smooth,type Point} from './hand'
@@ -300,6 +301,7 @@ export function Studio(){
         if(format!==1920&&!cut)ctx.drawImage(backdrop,0,0)
         ctx.drawImage(stage,(1080-w)/2,0,w,format)
       })
+      void sendMetricEvent({eventType:'download',path:'/story-lab/video'})
       tell('Vídeo gerado. Confira os downloads.')
     }else{
       const start=performance.now()
@@ -531,6 +533,7 @@ export function Studio(){
           document.body.append(a);a.click();a.remove()
           show(data)
         }
+        void sendMetricEvent({eventType:'download',path:'/story-lab/'+mode})
       }catch(error){
         if(error instanceof Error&&error.name==='AbortError')return
         say('Esta ação está indisponível neste navegador.')
