@@ -206,3 +206,6 @@
   .sl .sl-stage{position:relative}
   .sl .sl-text .sl-colors{grid-column:1/-1}
 }
+.sl-photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sl-photo-actions .sl-upload{display:grid;place-items:center}
+.sl .sl-upload-alt{background:var(--bg);color:var(--ink)}

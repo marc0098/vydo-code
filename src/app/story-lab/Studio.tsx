@@ -390,6 +390,14 @@ export function Studio(){
     setTrace('')
     setTab('Foto')
   }
+  function applyUploadedPhoto(e:React.ChangeEvent<HTMLInputElement>){
+    const file=e.target.files?.[0]
+    e.target.value=''
+    if(!file)return
+    const src=URL.createObjectURL(file)
+    useBackground(src)
+    upload.current=src
+  }
   const active=changes[selected]??identity
   const current=layers.find(l=>l.key===selected)
   function update(patch:Partial<Adjust>){
@@ -881,14 +889,10 @@ export function Studio(){
                 </>}
               </div>
               <div className="sl-section sl-photo">
-                <label className="sl-upload">Usar minha foto<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{
-              const file=e.target.files?.[0]
-              if(!file)return
-              const src=URL.createObjectURL(file)
-              useBackground(src)
-              upload.current=src
-              e.target.value=''
-            }}/></label>
+                <div className="sl-photo-actions">
+                  <label className="sl-upload">Tirar foto na hora<input type="file" accept="image/*" capture="environment" onChange={applyUploadedPhoto}/></label>
+                  <label className="sl-upload sl-upload-alt">Usar minha foto<input type="file" accept="image/jpeg,image/png,image/webp" onChange={applyUploadedPhoto}/></label>
+                </div>
                 {changedPhoto&&<button onClick={restorePhoto}>Restaurar foto original</button>}
                 {shared&&<small>Modelo compartilhado. Escolha uma foto para personalizar.</small>}
                 <button aria-pressed={pick} onClick={()=>{cancel();setPick(!pick)}}>{pick?'Agora toque no fundo da foto':'Remover fundo por toque'}</button>
