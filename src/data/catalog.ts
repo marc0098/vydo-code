@@ -129,6 +129,8 @@ export const brand = {
   },
   name: 'Vydo Code Lab',
   creator: 'Marcelo',
+  cnpj: '64.820.762/0001-17',
+  pixKey: '64820762000117',
   site: 'https://vydocode.com.br',
   instagram: 'https://www.instagram.com/marcelo.vydo',
   tiktok: 'https://www.tiktok.com/@vydocode',

@@ -5871,6 +5871,12 @@ html.zf-crm-rage body {
 .lab-support-link{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700}
 .lab-support-link svg{flex:none}
 .lab-support:is(:hover,:focus-visible) .lab-support-link{text-decoration:underline;text-underline-offset:4px}
+.lab-support-body{min-width:0;flex:1}
+.lab-support-pix{margin-top:10px;font-size:13px;font-weight:600;color:#151722d9}
+.lab-support-pix code{font:700 13px var(--font-mono);background:#15172214;padding:3px 7px;border-radius:7px}
+.lab-support-actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.lab-support-copy{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border:0;border-radius:12px;background:#151722;color:#d4fc45;font-size:14px;font-weight:700}
+.lab-support-copy:hover{transform:translateY(-1px);box-shadow:0 4px 14px #15172233}
 .lab .lab-footer{gap:24px;padding:36px 0}
 .lab .lab-footer nav{gap:clamp(14px,2vw,30px)}
 .lab .lab-footer small{font-weight:500}

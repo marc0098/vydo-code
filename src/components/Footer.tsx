@@ -17,7 +17,7 @@ export function Footer() {
         <Instagram />
       </nav>
       <small>
-        © {new Date().getFullYear()} Vydo Code Lab · Desenvolvido por Marcelo ·{' '}
+        © {new Date().getFullYear()} Vydo Code Lab · CNPJ {brand.cnpj} · Desenvolvido por Marcelo ·{' '}
         <a href={brand.instagram}>@marcelo.vydo</a>
       </small>
     </footer>

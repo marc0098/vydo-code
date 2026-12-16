@@ -1,9 +1,27 @@
-import { brand } from '@/data/catalog'
-import { ExternalLinkIcon } from '@/components/icons/src'
+'use client'
 
-const coffeeMessage = encodeURIComponent('Oi, Marcelo! Quero pagar um cafezinho pelo Vydo Code Lab. Pode me passar a chave Pix?')
+import { useState } from 'react'
+import { brand } from '@/data/catalog'
+import { CheckCircleIcon, ExternalLinkIcon, PixBoltIcon } from '@/components/icons/src'
+import { sendMetricEvent } from './MetricsTracker'
 
 export function CoffeeSupportSection() {
+  const [copied, setCopied] = useState(false)
+
+  async function handleCopyPix() {
+    void sendMetricEvent({
+      eventType: 'cta_click',
+      path: '/eventos/cafezinho-pix',
+    })
+    try {
+      await navigator.clipboard.writeText(brand.pixKey)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    } catch {
+      window.prompt('Copie a chave Pix (CNPJ):', brand.pixKey)
+    }
+  }
+
   return (
     <section
       id={brand.anchors.support}
@@ -41,15 +59,41 @@ export function CoffeeSupportSection() {
           </div>
         </div>
 
-        <a className="lab-support" href={`${brand.whatsapp}?text=${coffeeMessage}`} target="_blank" rel="noopener noreferrer">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M7 19h27v6a13.5 13.5 0 0 1-27 0zM34 20h3a6 6 0 0 1 0 12h-5M5 42h34M16 13c4-4-4-5 0-10M25 13c4-4-4-5 0-10"/>
+        <div className="lab-support">
+          <svg
+            width="48"
+            height="48"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 19h27v6a13.5 13.5 0 0 1-27 0zM34 20h3a6 6 0 0 1 0 12h-5M5 42h34M16 13c4-4-4-5 0-10M25 13c4-4-4-5 0-10" />
           </svg>
-          <span>
-            <strong>Te ajudou? <br />pague um cafezinho!!</strong>
-            <span className="lab-support-link">Pedir chave Pix pelo WhatsApp <ExternalLinkIcon size={15} /></span>
-          </span>
-        </a>
+          <div className="lab-support-body">
+            <strong>
+              Te ajudou? <br />
+              pague um cafezinho!!
+            </strong>
+            <div className="lab-support-pix">
+              <span>Chave Pix (CNPJ):</span>{' '}
+              <code>{brand.cnpj}</code>
+            </div>
+            <div className="lab-support-actions">
+              <button
+                type="button"
+                onClick={handleCopyPix}
+                className="lab-support-copy"
+              >
+                {copied ? <CheckCircleIcon size={15} /> : <PixBoltIcon size={15} />}
+                <span>{copied ? 'Chave Pix copiada!' : 'Copiar chave Pix'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
