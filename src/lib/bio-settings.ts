@@ -15,6 +15,9 @@ export async function readBio(): Promise<BioLink[]> {
     const link=saved.find(entry=>entry.id===base.id)
     if (!link) return base
     if (typeof link.enabled!=='boolean' || !validLink(link)) throw new Error('Configuração da bio inválida')
+    if (link.id === 'coffee' && link.href.includes('passar+a+chave+Pix')) {
+      return { ...link, href: base.href }
+    }
     return link
   })
 }

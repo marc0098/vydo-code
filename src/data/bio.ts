@@ -10,7 +10,7 @@ export const bioDefaults = [
   ['community', 'Entrar na comunidade', brand.community, ''],
   ['flow', 'Conhecer o VydoFlow', '/vydoflow', 'Pro'],
   ['contact', 'Falar comigo', brand.whatsapp, ''],
-  ['coffee', 'Pagar um cafezinho', brand.whatsapp+'?text='+encodeURIComponent('Oi, Marcelo! Quero apoiar o Lab. Pode me passar a chave Pix?'), ''],
+  ['coffee', 'Pagar um cafezinho', '/#apoio', ''],
   ['instagram', 'Instagram', brand.instagram, ''],
   ['tiktok', 'TikTok', brand.tiktok, ''],
 ] as const

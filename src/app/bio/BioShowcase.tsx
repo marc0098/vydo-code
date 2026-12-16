@@ -32,16 +32,22 @@ export function BioShowcase({links,platform='android',fallback,preview=false}:{
 }) {
   const [wink,setWink]=useState(false)
   const [help,setHelp]=useState(fallback)
+  const [showPix,setShowPix]=useState(false)
   const selected=links.find(link=>link.id===help)
   const address=selected && bioURL(selected.href)?.href
   function card(link:BioLink){
     const {id,title,badge}=link
+    const isCoffee = id==='coffee'
     const href=launchURL(link,platform)
     const external=/^(intent|x-safari-https):/.test(href)
     const image=art[id]
-    return <a key={id} className={'bio-item bio-'+id} href={preview?undefined:href}
-      target={href.startsWith('x-safari-https:')?'_blank':undefined} rel="noopener noreferrer"
-      onClick={()=>{if(external)setHelp(id)}}>
+    return <a key={id} className={'bio-item bio-'+id} href={preview?undefined:isCoffee?'#pix':href}
+      target={!isCoffee && href.startsWith('x-safari-https:')?'_blank':undefined} rel="noopener noreferrer"
+      onClick={event=>{
+        if(preview)return
+        if(isCoffee){event.preventDefault();setHelp(undefined);setShowPix(true);return}
+        if(external)setHelp(id)
+      }}>
       {image?<span className="bio-shot" style={{backgroundImage:'url('+image[0]+')'}}>
         {id==='stories'&&<span>bom<br/>dia!</span>}
       </span>:paths[id]&&<span className="bio-symbol"><Icon id={id}/></span>}
@@ -74,6 +80,12 @@ export function BioShowcase({links,platform='android',fallback,preview=false}:{
     </details>}
     <footer>{links.filter(social).map(card)}</footer>
     {!links.length&&<p>{preview?'Todos os botões estão ocultos.':'Nenhum link disponível no momento.'}</p>}
+    {!preview&&showPix&&<aside className="bio-help" aria-label="Chave Pix para cafezinho">
+      <button aria-label="Fechar Pix" onClick={()=>setShowPix(false)}>×</button>
+      <strong>Pagar um cafezinho ☕</strong>
+      <p>Chave Pix (CNPJ <strong>{brand.cnpj}</strong>). Copie abaixo e cole no app do seu banco:</p>
+      <CopyAddress key="pix" address={brand.pixKey}/>
+    </aside>}
     {!preview&&selected&&address&&<aside className="bio-help" aria-label="Alternativas para abrir o link">
       <button aria-label="Fechar ajuda" onClick={()=>setHelp(undefined)}>×</button>
       <strong>{selected.title}</strong>
