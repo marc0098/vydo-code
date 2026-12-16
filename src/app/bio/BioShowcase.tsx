@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { brand } from '@/data/catalog'
 import { bioURL, launchURL, type BioId, type BioLink } from '@/data/bio'
-import { LabRobot } from '@/components/LabRobot'
+import Image from 'next/image'
 import { CopyAddress } from './CopyAddress'
 
 const art:Partial<Record<BioId,[string,string]>>={
@@ -60,9 +60,9 @@ export function BioShowcase({links,platform='android',fallback,preview=false}:{
       <div className="bio-by"><b>&lt;/&gt;</b> Marcelo · Vydo Code Lab</div>
       <h1>Eu crio!<br/>Você aproveita.</h1>
       <button type="button" aria-label="Brincar com o mascote" aria-pressed={wink} onClick={()=>setWink(!wink)}>
-        <LabRobot joke={wink} gradient={preview?'admin-bot':'bio-bot'}/>
+        <Image src="/lab-robot-384.webp" alt="" width={384} height={480} unoptimized />
       </button>
-      {wink&&<span className="bio-joke">Lá ele!</span>}
+      {wink&&<span className="bio-joke">Só mais um pixel!</span>}
     </header>
     <div className="bio-links">
       {links.filter(link=>!social(link)).map(card)}

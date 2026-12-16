@@ -1,4 +1,22 @@
-# Vydo Code Lab 2.0
+# Vydo Code Lab
+
+## 3.0 — Ferramentas, bio e administração
+
+- [x] Falas do mascote por tema, incluindo resposta antes da hidratação.
+- [x] Aberturas ilustradas do Story Lab, UGC Studio, Devs, Planilhas e Criador de Sites.
+- [x] Biblioteca de prompts, editor de sites, páginas de produto, VydoFlow, bio e manutenção.
+- [x] Login, navegação ativa e estilos compartilhados do admin, inclusive Sites e Link da bio.
+- [x] TypeScript e build Next.js. Chrome em 12 telas isoladas, de 320 a 1920 px. Home em desenvolvimento com catálogo local e mascote interativo.
+- [ ] Validar login e fluxos autenticados com banco de teste. O PostgreSQL local recusou a conexão no teste do build.
+- [ ] Validar em Android no Instagram e em iOS antes do deploy.
+
+## 3.0 — Página inicial
+
+- [x] Cenas diurna e noturna em WebP com enquadramento compartilhado, transição suave e suporte a movimento reduzido.
+- [x] Mascote interativo com luz na antena, no corpo e na mesa.
+- [x] Capas do Story Lab, Criador de Sites e Prompts UGC e filtros compactos no celular.
+- [x] TypeScript e prévia isolada dos componentes no Chrome com catálogo local. Busca, favoritos, tema, mascote e largura de 320 a 1920 px.
+- [ ] Validar a rota do Next.js com o catálogo do banco e testar em aparelho físico antes da publicação.
 
 ## Bio do Instagram
 

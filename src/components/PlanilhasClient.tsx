@@ -1,5 +1,6 @@
 'use client'
 
+import { LabScene } from '@/components/LabScene'
 import { FollowCreator } from './Footer'
 
 import { useState } from 'react'
@@ -229,7 +230,8 @@ export function PlanilhasClient() {
       </header>
 
       <section className="vydo-sheets-hero">
-        <div className="vydo-sheets-wrap vydo-sheets-hero-inner">
+        <div className="vydo-sheets-wrap vydo-sheets-hero-inner lab-mast">
+          <LabScene scene="sheets" />
           <div className="vydo-sheets-badge-row">
             <img
               src="/mascots/planilhas.svg"
@@ -239,20 +241,16 @@ export function PlanilhasClient() {
               className="vydo-sheets-mascot"
             />
             <span className="vydo-sheets-eyebrow">
-              grátis pra sempre · google sheets + apps script
+              Google Sheets · Grátis
             </span>
           </div>
 
           <h1>
-            Mini sistemas prontos,
-            <br />
-            rodando no <em>Google Sheets</em>
+            Mini sistemas para Google Sheets.
           </h1>
 
           <p className="vydo-sheets-lead">
-            Baixe o sistema completo, instale na sua própria conta Google em 5 minutos e use.
-            Painel visual em HTML para cadastrar, buscar e acompanhar seus números — sem servidor,
-            sem mensalidade e sem programar.
+            Escolha um dos seis sistemas e instale na sua conta Google. Organize vendas, estoque e finanças sem mensalidade.
           </p>
 
           <div className="vydo-sheets-hero-actions">

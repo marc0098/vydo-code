@@ -31,7 +31,7 @@ export default async function HomePage() {
   const items = freeItems.some(item=>item.id===storyLab.id) ? freeItems : [storyLab, ...freeItems]
   const flow = proItems.find((x) => x.id === 'vydoflow') ?? VYDOFLOW_ITEM
   return (
-    <div className="lab">
+    <div className="lab lab-home">
       <MetricsTracker eventType="page_view" path="/" />
       <script type="application/ld+json">
         {JSON.stringify({

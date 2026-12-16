@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-const SCROLL_LINE = 'Opps! Essa parte ainda está sendo construída, volte em breve.'
+const SCROLL_LINE = 'Pise leve. Tem código fresquinho secando aqui.'
 
 const OPEN_LINES = [
   'Ei! Ainda tá em obra aqui!',
@@ -31,10 +31,10 @@ const RAGE_LINES = [
 ]
 
 const JOKE_LINE = 'Foi só brincadeira 😄 Logo essa área fica pronta!'
-const LEAVE_LINES = ['LÁ ELE!', 'SAIU KKKK', 'ISSO, VAI LÁ!', 'RESPEITA A OBRA!']
+const LEAVE_LINES = ['Volta com café!', 'Deixa comigo!', 'Vou apertar mais um parafuso.']
 
 const MOBILE_TAP_LINES = [
-  'Lá ele!',
+  'Ei, essa é minha antena!',
   'Toque mais uma vez se tiver coragem',
 ]
 

@@ -66,9 +66,10 @@ export function AdminSitesClient({ initialItems }: { initialItems: HostedSiteMet
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+      <div className="admin-page-header" style={{marginBottom:0,overflowWrap:"anywhere"}}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Sites Hospedados (Cloudflare)</h1>
+          <span className="section-kicker">Cloudflare</span>
+          <h1 className="admin-page-title">Sites hospedados</h1>
           <p style={{ margin: '4px 0 0', fontSize: 13.5, color: 'var(--muted)' }}>
             Sites criados pelo público em <code>sites.vydocode.com.br/&lt;slug&gt;</code> — ative em 1 clique após receber o Pix de R$ 30.
           </p>
@@ -102,7 +103,7 @@ export function AdminSitesClient({ initialItems }: { initialItems: HostedSiteMet
           Nenhum site enviado ainda. Quando alguém clicar em <strong>Publicar no ar — R$ 30</strong> no Criador de Sites, ele aparecerá aqui automaticamente.
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: 14 }}>
           {items.map((site) => {
             const isBusy = busySlug === site.slug
             const badgeColor =

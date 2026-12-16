@@ -1,4 +1,5 @@
 'use client'
+import { LabScene } from '@/components/LabScene'
 import {detectHand,smooth,type Point} from './hand'
 import { useMemo, useEffect, useRef, useState } from 'react'
 import { stickers, colors, designs, photos, thumbnail, draw } from './art'
@@ -465,7 +466,7 @@ export function Studio(){
         </div>
   ),[visible,ready,item.id,favorites,custom])
   return <main className="sl">
-    <div className="sl-title"><h1>Story Lab</h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
+    <div className="sl-title lab-mast"><LabScene scene="stories"/><h1>Story Lab</h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
     <div className="sl-layout">
       <div>
         <div className="sl-styles" role="group" aria-label="Estilo de figurinha">

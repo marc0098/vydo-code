@@ -804,6 +804,35 @@ main {
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:700px){.search-wrap{position:static}.card-actions{flex-wrap:wrap}.card-actions button{white-space:normal}#lista{grid-template-columns:minmax(0,1fr)}.ugc-row{gap:6px}.ugc-row button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Vydo 3.0 */
+@font-face{font-family:Jakarta;src:url('/fonts/jakarta.woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Plex;src:url('/fonts/plex.woff2');font-weight:400 600;font-display:swap}
+:root{--font-sans:Jakarta,sans-serif;--font-mono:Plex,monospace;--accent:#5745d8;--scene:#ffd6ae}
+[data-theme=dark]{--accent:#b4aaff;--scene:#603729;--action:#d4fc45;--action-ink:#111318}
+.hero{background:var(--bg);padding:20px 4%;border:none}
+.hero .hero-inner{
+  position:relative;overflow:hidden;align-items:flex-start;text-align:left;padding:clamp(24px,4vw,54px) 36% clamp(24px,4vw,54px) clamp(24px,4vw,54px);
+  background:linear-gradient(110deg,var(--bg-card) 38%,var(--scene));border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow-card)
+}
+.hero .hero-inner:after,.hero .hero-inner:before{
+  content:'';position:absolute;right:6%;top:11%;height:84%;aspect-ratio:9/16;
+  background:url('/story-lab/influencer/0-sm.webp') center/cover;
+  border:5px solid #251b28;border-radius:24px;box-shadow:0 12px 24px #35171240;transform:rotate(8deg)
+}
+.hero .hero-inner:before{right:17%;top:15%;height:78%;transform:rotate(-10deg);background-image:url('/story-lab/influencer/100-sm.webp')}
+.hero h1{font:800 clamp(36px,4.8vw,64px)/1.04 var(--font-sans);letter-spacing:-.055em;text-wrap:balance;color:var(--ink)}
+.hero .hero-actions{justify-content:flex-start}
+.hero .hero-btn,.vydo-back-btn{border-radius:13px}
+.card{border-radius:20px;box-shadow:0 12px 32px -22px #23145535}
+@media(max-width:880px){
+  .hero .hero-inner{padding:24px 20px}
+  .hero .hero-inner:before{display:none}
+  .hero .hero-inner:after{height:auto;width:16%;max-width:85px;top:28px;right:6%;border-radius:14px;border-width:3px}
+  .hero h1,.hero-badge-row{width:76%}
+  .hero h1{font-size:clamp(29px,6vw,44px)}
+  .hero .hero-actions{gap:8px}
+}
 </style></head>
 <body>
 <nav class="vydo-nav" aria-label="Navegação Vydo Code">

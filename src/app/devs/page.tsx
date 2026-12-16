@@ -1,3 +1,4 @@
+import { LabScene } from '@/components/LabScene'
 import { LabHeader } from '@/components/HeroSection'
 import { Footer } from '@/components/Footer'
 import { MaintenancePage } from '@/components/MaintenancePage'
@@ -35,9 +36,10 @@ export default async function DevsPage() {
       <LabHeader />
       <MetricsTracker eventType="page_view" path="/devs" />
       <main className="devs-main">
-        <section className="devs-hero">
-          <p className="devs-kicker">Área Devs · Vydo Code Lab</p>
-          <h1>Ferramentas para quem constrói.</h1>
+        <section className="devs-hero lab-mast">
+          <LabScene scene="code" />
+          <p className="devs-kicker">Área Devs</p>
+          <h1>Do código ao ar.</h1>
           <p>Skills, repositórios e referências selecionadas para sair do tutorial e colocar uma ideia no ar.</p>
           <div className="lab-row">
             <a className="lab-btn primary" href="#skills">Explorar skills</a>

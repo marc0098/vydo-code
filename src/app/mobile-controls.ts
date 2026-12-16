@@ -1,3 +1,5 @@
+import { mascot } from '@/data/mascot'
+
 // Respond to taps immediately, then let each mounted React control take over.
 export const mobileControls = String.raw`
   const all = (parent, selector) => Array.from(parent.querySelectorAll(selector))
@@ -74,9 +76,17 @@ export const mobileControls = String.raw`
     }
     const bot = target.closest('.lab-orbit:not([data-active])')
     if (bot) {
-      const joke = bot.getAttribute('aria-pressed')!=='true'
-      pressed(bot,joke)
-      bot.querySelector('span').textContent = joke ? 'Aqui eu dou de graça — Lá ele!' : 'Me cutuca!'
+      const phrases = ${JSON.stringify(mascot)}
+      const lines = document.documentElement.dataset.theme === 'dark' ? phrases.night : phrases.day
+      const bubble = bot.querySelector('span')
+      bubble.textContent = lines[(lines.indexOf(bubble.textContent) + 1) % lines.length]
+      bot.setAttribute('data-speaking','')
+      clearTimeout(bot.bubbleTimer)
+      bot.bubbleTimer = setTimeout(() => {
+        if (bot.hasAttribute('data-active')) return
+        bot.removeAttribute('data-speaking')
+        bubble.textContent = phrases.hello
+      },4900)
     }
     const preview = target.closest('[data-preview]:not([data-active])')
     if (preview) {

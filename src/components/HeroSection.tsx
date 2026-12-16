@@ -1,7 +1,7 @@
 'use client'
 
+import { mascot } from '@/data/mascot'
 import Image from 'next/image'
-import { LabRobot } from './LabRobot'
 import Link from 'next/link'
 import { useEffect, useId, useState, useRef } from 'react'
 import { brand } from '@/data/catalog'
@@ -100,13 +100,23 @@ export function LabHeader() {
 }
 
 export function HeroSection() {
-  const gradient = useId()
-  const [joke, setJoke] = useState(false)
+  const [line, setLine] = useState('')
+  const nextLine = useRef({ day: 0, night: 0 })
+  function speak() {
+    const scene = document.documentElement.dataset.theme === 'dark' ? 'night' : 'day'
+    const lines = mascot[scene]
+    setLine(lines[nextLine.current[scene]++ % lines.length])
+  }
+  useEffect(() => {
+    if (!line) return
+    const timer = window.setTimeout(() => setLine(''), 4900)
+    return () => window.clearTimeout(timer)
+  }, [line])
   useEffect(() => {
     const orbit = document.querySelector<HTMLElement>('.lab-orbit')
     if (!orbit) return
     orbit.dataset.active = 'true'
-    setJoke(orbit.getAttribute('aria-pressed') === 'true')
+    if (orbit.hasAttribute('data-speaking')) setLine(orbit.querySelector('span')?.textContent || '')
   }, [])
   return (
     <section className="lab-intro" id={brand.anchors.start}>
@@ -148,23 +158,26 @@ export function HeroSection() {
         </div>
       </div>
       <div className="lab-studio">
-        <Image
-          src="/hero-bg.jpg"
-          alt=""
-          fill
-          preload
-          sizes="(max-width: 700px) 165vw, (max-width: 1360px) 100vw, 1360px"
-        />
+        <div className="lab-room" aria-hidden="true">
+          {(['day', 'night'] as const).map(scene => (
+            <picture key={scene} className={'lab-' + scene}>
+              <source media="(max-width: 900px)" srcSet={'/lab-' + scene + '-960.webp'} />
+              <Image src={'/lab-' + scene + '-1672.webp'} alt="" width={1672} height={941}
+                unoptimized loading="eager" />
+            </picture>
+          ))}
+        </div>
         <button
           type="button"
           suppressHydrationWarning
           className="lab-orbit"
-          aria-label={joke ? 'Aqui eu dou de graça — Lá ele!' : 'Brincar com o robô do laboratório'}
-          aria-pressed={joke}
-          onClick={() => setJoke(!joke)}
+          aria-label="Conversar com o robô do laboratório"
+          data-speaking={line ? '' : undefined}
+          onClick={speak}
+          onKeyDown={event => { if (event.key === 'Escape') setLine('') }}
         >
-          <LabRobot joke={joke} gradient={gradient} />
-          <span suppressHydrationWarning aria-live="polite">{joke ? 'Aqui eu dou de graça — Lá ele!' : 'Me cutuca!'}</span>
+          <Image className="lab-lamp" src="/lab-robot-384.webp" alt="" width={384} height={480} unoptimized loading="eager" />
+          <span suppressHydrationWarning aria-live="polite">{line || mascot.hello}</span>
         </button>
       </div>
     </section>

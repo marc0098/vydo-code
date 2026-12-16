@@ -192,6 +192,28 @@ function Bookmark({ filled = false }: { filled?: boolean }) {
 // The illustrations are decorative examples. They never collect or display visitor input.
 function ProjectPreview({ item }: { item: LabItem }) {
   switch (item.id) {
+    case 'story-lab':
+      return <div className="story-stack">
+        {['Unhas do mês', 'bom dia!', 'meu café'].map((title,i)=>(
+          <div key={title}>
+            <Image src={['/story-lab/31-sm.webp','/story-lab/influencer/100-sm.webp','/story-lab/influencer/1-sm.webp'][i]}
+              alt="" width={180} height={320} unoptimized />
+            <b>{title}</b>
+          </div>
+        ))}
+      </div>
+    case 'criador-de-sites':
+      return <div className="site-screen">
+        <div><i/> <i/> <i/></div>
+        <Image src="/criador-de-sites/fotos/modelos/photo-1495474472287-4d71bcdd2085.webp" width={260} height={210} alt="" />
+        <strong>Café<br/>de casa.</strong><span>Ver cardápio ↗</span>
+      </div>
+    case '100-prompts-ugc-muse':
+      return <div className="ugc-screen">
+        <Image src="/story-lab/influencer/0-sm.webp" alt="" width={150} height={266} unoptimized />
+        <strong>100<br/><em>prompts</em></strong>
+        <span>▶ UGC</span>
+      </div>
     case 'bio-para-instagram':
       return (
         <div className="sample-profile">
@@ -453,7 +475,7 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
     <>
       <section id={brand.anchors.projects} suppressHydrationWarning>
         <div className="lab-row lab-controls">
-          <h2>Biblioteca de projetos</h2>
+          <h2>{featured && results.some(x=>x.featured) ? 'Projetos em destaque' : 'Biblioteca de projetos'}</h2>
           <div className="lab-search">
             <svg
               width="19"
@@ -515,7 +537,6 @@ export function CatalogSection({ items, pro }: { items: LabItem[]; pro: LabItem 
         )}
         {featured && results.some((x) => x.featured) && (
           <>
-            <h3 className="collection-heading">Em destaque</h3>
             <div className="lab-grid">{results.filter((x) => x.featured).map(render)}</div>
             {results.some((x) => !x.featured) && (
               <h3 className="collection-heading">Mais ferramentas</h3>

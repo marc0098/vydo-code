@@ -23,7 +23,7 @@ export function BioEditor({links}:{links:BioLink[]}) {
       mark(false)
       startTransition(()=>submit(data))
     }}>
-      <h1>Link da bio</h1>
+      <div className="admin-page-header"><h1 className="admin-page-title">Link da bio</h1></div>
       <p>Use <strong>vydocode.com.br/bio</strong> no Instagram. Fora do aplicativo, o visitante vai para a página inicial.</p>
       <fieldset disabled={pending}>
         {draft.map(({id,title,href,enabled,badge},index)=>

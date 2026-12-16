@@ -1,6 +1,7 @@
 import { projectPath } from '@/data/catalog'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Footer } from '@/components/Footer'
@@ -62,9 +63,10 @@ export default async function LabProductPage({ params }: ProductPageProps) {
 
       <header className="product-topbar">
         <VydoLogo />
-        <Link href={backHref} className="product-back-link">
-          ← Voltar para o Lab
-        </Link>
+        <div className="hero-header-actions">
+          <ThemeToggle />
+          <Link href={backHref} className="product-back-link">← Voltar</Link>
+        </div>
       </header>
 
       <section className="product-shell">

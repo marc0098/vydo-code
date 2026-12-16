@@ -1,3 +1,4 @@
+import { ThemeToggle } from '@/components/ThemeToggle'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { LoginForm } from '@/components/admin/LoginForm'
@@ -21,13 +22,12 @@ export default async function AdminLoginPage() {
       <div className="admin-login-card">
         <div className="admin-login-top">
           <VydoLogo />
-          <span className="admin-badge">ADMIN</span>
+          <ThemeToggle />
         </div>
 
-        <h1 className="admin-login-title">Acesso Administrativo</h1>
+        <h1 className="admin-login-title">Acesso ao Lab</h1>
         <p className="admin-login-subtitle">
-          Entre para visualizar métricas do Vydo Code Lab e gerenciar sistemas,
-          skills e prompts.
+          Entre no painel administrativo para acompanhar as métricas e gerenciar os projetos.
         </p>
 
         <LoginForm />

@@ -150,7 +150,7 @@ export default async function VydoFlowPage() {
         <div className="hero-header-actions">
           <ThemeToggle />
           <Link href="/#pro" className="product-back-link">
-            ← Voltar para o Lab
+            ← Voltar
           </Link>
         </div>
       </header>
@@ -165,7 +165,7 @@ export default async function VydoFlowPage() {
             </div>
 
             <h1 className="product-title vf-title">
-              Seu WhatsApp comercial, com IA e operação em um só lugar.
+              Seu atendimento no WhatsApp com IA.
             </h1>
 
             <p className="product-description vf-lead">

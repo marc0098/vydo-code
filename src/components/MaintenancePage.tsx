@@ -3,18 +3,19 @@
 import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { ThreeBackdrop } from './ThreeBackdrop'
+import { ThemeToggle } from './ThemeToggle'
 import { VydoLogo } from './VydoLogo'
 
 gsap.registerPlugin(useGSAP)
 
-const WAVE_WORD = 'experiência'
+const WAVE_WORD = 'laboratório.'
 
 export function MaintenancePage() {
   const pageRef = useRef<HTMLElement>(null)
 
   useGSAP(
     () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       gsap.from('[data-maint-reveal]', {
         y: 22,
         opacity: 0,
@@ -91,12 +92,12 @@ export function MaintenancePage() {
 
   return (
     <main className="vydo-maint-shell" ref={pageRef}>
-      <ThreeBackdrop />
       <div className="vydo-maint-bg" aria-hidden="true" />
 
       <div className="vydo-maint-container">
         <header className="vydo-maint-topbar" data-maint-reveal>
           <VydoLogo />
+          <ThemeToggle />
           <div className="vydo-maint-status">
             <span className="vydo-maint-status-dot" />
             <span>Em manutenção</span>
@@ -132,7 +133,7 @@ export function MaintenancePage() {
             className="vydo-maint-title"
             data-maint-reveal
           >
-            Estamos aprimorando sua{' '}
+            Ajustando o{' '}
             <span className="vydo-maint-wave" aria-label={WAVE_WORD}>
               {WAVE_WORD.split('').map((char, idx) => (
                 <span
@@ -147,8 +148,7 @@ export function MaintenancePage() {
           </h1>
 
           <p className="vydo-maint-subtitle" data-maint-reveal>
-            Por favor, volte em breve. Estamos atualizando recursos e conteúdos do
-            Vydo Code Lab para entregar uma navegação ainda melhor.
+            O Lab está em manutenção. Estou preparando as próximas ferramentas. Volte daqui a pouco.
           </p>
         </section>
 

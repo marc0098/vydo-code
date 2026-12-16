@@ -1,3 +1,4 @@
+import { LabScene } from '@/components/LabScene'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Footer, FollowCreator } from '@/components/Footer'
@@ -38,7 +39,7 @@ export default async function CriadorDeSitesPage() {
           <ThemeToggle />
           <Link href="/#gratuitos" className="product-back-link">
             <ArrowLeftIcon size={16} />
-            <span>Voltar para o Lab</span>
+            <span>Voltar</span>
           </Link>
         </div>
       </header>
@@ -47,7 +48,8 @@ export default async function CriadorDeSitesPage() {
         className="product-shell"
         style={{ maxWidth: 1280, paddingTop: 12 }}
       >
-        <div className="product-hero" style={{ marginBottom: 20 }}>
+        <div className="product-hero lab-mast">
+          <LabScene scene="sites" />
           <div className="course-badges">
             <span className="tier-badge tier-badge--free">Grátis</span>
             <span className="category-chip" style={{ gap: 6 }}>
@@ -57,11 +59,10 @@ export default async function CriadorDeSitesPage() {
             <span className="course-level">Sem cadastro • Funciona no celular</span>
           </div>
           <h1 className="product-title" style={{ marginTop: 12 }}>
-            Crie seu site grátis em minutos
+            Crie seu site grátis.
           </h1>
           <p className="product-description">
-            Escolha um modelo pronto, escreva sobre o seu negócio, troque cores
-            e fotos e baixe tudo pronto para publicar — sem termos técnicos.
+            Escolha um modelo, adicione suas fotos e textos e baixe o site pronto para publicar.
           </p>
         </div>
 

@@ -56,3 +56,16 @@
 }
 @keyframes bio-arrive{from{transform:translate(85%,-60%) rotate(43deg)}to{transform:rotate(15deg)}}
 @keyframes bio-open{from{opacity:0;transform:translate(-50%,22px)}}
+
+.bio-wrap .bio-banner{
+  background:linear-gradient(95deg,color-mix(in srgb,var(--lab-tint) 98%,transparent) 10%,color-mix(in srgb,var(--lab-tint) 38%,transparent)),var(--lab-desk) center/cover;
+  color:var(--ink);box-shadow:var(--lab-shadow);border:1px solid var(--line)
+}
+.bio-wrap .bio-banner:before,.bio-wrap .bio-banner:after{content:none}
+.bio-wrap .bio-banner h1{font-size:8.6cqw;color:inherit;letter-spacing:-.05em;text-shadow:0 1px 6px var(--lab-tint)}
+.bio-wrap .bio-banner button{width:21%;top:auto;bottom:7%;right:2%;transform:none}
+.bio-banner button img{width:100%;height:auto;display:block}
+[data-theme=dark] .bio-banner button img{filter:brightness(1.2) drop-shadow(0 2px 7px #884dff)}
+.bio-banner button[aria-pressed=true] img{transform:rotate(9deg)}
+.bio-wrap .bio-joke{top:19%;right:3%;font-size:clamp(11px,3.5cqw,14px);pointer-events:none}
+@media(max-width:400px){.bio-wrap .bio-joke{top:29%}}

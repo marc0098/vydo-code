@@ -1,5 +1,6 @@
 'use client'
 
+import { LabScene } from '@/components/LabScene'
 import { useMemo, useState } from 'react'
 import { brand } from '@/data/catalog'
 
@@ -27,7 +28,12 @@ export function UGCStudio() {
   }, [audience, kind, product, proof])
 
   return <section className="ugc-studio">
-    <div className="ugc-hero"><p className="devs-kicker">Vydo Code Lab · UGC Studio</p><h1>Não é um gerador de frases.<br /><span>É um plano para gravar.</span></h1><p>Use os 100 prompts como ponto de partida e transforme o seu produto em uma história que alguém consegue filmar hoje.</p></div>
+    <div className="ugc-hero lab-mast">
+      <LabScene scene="ugc" />
+      <p className="devs-kicker">UGC Studio</p>
+      <h1>Da ideia ao roteiro.</h1>
+      <p>Conte o que você quer divulgar e receba um plano de gravação com gancho, cenas e chamada final.</p>
+    </div>
     <div className="ugc-layout">
       <form className="ugc-form" onSubmit={(event) => { event.preventDefault(); setGenerated(true) }}>
         <label>O que você vai divulgar?<select value={kind} onChange={(e) => setKind(e.target.value as keyof typeof presets)}>{Object.entries(presets).map(([value, item]) => <option value={value} key={value}>{item.label}</option>)}</select></label>

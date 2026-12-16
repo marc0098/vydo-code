@@ -1,3 +1,4 @@
+import { AdminNavLink } from '@/components/admin/AdminNavLink'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { logoutAdminAction } from '@/app/admin/actions'
@@ -40,19 +41,19 @@ export default async function AdminProtectedLayout({
           </div>
 
           <nav className="admin-nav" aria-label="Navegação do painel">
-            <Link href="/admin" className="admin-nav-link">
+            <AdminNavLink href="/admin">
               <ChartMetricsIcon size={16} />
               <span>Métricas</span>
-            </Link>
-            <Link href="/admin/conteudos" className="admin-nav-link">
+            </AdminNavLink>
+            <AdminNavLink href="/admin/conteudos">
               <FolderContentIcon size={16} />
               <span>Conteúdos</span>
-            </Link>
-            <Link href="/admin/bio" className="admin-nav-link">
+            </AdminNavLink>
+            <AdminNavLink href="/admin/bio">
               <ExternalLinkIcon size={16} />
               <span>Link da bio</span>
-            </Link>
-            <Link href="/admin/clientes" className="admin-nav-link">
+            </AdminNavLink>
+            <AdminNavLink href="/admin/clientes">
               <UsersTeamIcon size={16} />
               <span>Clientes CRM</span>
               {pendingClients > 0 && (
@@ -60,12 +61,12 @@ export default async function AdminProtectedLayout({
                   {pendingClients}
                 </span>
               )}
-            </Link>
-            <Link href="/admin/sites" className="admin-nav-link">
+            </AdminNavLink>
+            <AdminNavLink href="/admin/sites">
               <CloudServerIcon size={16} />
               <span>Sites Nuvem</span>
-            </Link>
-            <Link href="/admin/manutencao" className="admin-nav-link">
+            </AdminNavLink>
+            <AdminNavLink href="/admin/manutencao">
               <WrenchMaintenanceIcon size={16} />
               <span>Manutenção</span>
               {maintenanceActive && (
@@ -74,15 +75,15 @@ export default async function AdminProtectedLayout({
                   aria-label="Modo manutenção ativo"
                 />
               )}
-            </Link>
-            <Link href="/admin/seguranca" className="admin-nav-link">
+            </AdminNavLink>
+            <AdminNavLink href="/admin/seguranca">
               <ShieldTotpIcon size={16} />
               <span>Segurança 2FA</span>
-            </Link>
-            <Link href="/admin/conteudos/novo" className="admin-nav-link admin-nav-link--cta">
+            </AdminNavLink>
+            <AdminNavLink href="/admin/conteudos/novo">
               <PlusCircleIcon size={16} />
               <span>Novo Conteúdo</span>
-            </Link>
+            </AdminNavLink>
           </nav>
 
           <div className="admin-user-actions">

@@ -900,3 +900,15 @@ html, body {
     min-height: 44px;
   }
 }
+
+/* Vydo 3.0 — editor only */
+@font-face{font-family:Jakarta;src:url('/fonts/jakarta.woff2');font-weight:400 800;font-display:swap}
+:root{--brand:#5745d8;--marker:#d4fc45}
+[data-theme=dark]{--brand:#aea3ff}
+.barra{background:linear-gradient(105deg,#111424,#242044);box-shadow:0 4px 22px #23145512}
+.barra-titulo,.grupo-titulo h2{font-family:Jakarta,sans-serif;font-weight:800;letter-spacing:-.035em}
+.barra .ponto-ao-vivo{background:var(--marker);box-shadow:0 0 0 4px #d4fc4522}
+.grupo-titulo>span{background:var(--ink);color:var(--paper);border:none;border-radius:8px}
+.campo :is(input:not([type=color],[type=range],[type=checkbox],[type=radio]),select,textarea){border-radius:12px;background:var(--surface-soft,var(--chalk));border:1px solid var(--line);color:var(--ink)}
+.campo :is(input,select,textarea):focus{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:600px){.campo :is(input,textarea,select){font-size:16px}}
