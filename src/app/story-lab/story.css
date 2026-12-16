@@ -143,3 +143,36 @@
 @media(max-width:850px) and (orientation:landscape){
  .sl aside[data-keyboard] .sl-work{grid-template-rows:minmax(0,1fr)}
 }
+
+/* Story Lab Pro */
+.lab .sl-title sup{display:inline-block;vertical-align:top;margin-top:.4em;font:800 14px Jakarta,sans-serif;letter-spacing:0;border-radius:10px;padding:5px 9px;background:#d4fc45;color:#121524}
+.sl .sl-projects{width:auto;margin-bottom:14px;color:var(--lab-accent);background:var(--bg-card)}
+.sl .sl-stage canvas{background:repeating-conic-gradient(#b5b4ba 0 25%,#dfdfe6 0 50%) 50%/20px 20px}
+.sl .sl-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px;gap:1px;background:var(--bg-card)}
+.sl .sl-tabs button{font:650 clamp(11px,3.35vw,14px) Tight,sans-serif;padding:0;border:0;min-height:42px;min-width:0;width:100%;background:transparent}
+.sl .sl-tabs button[aria-pressed=true]{background:#5745d8;color:white}
+.sl .sl-options .sl-section{display:none}
+.sl .sl-options[data-tab="Pro"] .sl-pro,.sl .sl-options[data-tab="Camadas"] .sl-layers,.sl .sl-options[data-tab="Salvar"] .sl-export,.sl .sl-options[data-tab="Foto"] .sl-photo,.sl .sl-options[data-tab="Texto"] .sl-text,.sl .sl-options[data-tab="Traço"] .sl-trace{display:grid}
+.sl .sl-pro details,.sl .sl-layers details{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.sl :is(.sl-pro,.sl-layers) summary{font-weight:700;line-height:1.6;color:var(--ink)}
+.sl .sl-pro details>*+*{margin-top:10px;display:block;overflow-wrap:anywhere}
+.sl .sl-pro details .pro-file{display:grid;grid-template-columns:20px minmax(0,1fr) 38px;gap:6px;align-items:center}
+.sl .pro-file input{accent-color:#5745d8;height:20px}
+.sl .sl-pro .pro-file button{padding:6px;overflow-wrap:anywhere}
+.sl .sl-pro details .pro-palette,.sl .pro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sl .pro-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.sl .pro-grid button{display:grid;place-items:center;padding:4px;font-size:12px}
+.sl .pro-grid svg{color:var(--lab-accent)}
+.sl .sl-options small{line-height:1.45;overflow-wrap:anywhere}
+.sl .sl-colors{flex-wrap:wrap}
+.sl .sl-photo button[aria-pressed=true]{background:var(--action);color:var(--action-ink)}
+@media(min-width:851px){
+ .sl .sl-tabs{position:sticky;top:0;z-index:1;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+ .sl .sl-tabs button{font-size:13px}
+ .sl .sl-panel{min-width:0}
+}
+@media(max-width:440px){
+ .lab .sl-title sup{font-size:11px;padding:4px 6px}
+ .lab main.sl .sl-title h1{font-size:clamp(38px,12vw,54px)}
+ .sl .sl-tabs{grid-template-columns: .9fr 1.45fr .8fr .9fr .7fr 1fr}
+}

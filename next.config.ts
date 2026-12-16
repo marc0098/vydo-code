@@ -74,7 +74,14 @@ const nextConfig: NextConfig = {
       {
         source: '/story-lab',
         headers: SECURITY_HEADERS.map(header => header.key === 'Content-Security-Policy'
-          ? {...header, value: header.value.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")}
+          ? {
+              ...header,
+              value: header.value
+                .replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
+                .replace("font-src 'self' data:", "font-src 'self' data: blob:")
+                .replace("connect-src 'self'", "connect-src 'self' blob:")
+                .replace("media-src 'self'", "media-src 'self' blob:"),
+            }
           : header),
       },
       {

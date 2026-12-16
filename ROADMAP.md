@@ -1,5 +1,15 @@
 # Vydo Code Lab
 
+## Story Lab Pro — primeira entrega local
+
+- [x] Kits com fonte, logo, assinatura e paleta. O navegador armazena os projetos, kits e imagens em IndexedDB. Limpar os dados do site apaga os arquivos locais.
+- [x] Dez enfeites vetoriais com edição por toque. Remoção de uma área de cor conectada por toque, tolerância, máscara pelo traço e borda automática. Ajustar o enquadramento antes de recortar.
+- [x] Story, Feed e quadrado com encaixe da arte inteira. ZIP de até 12 versões salvas, quatro animações de lettering e vídeo de 4 segundos via MediaRecorder.
+- [x] Link de modelo com texto e ajustes, sem arquivos pessoais. Sugestão para curadoria via WhatsApp.
+- [x] TypeScript, Chrome em 390 e 1366 px, teste local de camada e projeto. Testes isolados de restauração, transparência, ZIP, vídeo WebM e link de modelo.
+- [ ] Validar MP4 em dispositivos compatíveis e downloads no Instagram Android e iOS. Rodar build antes do deploy.
+- [ ] Etapas futuras possíveis: galeria pública moderada, sincronização de projetos e segmentação automática de objetos complexos.
+
 ## 3.0 — Ferramentas, bio e administração
 
 - [x] Falas do mascote por tema, incluindo resposta antes da hidratação.

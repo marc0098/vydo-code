@@ -1,4 +1,5 @@
 'use client'
+import { blankKit, decorations, surface, cutPhoto, formatFrame, png, db, download, motions, composite, record, type Cut, type Ornament, type Kit } from './pro'
 import { LabScene } from '@/components/LabScene'
 import {detectHand,smooth,type Point} from './hand'
 import { useMemo, useEffect, useRef, useState } from 'react'
@@ -147,6 +148,176 @@ export function Studio(){
   const points=useRef<Point[]>([])
   const fingers=useRef(new Map<number,Point>())
   const gesture=useRef<{key:string,base:Pose,start:ReturnType<typeof contact>}|null>(null)
+  const [kit,setKit]=useState(blankKit)
+  const [face,setFace]=useState('')
+  const [logo,setLogo]=useState<HTMLImageElement>()
+  const [extras,setExtras]=useState<Ornament[]>([])
+  const [cut,setCut]=useState<Cut>()
+  const [pick,setPick]=useState(false)
+  const [edge,setEdge]=useState(8)
+  const [stroke,setStroke]=useState('#ffffff')
+  const [format,setFormat]=useState(1920)
+  const [motion,setMotion]=useState(motions[0])
+  const [project,setProject]=useState('')
+  const [library,setLibrary]=useState<string[]>([])
+  const [batch,setBatch]=useState<string[]>([])
+  const [notice,tell]=useState('')
+  const [working,work]=useState(false)
+  const savedTrace=useRef<{bg:string;id:string;trace:string}|null>(null)
+  const still=useRef<{base:HTMLCanvasElement;letters:HTMLCanvasElement}|null>(null)
+  const buffers=useRef<typeof still.current>(null)
+  const animation=useRef(0)
+  const [shared,setShared]=useState(false)
+  const [signatureY,setSignatureY]=useState(92)
+  const [logoWidth,setLogoWidth]=useState(140)
+  async function refresh(){setLibrary(await db<string[]>('*'))}
+  useEffect(()=>{
+    refresh().catch(()=>tell('Armazenamento local indisponível neste navegador.'))
+    return ()=>cancelAnimationFrame(animation.current)
+  },[])
+  useEffect(()=>{
+    setFace('')
+    if(!kit.font)return
+    let alive=true
+    const url=URL.createObjectURL(kit.font)
+    const font=new FontFace('VydoCustom','url('+url+')')
+    font.load().then(()=>{
+      if(alive){document.fonts.add(font);setFace('VydoCustom')}
+    }).catch(()=>{if(alive)tell('Fonte inválida. Escolha outro arquivo.')})
+    return ()=>{alive=false;URL.revokeObjectURL(url);document.fonts.delete(font)}
+  },[kit.font])
+  useEffect(()=>{
+    setLogo(undefined)
+    if(!kit.logo)return
+    const img=new Image()
+    img.onload=()=>setLogo(img)
+    img.onerror=()=>tell('Logo inválido.')
+    img.src=URL.createObjectURL(kit.logo)
+    return ()=>{img.onload=img.onerror=null;URL.revokeObjectURL(img.src)}
+  },[kit.logo])
+  function brandArt(c:CanvasRenderingContext2D){
+    if(logo){
+      const h=logoWidth*logo.height/logo.width
+      c.drawImage(logo,540-logoWidth/2,signatureY*19.2-Math.min(260,h)-48,logoWidth,Math.min(260,h))
+    }
+    c.fillStyle=kit.palette[0];c.textAlign='center'
+    c.font='600 38px Jakarta';c.fillText(kit.signature,540,signatureY*19.2,960)
+  }
+  function lettering(c:CanvasRenderingContext2D){
+    if(!face)return draw(c,name,style,ink)
+    const lines=name.split('|')
+    c.save();c.font='140px '+face;c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink
+    const step=Math.min(158,650/lines.length)
+    c.font=step*.9+'px '+face
+    lines.forEach((line,i)=>c.fillText(line,500,350+(i-(lines.length-1)/2)*step,960))
+    c.restore()
+  }
+  async function run(task:()=>Promise<void>){
+    if(working)return
+    work(true);tell('')
+    try{await task()}catch{tell('Não foi possível concluir. Confira o espaço e a compatibilidade do navegador.')}
+    finally{work(false)}
+  }
+  function snapshot(){
+    return {id:item.id,name,style,ink,pos,size,shade,changes,removed,extras,crop,trace,cut,edge,stroke,format,motion,kit,signatureY,logoWidth}
+  }
+  type Saved=ReturnType<typeof snapshot>&{source:string|Blob;png:Blob}
+  async function saveProject(){
+    if(!photo||!frame.current)return
+    const label=project.trim()||name.replaceAll('|',' ').slice(0,50)||'Meu Story'
+    const key='p:'+label
+    if(library.includes(key)&&!confirm('Substituir o projeto “'+label+'”?'))return
+    const state=snapshot()
+    const picture=png(formatFrame(frame.current,format,!!cut))
+    const source=bg.startsWith('blob:')?await (await fetch(bg)).blob():bg
+    await db(key,{...state,source,png:await picture})
+    setProject(label);await refresh();tell('Projeto salvo neste navegador.')
+  }
+  async function loadProject(key:string){
+    const s=await db<Saved>(key)
+    const model=stickers.find(v=>v.id===s.id)
+    if(!model)throw Error()
+    const source=typeof s.source==='string'?s.source:URL.createObjectURL(s.source)
+    useBackground(source)
+    if(typeof s.source!=='string')upload.current=source
+    savedTrace.current=source!==bg||s.id!==item.id?{bg:source,id:s.id,trace:s.trace}:null
+    choose(model);edit(s.name);design(s.style);tint(s.ink);move(s.pos);resize(s.size);dim(s.shade)
+    change(s.changes);setRemoved(s.removed);setExtras(s.extras);setCrop(s.crop);setTrace(s.trace)
+    setCut(s.cut);setEdge(s.edge);setStroke(s.stroke);setFormat(s.format);setMotion(s.motion)
+    setKit(s.kit);setSignatureY(s.signatureY);setLogoWidth(s.logoWidth)
+    setProject(key.slice(2));personalize(false);select('title');open(true);setTab('Texto')
+  }
+  async function zip(){
+    const {zipSync}=await import('fflate')
+    const files:Record<string,Uint8Array>={}
+    for(const [i,key] of batch.entries()){
+      const s=await db<Saved>(key)
+      files[(i+1)+'-'+key.slice(2).replace(/[^a-zA-Z0-9_-]/g,'_')+'.png']=new Uint8Array(await s.png.arrayBuffer())
+    }
+    download(new Blob([new Uint8Array(zipSync(files,{level:0}))],{type:'application/zip'}),'vydo-projetos.zip')
+    tell('ZIP gerado com as versões salvas.')
+  }
+  async function animate(video:boolean){
+    const layers=still.current
+    if(!frame.current||!layers)return
+    const canvas=frame.current
+    cancelAnimationFrame(animation.current)
+    if(video){
+      const out=surface(1080,format),stage=surface(),ctx=out.getContext('2d')!
+      const backdrop=formatFrame(layers.base,format,!!cut)
+      const w=format*9/16
+      tell('Gravando 4 segundos. Mantenha esta aba aberta.')
+      await record(out,t=>{
+        composite(stage.getContext('2d')!,layers.base,layers.letters,motion,t,x*10.8,y*19.2)
+        ctx.fillStyle='#10121b';ctx.fillRect(0,0,1080,format)
+        if(format!==1920&&!cut)ctx.drawImage(backdrop,0,0)
+        ctx.drawImage(stage,(1080-w)/2,0,w,format)
+      })
+      tell('Vídeo gerado. Confira os downloads.')
+    }else{
+      const start=performance.now()
+      function render(){
+        const t=Math.min(1,(performance.now()-start)/4000)
+        composite(canvas.getContext('2d')!,layers!.base,layers!.letters,motion,t,x*10.8,y*19.2)
+        if(t<1)animation.current=requestAnimationFrame(render)
+      }
+      render()
+    }
+  }
+  // Shared links carry only a validated layout, never local files or personal branding.
+  function templateURL(){
+    const data={id:item.id,name,ink,style,x,y,size,shade,extras,changes,removed}
+    return location.origin+'/story-lab#modelo='+encodeURIComponent(JSON.stringify(data))
+  }
+  useEffect(()=>{
+    function receive(){
+      if(!location.hash.startsWith('#modelo='))return
+      try{
+        const data=JSON.parse(decodeURIComponent(location.hash.slice(8)))
+        const model=stickers.find(s=>s.id===data.id)
+        const color=(v:unknown)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)
+        if(!model||typeof data.name!=='string'||data.name.length>200||data.name.split('|').length>8||!color(data.ink)||
+          !Number.isInteger(data.style)||!designs[data.style]||(data.style>=firstCover)!==(model.design>=firstCover)||
+          ![data.x,data.y,data.size,data.shade].every(Number.isFinite)||!Array.isArray(data.extras)||data.extras.length>24||
+          !data.extras.every((v:unknown)=>typeof v==='string'&&Object.prototype.hasOwnProperty.call(decorations,v)))throw Error()
+        const safe:Record<string,Adjust>={}
+        const valid=(k:string)=>/^(title|frame|detail\d{1,3}|extra\d{1,2})$/.test(k)
+        for(const [key,v] of Object.entries(data.changes as Record<string,Adjust>)){
+          if(!valid(key)||![v.dx,v.dy,v.angle,v.zoom,v.weight].every(Number.isFinite))continue
+          safe[key]={dx:clamp(v.dx,-1080,1080),dy:clamp(v.dy,-1920,1920),angle:clamp(v.angle,-180,180),
+            zoom:clamp(v.zoom,15,250),flip:!!v.flip,hide:!!v.hide,color:color(v.color)?v.color:'',weight:clamp(v.weight,0,30)}
+        }
+        if(!Array.isArray(data.removed))throw Error()
+        useBackground(photos[model.photo]);choose(model);edit(data.name);tint(data.ink);design(data.style)
+        move({x:clamp(data.x,0,100),y:clamp(data.y,0,100)});resize(clamp(data.size,20,160));dim(clamp(data.shade,0,85))
+        change(safe);setRemoved(data.removed.filter((k:unknown)=>typeof k==='string'&&valid(k)));setExtras(data.extras)
+        setProject('');setKit(blankKit);setShared(true);open(true);setTab('Foto')
+      }catch{tell('Link de modelo inválido.');setTab('Pro');open(true)}
+    }
+    receive();window.addEventListener('hashchange',receive)
+    return ()=>window.removeEventListener('hashchange',receive)
+  },[])
+
   const hasFrame=[19,31].includes(item.photo)
   const layers=useMemo(()=>{
     const paths=parts(item.photo)
@@ -156,11 +327,12 @@ export function Studio(){
       else paths.unshift(outline)
     }
     let count=0
-    return paths.map((p,i)=>{
+    const pathsWithKeys=paths.map((p,i)=>{
       const frame=i===0&&(hasFrame||trace)
       return {...p,key:frame?'frame':'detail'+(++count),label:frame?'Contorno':'Detalhe '+count}
     })
-  },[item.photo,trace,hasFrame])
+    return [...pathsWithKeys,...extras.map((label,i)=>({key:'extra'+i,label:label+' '+(i+1),d:decorations[label],color:'#ffffff',width:12,dash:[]}))]
+  },[item.photo,trace,hasFrame,extras])
   const choices=[{key:'title',label:'Lettering'},...layers].filter(l=>!removed.includes(l.key))
   const noTitle=removed.includes('title')
   function removeLayer(){
@@ -180,7 +352,7 @@ export function Studio(){
       URL.revokeObjectURL(upload.current)
       upload.current=''
     }
-    background(src);setCrop(initialCrop);say('');show('')
+    savedTrace.current=null;setCut(undefined);setPick(false);background(src);setCrop(initialCrop);say('');show('')
   }
   function restorePhoto(){
     personalize(false)
@@ -194,7 +366,7 @@ export function Studio(){
     change(prev=>({...prev,[selected]:{...(prev[selected]??identity),...patch}}))
   }
   function cancel(){
-    request.current++
+    setPick(false);request.current++
     pending(false);drawMode(false);status('')
   }
   async function auto(image:HTMLImageElement){
@@ -216,6 +388,10 @@ export function Studio(){
     }
   }
   useEffect(()=>{
+    if(savedTrace.current?.bg===bg&&savedTrace.current.id===item.id){
+      if(photo){setTrace(savedTrace.current.trace);savedTrace.current=null}
+      return
+    }
     cancel();setTrace('');select(noTitle?choices.find(l=>l.key!=='frame')?.key??'':'title')
     if(photo&&bg.startsWith('blob:')&&item.group==='Manicure'&&!removed.includes('frame'))void auto(photo)
     return ()=>{request.current++}
@@ -225,7 +401,10 @@ export function Studio(){
   const x=clamp(pos.x,0,100),y=clamp(pos.y,0,100)
   useEffect(()=>{
     show('')
-    const c=frame.current!.getContext('2d')!
+    cancelAnimationFrame(animation.current)
+    still.current=null
+    const canvas=frame.current!
+    let c=canvas.getContext('2d')!
     c.clearRect(0,0,1080,1920)
     if(!photo)return
     const view=cropPhoto(photo,crop)
@@ -234,8 +413,11 @@ export function Studio(){
     c.rotate(view.angle*Math.PI/180)
     c.drawImage(photo,-view.width/2,-view.height/2,view.width,view.height)
     c.restore()
+    c.globalCompositeOperation='source-atop'
     c.fillStyle='rgba(0,0,0,'+shade/100+')'
     c.fillRect(0,0,1080,1920)
+    c.globalCompositeOperation='source-over'
+    if(cut)cutPhoto(c,cut,edge,stroke)
     c.save()
     c.lineCap='round'
     c.lineJoin='round'
@@ -258,8 +440,16 @@ export function Studio(){
       c.restore()
     }
     c.restore()
+    brandArt(c)
+    if(noTitle)return
+    const base=buffers.current?.base??surface(),letters=buffers.current?.letters??surface()
+    buffers.current={base,letters}
+    base.getContext("2d")!.clearRect(0,0,1080,1920)
+    letters.getContext("2d")!.clearRect(0,0,1080,1920)
+    base.getContext('2d')!.drawImage(canvas,0,0)
+    still.current={base,letters}
+    c=letters.getContext('2d')!
     c.save()
-    if(noTitle){c.restore();return}
     c.translate(x*10.8,y*19.2)
     c.rotate(title.angle*Math.PI/180)
     c.scale(title.flip?-1:1,1)
@@ -270,16 +460,17 @@ export function Studio(){
       c.shadowBlur=14
       c.shadowOffsetY=4
     }
-    draw(c,name,style,ink)
+    lettering(c)
     c.restore()
-  },[photo,bg,crop,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
+    canvas.getContext('2d')!.drawImage(letters,0,0)
+  },[kit,logo,signatureY,logoWidth,face,cut,edge,stroke,photo,bg,crop,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
   function exportArt(mode:'story'|'sticker'|'copy'|'share'){
     setTab('Salvar')
     const story=mode==='story'||mode==='share'
-    const canvas=story?frame.current!:document.createElement('canvas')
+    const canvas=story?formatFrame(frame.current!,format,!!cut):document.createElement('canvas')
     if(!story){
       canvas.width=1000;canvas.height=700
-      draw(canvas.getContext('2d')!,name,style,ink)
+      lettering(canvas.getContext('2d')!)
     }
     const fileName=story?'vydo-story.png':'vydo-figurinha.png'
     const data=canvas.toDataURL()
@@ -393,6 +584,7 @@ export function Studio(){
     if(!photo||e.button!==0||fingers.current.size>=(drawing?1:2))return
     e.currentTarget.setPointerCapture(e.pointerId)
     const p=locate(e)
+    if(pick){setCut({...p,tolerance:36});setPick(false);return}
     fingers.current.set(e.pointerId,p)
     if(drawing){points.current=[p];return}
     if(busy)cancel()
@@ -419,7 +611,7 @@ export function Studio(){
     const cx=now.x+dx*Math.cos(turn)-dy*Math.sin(turn)
     const cy=now.y+dx*Math.sin(turn)+dy*Math.cos(turn)
     if(key==='photo'){
-      setCrop(cropPhoto(photo,{x:cx,y:cy,scale,angle}))
+      setCut(undefined);setCrop(cropPhoto(photo,{x:cx,y:cy,scale,angle}))
     }else if(key==='title'){
       move({x:clamp(cx/10.8,0,100),y:clamp(cy/19.2,0,100)})
       resize(Math.round(scale))
@@ -445,7 +637,7 @@ export function Studio(){
             const label=s.name.replaceAll('|',' '),saved=favorites.includes(s.id)
             return <div key={s.id} className="sl-piece">
               <button aria-label={'Editar '+label} aria-pressed={item.id===s.id} onClick={()=>{
-                cancel();setRemoved([]);setTab('Texto');select('title');change({});choose(s);edit(s.name);design(s.design);tint(s.color);say('');show('');open(true)
+                cancel();setProject('');setShared(false);setExtras([]);setRemoved([]);setTab('Texto');select('title');change({});choose(s);edit(s.name);design(s.design);tint(s.color);say('');show('');open(true)
                 setPhotoLimit(30)
                 if(!custom)useBackground(photos[s.photo])
                 move({x:50,y:s.y});resize(94);dim(28)
@@ -466,7 +658,8 @@ export function Studio(){
         </div>
   ),[visible,ready,item.id,favorites,custom])
   return <main className="sl">
-    <div className="sl-title lab-mast"><LabScene scene="stories"/><h1>Story Lab</h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
+    <div className="sl-title lab-mast"><LabScene scene="stories"/><h1>Story Lab <sup>Pro</sup></h1><p>{stickers.length} figurinhas para seus Stories. Escolha uma foto e edite cada detalhe.</p></div>
+    <button className="sl-projects" disabled={!ready} onClick={()=>{open(true);setTab("Pro")}}>Meus projetos e kits de marca</button>
     <div className="sl-layout">
       <div>
         <div className="sl-styles" role="group" aria-label="Estilo de figurinha">
@@ -486,23 +679,88 @@ export function Studio(){
         <div className="sl-head">
           <button className="sl-back" onClick={()=>{open(false);cancel();if(!custom)useBackground(photos[item.photo])}}>Voltar à galeria</button>
           <button disabled={!removed.length&&!changedPhoto} onClick={undoRemoval}>Desfazer</button>
-          <button className="sl-primary" disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('story')}>Baixar Story</button>
+          <button className="sl-primary" disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('story')}>{format===1920?'Baixar Story':'Baixar Feed'}</button>
         </div>
         <div className="sl-work">
           <div className="sl-stage">
             <canvas ref={frame} width="1080" height="1920" aria-label="Prévia do Story" onPointerDown={press} onPointerMove={place} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}/>
-            <small>{drawing?'Trace a borda com o dedo ou mouse.':'Arraste para mover. Use dois dedos para ampliar ou girar.'}</small>
+            <small>{pick?'Toque na área de fundo que deseja apagar.':drawing?'Trace a borda com o dedo ou mouse.':'Arraste para mover. Use dois dedos para ampliar ou girar.'}</small>
           </div>
           <div className="sl-panel">
             <div className="sl-tabs" role="group" aria-label="Ferramentas">
-              {['Texto','Camadas','Foto','Traço','Salvar'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{
-                if(drawing&&t!=='Traço')cancel()
+              {['Texto','Camadas','Foto','Traço','Pro','Salvar'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{
+                if((drawing&&t!=='Traço')||pick)cancel()
                 if(t==='Texto'&&!noTitle)select('title')
                 setTab(t)
               }}>{t}</button>)}
             </div>
             <div className="sl-options" ref={tray} data-tab={tab}>
+              <div className="sl-section sl-pro">
+                <strong>Story Lab Pro</strong>
+                <small role="status">{notice||'Seus arquivos ficam neste navegador.'}</small>
+                <details open>
+                  <summary>Meus projetos</summary>
+                  <label>Nome do projeto<input maxLength={50} placeholder="Minha criação" value={project} onChange={e=>setProject(e.target.value)}/></label>
+                  <button className="sl-primary" disabled={!photo||!ready||working||busy||drawing} onClick={()=>run(saveProject)}>Salvar projeto</button>
+                  {library.filter(k=>k.startsWith('p:')).map(key=><div key={key} className="pro-file">
+                    <input type="checkbox" aria-label={'Incluir '+key.slice(2)+' no ZIP'} checked={batch.includes(key)} disabled={!batch.includes(key)&&batch.length>=12} onChange={e=>setBatch(e.target.checked?[...batch,key]:batch.filter(k=>k!==key))}/>
+                    <button disabled={working} onClick={()=>run(()=>loadProject(key))}>{key.slice(2)}</button>
+                    <button aria-label={'Excluir '+key.slice(2)} disabled={working} onClick={()=>run(async()=>{
+                      if(!confirm('Excluir “'+key.slice(2)+'” deste dispositivo?'))return
+                      await db(key,null);setBatch(batch.filter(k=>k!==key));await refresh()
+                    })}>×</button>
+                  </div>)}
+                  <button disabled={!batch.length||working} onClick={()=>run(zip)}>Baixar ZIP · {batch.length}/12</button>
+                </details>
+                <details>
+                  <summary>Kit de marca e fontes</summary>
+                  <label>Nome do kit<input maxLength={32} value={kit.label} onChange={e=>setKit({...kit,label:e.target.value})}/></label>
+                  <label>Assinatura<input maxLength={48} placeholder="@sua.marca" value={kit.signature} onChange={e=>setKit({...kit,signature:e.target.value})}/></label>
+                  <label>Posição da marca<input type="range" min={20} max={97} value={signatureY} onChange={e=>setSignatureY(+e.target.value)}/></label>
+                  {(['font','logo'] as const).map(k=><div key={k}>
+                    <label className="sl-upload">{k==='font'?'Fonte · TTF, OTF, WOFF':'Logotipo · PNG, JPG, WebP'}
+                      <input type="file" accept={k==='font'?'.ttf,.otf,.woff,.woff2':'image/png,image/jpeg,image/webp'} onChange={e=>{
+                        const file=e.target.files?.[0];e.target.value=''
+                        if(!file)return
+                        if(file.size>5000000){tell('O limite por arquivo é de 5 MB.');return}
+                        setKit({...kit,[k]:file});tell('')
+                      }}/>
+                    </label>
+                    {kit[k]&&<button onClick={()=>setKit({...kit,[k]:undefined})}>Remover {kit[k]?.name}</button>}
+                  </div>)}
+                  <small>A fonte substitui a composição original por texto simples. Remova para restaurar.</small>
+                  {logo&&<label>Tamanho do logo<input type="range" min={50} max={430} value={logoWidth} onChange={e=>setLogoWidth(+e.target.value)}/></label>}
+                  <label>Paleta · a primeira cor pinta a assinatura</label>
+                  <div className="pro-palette">{kit.palette.map((value,i)=><input key={i} type="color" aria-label={'Cor da marca '+(i+1)} value={value} onChange={e=>setKit({...kit,palette:kit.palette.map((v,j)=>i===j?e.target.value:v)})}/>)}</div>
+                  <button disabled={!kit.label.trim()||working} onClick={()=>run(async()=>{
+                    const key='k:'+kit.label.trim()
+                    if(library.includes(key)&&!confirm('Atualizar este kit?'))return
+                    await db(key,kit);await refresh();tell('Kit e paleta salvos.')
+                  })}>Salvar kit</button>
+                  {library.filter(k=>k.startsWith('k:')).map(key=><div className="pro-file" key={key}>
+                    <button style={{gridColumn:'1/3'}} onClick={()=>run(async()=>{setKit(await db<Kit>(key));tell('Kit aplicado.')})}>{key.slice(2)}</button>
+                    <button aria-label={'Excluir kit '+key.slice(2)} onClick={()=>run(async()=>{if(confirm('Excluir kit salvo?')){await db(key,null);await refresh()}})}>×</button>
+                  </div>)}
+                  <button onClick={()=>setKit(blankKit)}>Retirar marca da arte</button>
+                </details>
+                <details>
+                  <summary>Modelo da comunidade</summary>
+                  <small>Compartilhe o texto, estilo, ajustes e enfeites. O link usa a foto do modelo, sem sua foto, marca, fonte ou recorte. Confira o texto antes de enviar.</small>
+                  <button onClick={()=>run(async()=>{await navigator.clipboard.writeText(templateURL());tell('Link do modelo copiado.')})}>Copiar link do modelo</button>
+                  <button onClick={()=>window.open(brand.whatsapp+'?text='+encodeURIComponent('Quero sugerir este modelo para o Story Lab: '+templateURL()),'_blank','noopener,noreferrer')}>Sugerir via WhatsApp</button>
+                </details>
+              </div>
               <div className="sl-section sl-layers">
+                <details>
+                  <summary>Adicionar elemento</summary>
+                  <div className="pro-grid">{(Object.keys(decorations) as Ornament[]).map(label=>
+                    <button key={label} disabled={extras.length>=24} onClick={()=>{
+                      cancel();setExtras([...extras,label]);select('extra'+extras.length)
+                    }}>
+                      <svg viewBox={label==='Moldura'?'0 0 1080 1920':'220 640 640 640'} width="36" height="36" aria-hidden="true"><path d={decorations[label]} stroke="currentColor" strokeWidth={label==='Moldura'?60:20} fill="none" strokeLinecap="round"/></svg>
+                      {label}
+                    </button>)}</div>
+                </details>
                 <div className="sl-select">
                   <select aria-label="Camada" disabled={!choices.length} value={selected} onChange={e=>{cancel();select(e.target.value)}}>
                     {choices.map(l=><option key={l.key} value={l.key}>{l.label}</option>)}
@@ -527,7 +785,7 @@ export function Studio(){
                 {noTitle?<button onClick={()=>{setRemoved(prev=>prev.filter(k=>k!=='title'));select('title')}}>Restaurar lettering</button>:<>
                   {name.split('|').map((v,i)=><label key={i}>Linha {i+1}<input maxLength={24} value={v} onChange={e=>edit(name.split('|').map((t,j)=>j===i?e.target.value.replaceAll('|',''):t).join('|'))}/></label>)}
             <label>Estilo<select value={style} onChange={e=>design(Number(e.target.value))}>{designs.map((d,i)=>(i>=firstCover)===(item.design>=firstCover)&&<option key={i} value={i}>{d}</option>)}</select></label>
-            <div className="sl-colors">{colors.map(c=><button key={c} aria-label={'Cor '+c} style={{background:c}} aria-pressed={c===ink} onClick={()=>tint(c)}/>)}<input aria-label="Outra cor" type="color" value={ink} onChange={e=>tint(e.target.value)}/></div>
+            <div className="sl-colors">{[...new Set([...kit.palette,...colors])].map(c=><button key={c} aria-label={'Cor '+c} style={{background:c}} aria-pressed={c===ink} onClick={()=>tint(c)}/>)}<input aria-label="Outra cor" type="color" value={ink} onChange={e=>tint(e.target.value)}/></div>
             <label>Tamanho<input type="range" min="20" max="160" value={size} onChange={e=>resize(+e.target.value)}/></label>
                   <details><summary>Posição</summary>
               <label>Horizontal<input type="range" value={x} onChange={e=>move({...pos,x:+e.target.value})}/></label>
@@ -545,8 +803,18 @@ export function Studio(){
               e.target.value=''
             }}/></label>
                 {changedPhoto&&<button onClick={restorePhoto}>Restaurar foto original</button>}
-                <label>Zoom da foto<input type="range" min="100" max="500" value={crop.scale} onChange={e=>setCrop({...crop,scale:+e.target.value})}/></label>
-                <button onClick={()=>setCrop(initialCrop)}>Redefinir enquadramento</button>
+                {shared&&<small>Modelo compartilhado. Escolha uma foto para personalizar.</small>}
+                <button aria-pressed={pick} onClick={()=>{cancel();setPick(!pick)}}>{pick?'Agora toque no fundo da foto':'Remover fundo por toque'}</button>
+                {cut&&'x' in cut&&<label>Tolerância<input type="range" min="3" max="150" value={cut.tolerance} onChange={e=>setCut({...cut,tolerance:+e.target.value})}/></label>}
+                {trace&&<button onClick={()=>setCut({path:trace})}>Recortar pelo contorno desenhado</button>}
+                {cut&&<>
+                  <label>Borda automática<input type="range" min="0" max="32" value={edge} onChange={e=>setEdge(+e.target.value)}/></label>
+                  <label>Cor da borda<input type="color" value={stroke} onChange={e=>setStroke(e.target.value)}/></label>
+                  <button onClick={()=>setCut(undefined)}>Restaurar fundo</button>
+                </>}
+                <small>Ajuste o enquadramento primeiro. Para fundos complexos, desenhe a volta do objeto em Traço.</small>
+                <label>Zoom da foto<input type="range" min="100" max="500" value={crop.scale} onChange={e=>{setCut(undefined);setCrop({...crop,scale:+e.target.value})}}/></label>
+                <button onClick={()=>{setCut(undefined);setCrop(initialCrop)}}>Redefinir enquadramento</button>
                 <label>Escurecer foto<input type="range" value={shade} max="85" onChange={e=>dim(+e.target.value)}/></label>
                 <label className="sl-lock"><input type="checkbox" checked={custom} onChange={e=>personalize(e.target.checked)}/>Manter foto ao trocar</label>
                 <div className="sl-photos" key={item.group}>
@@ -569,6 +837,14 @@ export function Studio(){
             </div>
               </div>
               <div className="sl-section sl-export">
+                <label>Formato<select value={format} onChange={e=>setFormat(+e.target.value)}>
+                  <option value={1920}>Story · 1080 × 1920</option><option value={1350}>Feed · 1080 × 1350</option><option value={1080}>Quadrado · 1080 × 1080</option>
+                </select></label>
+                {format!==1920&&<small>A arte inteira fica centralizada com laterais {cut?'transparentes':'desfocadas'}.</small>}
+                <label>Animação do lettering<select value={motion} onChange={e=>setMotion(e.target.value)}>{motions.map(m=><option key={m}>{m}</option>)}</select></label>
+                <button disabled={!photo||invalid||working} onClick={()=>animate(false)}>Prévia de 4 segundos</button>
+                <button disabled={!photo||invalid||working} onClick={()=>run(()=>animate(true))}>Exportar vídeo · 4 s</button>
+                <small role="status">{notice||'MP4 ou WebM conforme o navegador. Recortes usam fundo escuro no vídeo.'}</small>
                 <button disabled={invalid} onClick={()=>exportArt('copy')}>Copiar figurinha</button>
             <button disabled={invalid} onClick={()=>exportArt('sticker')}>Baixar figurinha PNG</button>
             <button disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('share')}>Compartilhar Story</button>
@@ -582,7 +858,7 @@ export function Studio(){
         </div>
                 <p role="status">{message}</p>
         {fallback&&<div className="sl-save">Se precisar, segure a imagem para salvar.<img src={fallback} alt="Arte pronta para salvar"/></div>}
-        <small>Foto processada neste dispositivo. Story de 1080 × 1920 px.</small>
+        <small>Foto processada neste dispositivo. Saída de 1080 × {format} px.</small>
         <p>Publicou? Marque <a href={brand.instagram}>@marcelo.vydo</a> ou <a href="/ugc-studio">planeje seu vídeo UGC</a>.</p>
               </div>
             </div>
