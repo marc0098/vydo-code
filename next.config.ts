@@ -41,6 +41,7 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   devIndicators: false,
   serverExternalPackages: ['pg'],
   images: {
@@ -83,6 +84,20 @@ const nextConfig: NextConfig = {
                 .replace("media-src 'self'", "media-src 'self' blob:"),
             }
           : header),
+      },
+      {
+        source: '/criador-de-sites/gerador/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, noarchive' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+        ],
+      },
+      {
+        source: '/fonts/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, noarchive' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+        ],
       },
       {
         source: '/planilhas/preview/:path*',

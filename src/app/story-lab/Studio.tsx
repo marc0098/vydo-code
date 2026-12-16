@@ -1,5 +1,6 @@
 'use client'
 import { blankKit, decorations, surface, cutPhoto, formatFrame, png, db, download, motions, composite, record, type Cut, type Ornament, type Kit } from './pro'
+import { isAuthorizedHost } from '@/lib/domain-lock'
 import { sendMetricEvent } from '@/components/MetricsTracker'
 import { flushSync } from 'react-dom'
 import { LabScene } from '@/components/LabScene'
@@ -267,6 +268,7 @@ export function Studio(){
   }
   type Saved=ReturnType<typeof snapshot>&{source:string|Blob;png:Blob}
   async function saveProject(){
+    if(!isAuthorizedHost()){tell('Disponível apenas em vydocode.com.br.');return}
     if(!photo||!frame.current)return
     const label=project.trim()||name.replaceAll('|',' ').slice(0,50)||'Meu Story'
     const key='p:'+label
@@ -293,6 +295,7 @@ export function Studio(){
     setProject(key.slice(2));personalize(false);select('title');open(true);setTab('Texto')
   }
   async function zip(){
+    if(!isAuthorizedHost()){tell('Disponível apenas em vydocode.com.br.');return}
     const {zipSync}=await import('fflate')
     const files:Record<string,Uint8Array>={}
     for(const [i,key] of batch.entries()){
@@ -303,6 +306,7 @@ export function Studio(){
     tell('ZIP gerado com as versões salvas.')
   }
   async function animate(video:boolean){
+    if(!isAuthorizedHost()){tell('Disponível apenas em vydocode.com.br.');return}
     const layers=still.current
     if(!frame.current||!layers)return
     const canvas=frame.current
@@ -533,6 +537,7 @@ export function Studio(){
     canvas.getContext('2d')!.drawImage(letters,0,0)
   },[captions,typeface,kit,logo,signatureY,logoWidth,face,cut,edge,stroke,photo,bg,crop,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
   function exportArt(mode:'story'|'sticker'|'copy'|'share'){
+    if(!isAuthorizedHost()){say('Disponível apenas em vydocode.com.br.');return}
     setTab('Salvar')
     const story=mode==='story'||mode==='share'
     const canvas=story?formatFrame(frame.current!,format,!!cut):document.createElement('canvas')
