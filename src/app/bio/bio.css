@@ -1,42 +1,73 @@
-.bio-page{min-height:100svh;background:var(--bg);padding:max(16px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
-.bio-wrap{width:min(100%,480px);margin:auto;--purple:#5141dd;--acid:#d4fc45;color:var(--ink);font:500 15px/1.45 Jakarta,Arial,sans-serif}
+/* A bio e a prévia do painel têm sua própria paleta clara. */
+.bio-page,.bio-wrap{
+  --ink:#191728;--muted:#605e72;--line:#e2e0ec;--bg:#f7f6fc;--bg-card:#fff;
+  --acid:#d4fc45;--purple:#5842da;color-scheme:light;color:var(--ink)
+}
+.bio-page{min-height:100svh;background:var(--bg);padding:max(12px,env(safe-area-inset-top)) 12px max(30px,env(safe-area-inset-bottom))}
+.bio-wrap{width:min(100%,500px);margin:auto;container-type:inline-size;background:var(--bg);font:500 15px/1.45 Jakarta,Arial,sans-serif}
 .bio-wrap :is(a,button,summary){-webkit-tap-highlight-color:transparent;cursor:pointer}
-.bio-wrap :focus-visible{outline:3px solid #9185ff;outline-offset:3px}
-.bio-banner{position:relative;isolation:isolate;overflow:hidden;background:#4137c5;color:white;border-radius:26px;padding:20px 6% 27px;container-type:inline-size}
-.bio-banner:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(#aca6ff 1px,transparent 1.5px) right top/13px 13px;mask-image:linear-gradient(105deg,transparent 32%,black)}
-.bio-banner:after{content:"";position:absolute;z-index:-1;width:49%;height:160%;right:-17%;top:-47%;border:1.5px solid #bab1ff;border-radius:50%;transform:rotate(33deg);box-shadow:0 0 0 14px #6554ed,0 0 0 15px #b2aaff}
-.bio-by{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
-.bio-by b{font:600 13px Plex,monospace;color:#151438;background:var(--acid);border-radius:15px;padding:3px 7px}
-.bio-banner h1{margin:20px 0 0;color:white;font:800 31px/1.05 Jakarta,Arial,sans-serif;font-size:10cqw;letter-spacing:-.06em}
-.bio-banner button{position:absolute;width:32%;right:0;top:6%;padding:0;border:0;background:none;filter:drop-shadow(-3px 6px 8px #11095355);transform:rotate(15deg)}
-.bio-banner button svg{width:100%;display:block}
-.bio-banner button[aria-pressed=true] .lab-bot{transform:rotate(7deg)}
-.bio-joke{position:absolute;right:26%;top:33%;padding:3px 9px;border-radius:12px 12px 0 12px;background:white;color:#272065;font-size:13px;font-weight:800;transform:rotate(-8deg)}
-.bio-links{display:grid;gap:10px;margin-top:12px}
-.bio-wrap .bio-item{display:flex;align-items:center;gap:12px;min-width:0;border:1px solid var(--line);border-radius:18px;padding:10px 13px 10px 10px;color:inherit;text-decoration:none;background:var(--bg-card);box-shadow:0 2px 0 #16132908;overflow:hidden}
-.bio-item>svg{flex:none;width:19px}
+.bio-wrap :focus-visible{outline:3px solid #674fd7;outline-offset:3px}
+.bio-banner{position:relative;isolation:isolate;overflow:clip;padding:5cqw 0 6cqw 2cqw}
+.bio-banner:before{content:"";position:absolute;inset:0 0 0 50%;background:radial-gradient(#aca0ef 1px,transparent 1.4px) 0 0/13px 13px;mask-image:radial-gradient(ellipse at 70% 48%,#000,transparent 72%);z-index:-1}
+.bio-banner:after{content:"";position:absolute;right:0;top:23%;width:34%;height:55%;border:1px solid #b6a7ff;border-radius:50%;transform:rotate(-32deg);z-index:-1}
+.bio-by{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;letter-spacing:-.045em}
+.bio-by b{color:var(--purple);font:600 18px Plex,monospace;letter-spacing:-.1em}
+.bio-banner h1{margin:4cqw 0;color:#181623;font:800 9.25cqw/1.04 Jakarta,Arial,sans-serif;letter-spacing:-.065em;text-transform:none}
+.bio-banner h1 span{position:relative}
+.bio-banner h1 svg{position:absolute;bottom:-.13em;left:0;width:100%;color:#7455ff}
+.bio-banner p{margin:0;color:#514d68;font-size:clamp(11px,3.3cqw,14px);font-weight:600}
+.bio-banner button{position:absolute;right:1%;width:30%;top:9%;padding:0;border:0;background:none;filter:drop-shadow(0 10px 8px #3b1f8726);transform:rotate(6deg)}
+.bio-banner button img{width:100%;height:auto;display:block}
+.bio-banner button[aria-pressed=true] img{transform:rotate(-17deg)}
+.bio-joke{position:absolute;right:16%;top:1%;padding:6px 11px;border-radius:14px 14px 0;background:#fff;color:#372584;font-size:12px;font-weight:750;box-shadow:0 4px 12px #27186220;pointer-events:none}
+.bio-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bio-wrap .bio-item{display:flex;align-items:center;gap:11px;grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:19px;padding:10px 14px 10px 10px;color:var(--ink);text-decoration:none;background:white;box-shadow:0 5px 12px -9px #25174430;overflow:hidden}
+.bio-item>svg{flex:none;width:18px}
 .bio-label{flex:1;min-width:0;overflow-wrap:anywhere}
-.bio-label strong{display:block;font-size:16px;line-height:1.24;letter-spacing:-.035em;font-weight:800}
+.bio-label strong{display:block;font-size:clamp(14px,4.2cqw,17px);line-height:1.22;letter-spacing:-.035em;font-weight:800}
 .bio-label small{display:block;margin-top:4px;font-size:12px;line-height:1.3;color:var(--muted)}
-.bio-badge{font:600 11px Plex,monospace;letter-spacing:-.02em;padding:3px 6px;color:#392ea0;background:#e9e7ff;border-radius:7px}
-.bio-flow .bio-badge{color:#fff;background:#211c47}
-.bio-shot,.bio-symbol{width:58px;height:58px;border-radius:12px;flex:none;display:grid;place-items:center;background:center/cover no-repeat}
-.bio-symbol{height:40px;width:40px;color:#5444d3;background:#eceaff}
-.bio-community .bio-symbol,.bio-contact .bio-symbol{background:#d6f9e8;color:#11633e}
+.bio-badge{font:600 11px Plex,monospace;padding:4px 7px;color:#4532a3;background:#eeeafd;border-radius:8px}
+.bio-shot,.bio-symbol{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;background:center/cover no-repeat}
+.bio-symbol{color:#5444d3;background:#eceaff}
+.bio-community .bio-symbol,.bio-contact .bio-symbol{background:#daf8e9;color:#11633e}
 .bio-coffee .bio-symbol{background:#ffe5c7;color:#803f1e}
-.bio-stories .bio-shot{color:#fff9dd;text-align:center;text-shadow:0 1px 3px #251200;font:bold italic 16px/1 Georgia,serif;transform:rotate(-4deg)}
-.bio-wrap .bio-all{padding:18px 20px;background:var(--acid);color:#161528;border-color:transparent;box-shadow:0 3px 0 #b1d539;margin-bottom:4px}
-.bio-all .bio-label strong{font-size:17px}
-.bio-wrap .bio-reels{background:#211b3f;color:white;border-color:#443678;padding:14px}
-.bio-reels .bio-symbol{background:#ff9cbc;color:#23183e;transform:rotate(-7deg)}
-.bio-reels small{color:#ffb9d5;margin:0 0 4px;font-weight:700}
-.bio-guide{padding:15px 5px 8px;font-size:14px}
-.bio-guide summary{padding:8px;text-align:center}
+.bio-wrap .bio-all{background:var(--acid);border-color:#c5eb39;border-radius:16px;padding:12px 15px;box-shadow:0 3px 0 #b8db3e;margin-bottom:4px}
+.bio-all .bio-symbol{background:transparent;color:inherit;width:24px;height:32px}
+.bio-all .bio-label strong{font-size:clamp(14px,4.35cqw,18px)}
+.bio-wrap .bio-reels{background:#ffebef;border-color:#faceda}
+.bio-reels .bio-symbol{background:#ffc9dc;color:#762943;transform:rotate(-6deg)}
+.bio-reels small{color:#922945;margin:0 0 4px;font-weight:700}
+.bio-links .bio-item:is(.bio-sites,.bio-stories){
+  position:relative;grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:auto 1fr;
+  gap:0;container-type:inline-size;padding:0
+}
+.bio-links:not(:has(.bio-stories)) .bio-sites,.bio-links:not(:has(.bio-sites)) .bio-stories{grid-column:1/-1}
+:is(.bio-sites,.bio-stories) .bio-label{padding:12px 5px 14px 12px;text-wrap:balance;align-self:center}
+:is(.bio-sites,.bio-stories) .bio-label strong{font-size:clamp(14px,9cqw,18px)}
+:is(.bio-sites,.bio-stories)>svg{margin-left:0}
+:is(.bio-sites,.bio-stories) .bio-badge{position:absolute;top:8px;left:8px;background:white;font-size:10px;color:#29223e;box-shadow:0 1px 6px #23154419}
+.bio-cover{position:relative;display:flex;align-items:center;justify-content:center;grid-column:1/-1;height:clamp(102px,64cqw,164px);overflow:hidden;background:#c5eadc}
+.bio-window{position:relative;width:min(80%,210px);aspect-ratio:1.5;transform:rotate(-7deg) translateY(15%);background:#fff7e6;border-radius:7px;box-shadow:0 8px 20px #254b393d;overflow:hidden;color:#254533;container-type:inline-size}
+.bio-window>span{display:block;padding-left:6px;font:700 8px/13px Arial;background:#eae6d9;color:#7c917f;letter-spacing:1px}
+.bio-window img{position:absolute;right:0;width:48%;height:90%;object-fit:cover}
+.bio-window em{display:block;font:italic 12cqw/.92 Georgia,serif;letter-spacing:-.06em;margin:8cqw 0 5cqw 5cqw}
+.bio-window small{display:block;width:max-content;margin-left:5cqw;font-size:4cqw;padding:1cqw 3cqw;background:#214835;color:white;border-radius:12px}
+.bio-stories .bio-cover{background:#d9cfff;gap:3px}
+.bio-print{position:relative;width:min(29%,80px);aspect-ratio:9/16;border:1.5px solid white;border-radius:9px;overflow:hidden;box-shadow:0 6px 14px #2d164139;transform:translateY(22%) rotate(-11deg);container-type:inline-size}
+.bio-print:nth-child(2){transform:translateY(9%);z-index:1}
+.bio-print:last-child{transform:translateY(22%) rotate(11deg)}
+.bio-print img{width:100%;height:100%;object-fit:cover}
+.bio-print em{position:absolute;inset:17% 0 auto;font:bold italic 20cqw/1 Georgia,serif;color:#fff6e4;text-shadow:0 1px 3px #24172c;text-align:center}
+.bio-print:last-child em{top:62%}
+.bio-guide{padding:14px 5px;font-size:14px;color:var(--muted)}
+.bio-guide summary{padding:10px;text-align:center}
 .bio-wrap footer{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .bio-wrap footer .bio-item{background:none;box-shadow:none;border:none;padding:4px;gap:6px}
 .bio-wrap footer .bio-symbol{background:none;color:inherit;width:24px}
 .bio-wrap footer strong{font-size:14px}
 .bio-wrap footer .bio-item>svg{display:none}
+@container(max-width:340px){.bio-wrap .bio-item{gap:6px}.bio-shot,.bio-symbol{width:38px;height:38px}.bio-label small{font-size:11px}}
+
 .bio-help{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,468px);background:var(--bg-card);padding:18px;z-index:10;border:1px solid var(--line);border-radius:21px;box-shadow:0 8px 70px #100d4055;max-height:85svh;overflow:auto;overflow-wrap:anywhere}
 .bio-help>button{float:right;width:44px;height:44px;border:none;background:var(--bg);color:inherit;font-size:25px;border-radius:50%}
 .bio-help p{font-size:14px;margin:6px 0 14px}
@@ -45,27 +76,12 @@
 .bio-address input{flex:1;min-width:0;border:none;background:none;color:inherit;font:16px Arial,sans-serif}
 .bio-address button{background:var(--acid);padding:0 14px;border:none;border-radius:11px;color:#111318;min-height:44px;font-weight:700}
 .bio-wrap [role=status]:not(:empty){font-size:13px;margin-top:6px}
-@media(max-width:370px){.bio-wrap .bio-item{gap:8px}.bio-shot{width:46px;height:48px}.bio-label strong{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){
- .bio-banner button{animation:bio-arrive .75s cubic-bezier(.2,.8,.3,1.3) both}
- .bio-item,.bio-item>svg,.bio-shot{transition:transform .2s ease}
+ .bio-banner button img,.bio-item,.bio-item>svg{transition:transform .22s ease}
+ .bio-banner button{animation:bio-arrive .6s ease-out}
  .bio-item:active{transform:scale(.975)}
  .bio-item:is(:hover,:focus-visible)>svg{transform:translate(2px,-2px)}
- .bio-item:is(:hover,:focus-visible) .bio-shot{transform:rotate(-4deg) scale(1.06)}
  .bio-help{animation:bio-open .21s ease-out}
 }
-@keyframes bio-arrive{from{transform:translate(85%,-60%) rotate(43deg)}to{transform:rotate(15deg)}}
+@keyframes bio-arrive{from{opacity:0;transform:translateY(12px) rotate(-9deg)}}
 @keyframes bio-open{from{opacity:0;transform:translate(-50%,22px)}}
-
-.bio-wrap .bio-banner{
-  background:linear-gradient(95deg,color-mix(in srgb,var(--lab-tint) 98%,transparent) 10%,color-mix(in srgb,var(--lab-tint) 38%,transparent)),var(--lab-desk) center/cover;
-  color:var(--ink);box-shadow:var(--lab-shadow);border:1px solid var(--line)
-}
-.bio-wrap .bio-banner:before,.bio-wrap .bio-banner:after{content:none}
-.bio-wrap .bio-banner h1{font-size:8.6cqw;color:inherit;letter-spacing:-.05em;text-shadow:0 1px 6px var(--lab-tint)}
-.bio-wrap .bio-banner button{width:21%;top:auto;bottom:7%;right:2%;transform:none}
-.bio-banner button img{width:100%;height:auto;display:block}
-[data-theme=dark] .bio-banner button img{filter:brightness(1.2) drop-shadow(0 2px 7px #884dff)}
-.bio-banner button[aria-pressed=true] img{transform:rotate(9deg)}
-.bio-wrap .bio-joke{top:19%;right:3%;font-size:clamp(11px,3.5cqw,14px);pointer-events:none}
-@media(max-width:400px){.bio-wrap .bio-joke{top:29%}}

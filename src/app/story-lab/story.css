@@ -49,7 +49,9 @@
 .sl-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .sl aside p,.sl-save{font-size:14px;margin:12px 0}
 .sl aside a{text-decoration:underline}
-.sl-save img{display:block;width:160px;background:#847e94}
+.sl-save img{display:block;width:160px;max-width:100%;margin:8px auto;background:#847e94;-webkit-touch-callout:default}
+.sl .sl-export>button{grid-column:1/-1}
+.sl-export details[open]>button{display:block;width:100%;margin-top:8px}
 .sl-back{display:none}
 @media(max-width:1100px){.sl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){

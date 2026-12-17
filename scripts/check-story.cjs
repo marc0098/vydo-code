@@ -74,7 +74,7 @@ async function test(){
     await page.getByLabel('Linha 3').fill('para o fim de semana')
     assert.match(await page.getByLabel('Prompt completo').inputValue(),/para o fim de semana[\s\S]*Capa editorial/)
     await page.getByText('Foto',{exact:true}).click()
-    await page.locator('input[type=file]').setInputFiles('public/story-lab/30.webp')
+    await page.locator('.sl-upload-alt input[type=file]').setInputFiles('public/story-lab/30.webp')
     await page.waitForFunction(()=>!document.querySelector('.sl-head .sl-primary').disabled)
     await page.getByText('Texto',{exact:true}).click()
     assert.equal(await page.getByLabel('Linha 3').inputValue(),'para o fim de semana')
@@ -118,7 +118,8 @@ async function test(){
     await page.getByRole('combobox',{name:/Estilo/}).selectOption('9')
     await page.getByText('Salvar',{exact:true}).click()
     await page.screenshot({path:'story-editor.png'})
-    for(const [label,w,h] of [['Baixar figurinha PNG',1000,700],['Baixar Story',1080,1920]]){
+    for(const [label,w,h] of [['Baixar imagem completa',1080,1920],['Baixar Story',1080,1920],['Baixar figurinha PNG',1000,700]]){
+      if(w===1000)await page.locator('.sl-export>details summary').click()
       const download=page.waitForEvent('download')
       await page.getByText(label,{exact:true}).click()
       const bytes=fs.readFileSync(await (await download).path())

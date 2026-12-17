@@ -107,6 +107,7 @@ export function Studio(){
   const [shade,dim]=useState(28)
   const [message,say]=useState('')
   const [fallback,show]=useState('')
+  useEffect(()=>()=>{if(fallback)URL.revokeObjectURL(fallback)},[fallback])
   const [opened,open]=useState(false)
   const frame=useRef<HTMLCanvasElement>(null)
   const panel=useRef<HTMLElement>(null)
@@ -274,7 +275,7 @@ export function Studio(){
     const key='p:'+label
     if(library.includes(key)&&!confirm('Substituir o projeto “'+label+'”?'))return
     const state=snapshot()
-    const picture=png(formatFrame(frame.current,format,!!cut))
+    const picture=png(completeFrame())
     const source=bg.startsWith('blob:')?await (await fetch(bg)).blob():bg
     await db(key,{...state,source,png:await picture})
     setProject(label);await refresh();tell('Projeto salvo neste navegador.')
@@ -536,41 +537,43 @@ export function Studio(){
     })
     canvas.getContext('2d')!.drawImage(letters,0,0)
   },[captions,typeface,kit,logo,signatureY,logoWidth,face,cut,edge,stroke,photo,bg,crop,layers,removed,noTitle,changes,title,x,y,width,shade,name,style,ink,ready])
-  function exportArt(mode:'story'|'sticker'|'copy'|'share'){
+  function completeFrame(){
+    // Use the static layers even if the lettering animation is mid-frame.
+    const layers=still.current
+    if(!layers)return formatFrame(frame.current!,format,!!cut)
+    const composed=surface()
+    const ctx=composed.getContext('2d')!
+    ctx.drawImage(layers.base,0,0)
+    ctx.drawImage(layers.letters,0,0)
+    return formatFrame(composed,format,!!cut)
+  }
+  async function exportArt(mode:'story'|'sticker'|'copy'|'share'){
     if(!isAuthorizedHost()){say('Disponível apenas em vydocode.com.br.');return}
     setTab('Salvar')
     const story=mode==='story'||mode==='share'
-    const canvas=story?formatFrame(frame.current!,format,!!cut):document.createElement('canvas')
-    if(!story){
-      canvas.width=1000;canvas.height=700
-      lettering(canvas.getContext('2d')!)
-    }
-    const fileName=story?'vydo-story.png':'vydo-figurinha.png'
-    const data=canvas.toDataURL()
+    const fileName=story?(format===1920?'vydo-story.png':'vydo-feed.png'):'vydo-figurinha.png'
     say('')
     show('')
-    async function deliver(){
-      try{
-        if(mode==='copy'||mode==='share'){
-          const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject()))
-          if(mode==='copy'){
-            await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
-            say('Figurinha copiada. Cole onde aceitar imagens.')
-          }else await navigator.share({files:[new File([blob],fileName,{type:blob.type})]})
-        }else{
-          const a=document.createElement('a')
-          a.href=data;a.download=fileName
-          document.body.append(a);a.click();a.remove()
-          show(data)
-        }
-        void sendMetricEvent({eventType:'download',path:'/story-lab/'+mode})
-      }catch(error){
-        if(error instanceof Error&&error.name==='AbortError')return
-        say('Esta ação está indisponível neste navegador.')
-        show(data)
+    let blob:Blob|undefined
+    try{
+      const canvas=story?completeFrame():surface(1000,700)
+      if(!story)lettering(canvas.getContext('2d')!)
+      blob=await png(canvas)
+      if(mode==='copy'){
+        await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
+        say('Figurinha copiada. Cole onde aceitar imagens.')
+      }else if(mode==='share'){
+        await navigator.share({files:[new File([blob],fileName,{type:blob.type})]})
+      }else{
+        download(blob,fileName)
+        show(URL.createObjectURL(blob))
       }
+      void sendMetricEvent({eventType:'download',path:'/story-lab/'+mode})
+    }catch(error){
+      if(error instanceof Error&&error.name==='AbortError')return
+      say(blob?'Esta ação está indisponível neste navegador.':'Não foi possível gerar a imagem. Tente novamente.')
+      if(blob)show(URL.createObjectURL(blob))
     }
-    void deliver()
   }
   const pool=useMemo(()=>stickers.filter(s=>{
     if(collection===0)return true
@@ -950,19 +953,25 @@ export function Studio(){
             </div>
               </div>
               <div className="sl-section sl-export">
-                <label>Formato<select value={format} onChange={e=>setFormat(+e.target.value)}>
+                <label>Formato<select value={format} onChange={e=>{show('');setFormat(+e.target.value)}}>
                   <option value={1920}>Story · 1080 × 1920</option><option value={1350}>Feed · 1080 × 1350</option><option value={1080}>Quadrado · 1080 × 1080</option>
                 </select></label>
                 {format!==1920&&<small>A arte inteira fica centralizada com laterais {cut?'transparentes':'desfocadas'}.</small>}
+                <button className="sl-primary" disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('story')}>Baixar imagem completa</button>
+                <small>PNG com sua foto, textos e elementos visíveis · 1080 × {format} px</small>
+                <button disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('share')}>Compartilhar imagem completa</button>
+                {message&&<p role="status">{message}</p>}
+                {fallback&&<div className="sl-save">Se o download não iniciar, segure a imagem para salvar.<img src={fallback} alt="Arte pronta para salvar"/></div>}
+                <details>
+                  <summary>Somente figurinha · sem foto</summary>
+                  <small>Apenas o texto principal em fundo transparente.</small>
+                  <button disabled={invalid} onClick={()=>exportArt('sticker')}>Baixar figurinha PNG</button>
+                  <button disabled={invalid} onClick={()=>exportArt('copy')}>Copiar figurinha</button>
+                </details>
                 <label>Animação do lettering<select value={motion} onChange={e=>setMotion(e.target.value)}>{motions.map(m=><option key={m}>{m}</option>)}</select></label>
                 <button disabled={!photo||invalidVideo||working} onClick={()=>animate(false)}>Prévia de 4 segundos</button>
                 <button disabled={!photo||invalidVideo||working} onClick={()=>run(()=>animate(true))}>Exportar vídeo · 4 s</button>
                 <small role="status">{notice||'MP4 ou WebM conforme o navegador. Recortes usam fundo escuro no vídeo.'}</small>
-                <small>O PNG da figurinha inclui só o lettering principal. Baixe a arte completa para incluir as legendas.</small>
-                <button disabled={invalid} onClick={()=>exportArt('copy')}>Copiar figurinha</button>
-            <button disabled={invalid} onClick={()=>exportArt('sticker')}>Baixar figurinha PNG</button>
-            <button disabled={!ready||!photo||busy||drawing} onClick={()=>exportArt('share')}>Enviar para o Instagram / Compartilhar</button>
-            <small>No Chrome ou Safari do celular, este botão envia direto para os Stories sem precisar salvar na galeria.</small>
                 <div className="sl-prompt">
           <button className="sl-primary" disabled={invalid} onClick={copyPrompt}>Copiar prompt</button>
           <small role="status">{feedback||'Cole com a sua foto em uma IA de imagem. O texto acompanha suas edições.'}</small>
@@ -971,9 +980,7 @@ export function Studio(){
             <textarea aria-label="Prompt completo" ref={field} readOnly value={prompt} onFocus={e=>e.target.select()}/>
           </details>
         </div>
-                <p role="status">{message}</p>
-        {fallback&&<div className="sl-save">Se precisar, segure a imagem para salvar.<img src={fallback} alt="Arte pronta para salvar"/></div>}
-        <small>Foto processada neste dispositivo. Saída de 1080 × {format} px.</small>
+        <small>Foto processada neste dispositivo.</small>
         <p>Publicou? Marque <a href={brand.instagram}>@marcelo.vydo</a> ou <a href="/ugc-studio">planeje seu vídeo UGC</a>.</p>
               </div>
             </div>
