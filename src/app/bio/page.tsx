@@ -2,6 +2,7 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { MaintenancePage } from '@/components/MaintenancePage'
 import { MetricsTracker } from '@/components/MetricsTracker'
+import { initialBio } from '@/data/bio'
 import { readBio } from '@/lib/bio-settings'
 import { isMaintenanceModeEnabled } from '@/lib/settings-queries'
 import { BioShowcase } from './BioShowcase'
@@ -17,12 +18,13 @@ export const metadata = {
 export default async function Bio({ searchParams }: {
   searchParams: Promise<{ abrir?: string }>
 }) {
+  const isDev = process.env.NODE_ENV === 'development'
   const ua = (await headers()).get('user-agent') || ''
-  if (!/\bInstagram\b/i.test(ua)) redirect('/')
-  if (await isMaintenanceModeEnabled()) return <MaintenancePage />
+  if (!isDev && !/\bInstagram\b/i.test(ua)) redirect('/')
+  if (!isDev && (await isMaintenanceModeEnabled())) return <MaintenancePage />
   const platform = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : 'other'
   const { abrir } = await searchParams
-  const links = await readBio().catch(() => null)
+  const links = (await readBio().catch(() => null)) ?? (isDev ? initialBio : null)
   if (!links) redirect('/')
   return <main className="bio-page">
     <MetricsTracker eventType="page_view" path="/bio" />

@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { brand } from '@/data/catalog'
 import { bioURL, launchURL, type BioId, type BioLink } from '@/data/bio'
 import Image from 'next/image'
+import { BioMascot, recordBioToolVisit } from './BioMascot'
 import { CopyAddress } from './CopyAddress'
 
 const art:Partial<Record<BioId,[string,string]>>={
@@ -42,9 +43,13 @@ function Icon({id}:{id?:BioId}){
 export function BioShowcase({links,platform='android',fallback,preview=false}:{
   links:BioLink[],platform?:'android'|'ios'|'other',fallback?:string,preview?:boolean
 }) {
-  const [wink,setWink]=useState(false)
   const [help,setHelp]=useState(fallback)
   const [showPix,setShowPix]=useState(false)
+  const [highlightedId,setHighlightedId]=useState<BioId|null>(null)
+  const [hoveredCard,setHoveredCard]=useState<BioId|null>(null)
+  const handleHighlight=useCallback((target:BioId|null)=>{
+    setHighlightedId(target)
+  },[])
   const selected=links.find(link=>link.id===help)
   const address=selected && bioURL(selected.href)?.href
   function card(link:BioLink){
@@ -53,11 +58,17 @@ export function BioShowcase({links,platform='android',fallback,preview=false}:{
     const href=launchURL(link,platform)
     const external=/^(intent|x-safari-https):/.test(href)
     const image=art[id]
-    return <a key={id} className={'bio-item bio-'+id} href={preview?undefined:isCoffee?'#pix':href}
+    const isHighlighted = highlightedId===id
+    return <a key={id} className={'bio-item bio-'+id+(isHighlighted?' bio-item-glow':'')} href={preview?undefined:isCoffee?'#pix':href}
       target={!isCoffee && href.startsWith('x-safari-https:')?'_blank':undefined} rel="noopener noreferrer"
+      onMouseEnter={()=>!preview && setHoveredCard(id)}
+      onMouseLeave={()=>!preview && setHoveredCard(curr=>curr===id?null:curr)}
+      onFocus={()=>!preview && setHoveredCard(id)}
+      onBlur={()=>!preview && setHoveredCard(curr=>curr===id?null:curr)}
       onClick={event=>{
         if(preview)return
         if(isCoffee){event.preventDefault();setHelp(undefined);setShowPix(true);return}
+        recordBioToolVisit(id)
         if(external)setHelp(id)
       }}>
       {id==='sites'||id==='stories'?<Cover id={id}/>:image?
@@ -78,10 +89,7 @@ export function BioShowcase({links,platform='android',fallback,preview=false}:{
       <div className="bio-by"><b>&lt;/&gt;</b> vydo code lab</div>
       <h1>Eu crio!<br/><span>Você aproveita.<svg viewBox="0 0 220 12" aria-hidden="true"><path fill="currentColor" d="M1 8Q105 -6 218 8Q131 4 2 12Z"/></svg></span></h1>
       <p>Por Marcelo · @marcelo.vydo</p>
-      <button type="button" aria-label="Brincar com o mascote" aria-pressed={wink} onClick={()=>setWink(!wink)}>
-        <Image src="/lab-robot-384.webp" alt="" width={384} height={480} unoptimized />
-      </button>
-      {wink&&<span className="bio-joke">Só mais um pixel!</span>}
+      <BioMascot links={links} preview={preview} activeCard={hoveredCard} onHighlight={handleHighlight} />
     </header>
     <div className="bio-links">
       {links.filter(link=>!social(link)).map(card)}
